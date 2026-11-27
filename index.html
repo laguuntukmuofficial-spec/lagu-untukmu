@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lagu Untukmu | Lagu hadiah personal</title>
+<meta name="description" content="Ceritakan kenangan Anda, dan kami ubah menjadi lagu hadiah personal.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #11231B;
+    --panel: #1B2C23;
+    --field: #0E1D16;
+    --line: #2E4236;
+    --cream: #F1E9D8;
+    --muted: #A9B5AC;
+    --accent: #D6E6B8;
+    --cream-card: #EFE6D2;
+    --ink: #11231B;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--cream);
+    font-family: "Familjen Grotesk", system-ui, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+  }
+  a { color: inherit; }
+  .serif { font-family: "Newsreader", Georgia, serif; font-weight: 400; }
+  .wrap { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+
+  /* Navigasi */
+  .nav {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 22px 0; max-width: 1100px; margin: 0 auto; padding-left: 24px; padding-right: 24px;
+  }
+  .brand { font-family: "Newsreader", serif; font-size: 22px; text-decoration: none; display: inline-block; padding: 10px 0; }
+  .nav-cta {
+    font-size: 16px; text-decoration: none; color: var(--cream);
+    border: 1px solid var(--line); padding: 12px 18px; min-height: 44px; display: inline-flex; align-items: center; border-radius: 999px;
+  }
+
+  /* Tombol */
+  .btn {
+    display: inline-block; background: var(--accent); color: var(--ink);
+    padding: 14px 26px; border-radius: 6px; text-decoration: none; font-weight: 600;
+    border: none; cursor: pointer; font-size: 16px; font-family: inherit;
+  }
+  .btn:hover { filter: brightness(0.95); }
+  .small { font-size: 16px; color: var(--muted); }
+  .eyebrow {
+    font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 18px; font-size: 14px;
+  }
+
+  /* Hero */
+  .hero { padding: 72px 0 96px; }
+  .hero h1 {
+    font-family: "Newsreader", serif; font-weight: 400;
+    font-size: clamp(40px, 6vw, 68px); line-height: 1.08; max-width: 800px;
+  }
+  .lead { color: var(--muted); max-width: 560px; margin: 24px 0 32px; font-size: 18px; }
+  .hero .small { margin-top: 14px; }
+
+  /* Bagian umum */
+  section { padding: 80px 0; border-top: 1px solid var(--line); }
+  h2 { font-family: "Newsreader", serif; font-weight: 400; font-size: clamp(30px, 4vw, 44px); line-height: 1.15; margin-bottom: 14px; }
+  .section-lead { color: var(--muted); max-width: 620px; margin-bottom: 40px; }
+
+  /* Cara kerja */
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .step {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 28px;
+  }
+  .step .num { font-family: "Newsreader", serif; font-size: 28px; color: var(--accent); }
+  .step h3 { font-weight: 600; margin: 10px 0 8px; font-size: 18px; }
+  .step p { color: var(--muted); font-size: 16px; }
+
+  /* Harga */
+  .prices { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .price {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 30px;
+    display: flex; flex-direction: column;
+  }
+  .price.featured { background: var(--cream-card); color: var(--ink); border-color: var(--cream-card); }
+  .price .dur { font-size: 16px; color: var(--muted); }
+  .price.featured .dur { color: #5B6A60; }
+  .price .amount { font-family: "Newsreader", serif; font-size: 40px; margin: 10px 0 14px; }
+  .price p { font-size: 16px; color: var(--muted); margin-bottom: 22px; flex: 1; }
+  .price.featured p { color: #4E5C52; }
+  .price .btn { text-align: center; }
+  .price:not(.featured) .btn { background: var(--cream); }
+
+  /* Contoh lagu */
+  .sample {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start;
+  }
+  .sample-card {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 28px;
+  }
+  .sample-card .tag { font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
+  .sample-card h3 { font-family: "Newsreader", serif; font-weight: 400; font-size: 26px; margin: 8px 0 16px; }
+  .sample-card audio { width: 100%; margin-top: 10px; }
+  .lyric {
+    font-family: "Newsreader", serif; font-style: italic; font-size: 19px; line-height: 1.7;
+    color: var(--cream); white-space: pre-line;
+  }
+  .lyric-note { font-size: 16px; color: var(--muted); margin-top: 14px; }
+
+  /* Form */
+  .order { display: grid; grid-template-columns: 1fr 1.3fr; gap: 60px; align-items: start; }
+  .order-intro .small { margin-top: 20px; }
+  form.order-form { display: flex; flex-direction: column; gap: 22px; }
+  .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  [hidden] { display: none !important; }
+  label.field { display: flex; flex-direction: column; gap: 8px; font-size: 16px; }
+  label.field .label-text { font-weight: 500; }
+  label.field .hint { font-size: 13px; color: var(--muted); }
+  input[type="text"], input[type="email"], select, textarea {
+    background: var(--field); color: var(--cream); border: 1px solid var(--line);
+    border-radius: 6px; padding: 12px 14px; font: inherit; font-size: 16px; width: 100%;
+  }
+  input::placeholder, textarea::placeholder { color: #6E7D74; }
+  select { appearance: none; background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%); background-position: calc(100% - 18px) 55%, calc(100% - 13px) 55%; background-size: 5px 5px; background-repeat: no-repeat; }
+  textarea { min-height: 110px; resize: vertical; }
+  input:focus, select:focus, textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+  fieldset.choice { border: none; display: flex; flex-direction: column; gap: 8px; }
+  fieldset.choice legend { font-weight: 500; font-size: 16px; margin-bottom: 8px; }
+  .options { display: flex; flex-wrap: wrap; gap: 10px; }
+  .options label {
+    background: var(--field); border: 1px solid var(--line); border-radius: 999px;
+    padding: 10px 16px; min-height: 44px; display: inline-flex; align-items: center; cursor: pointer; font-size: 16px;
+  }
+  .options input { accent-color: var(--accent); margin-right: 6px; }
+  .options label:has(input:checked) { background: var(--accent); color: var(--ink); border-color: var(--accent); }
+
+  .check { display: flex; gap: 10px; font-size: 16px; color: var(--muted); align-items: flex-start; min-height: 44px; padding: 8px 0; }
+  .check input, .options input { width: 20px; height: 20px; }
+  .check input { margin-top: 4px; accent-color: var(--accent); }
+  .check a { color: var(--cream); }
+
+  .form-msg { font-size: 16px; color: #F4B6A6; min-height: 20px; }
+  .thanks { display: none; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 36px; }
+  .thanks h3 { font-family: "Newsreader", serif; font-weight: 400; font-size: 30px; margin-bottom: 12px; }
+  .thanks p { color: var(--muted); }
+
+  /* Footer */
+  footer { border-top: 1px solid var(--line); padding: 40px 0; }
+  .footer-row { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px; align-items: center; }
+  .footer-links { display: flex; gap: 12px; flex-wrap: wrap; font-size: 16px; }
+  .footer-links a { color: var(--muted); text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; padding: 0 6px; }
+  .footer-links a:hover { color: var(--cream); }
+
+  /* Responsif */
+  @media (max-width: 860px) {
+    .steps, .prices, .sample, .order { grid-template-columns: 1fr; }
+    .row-2 { grid-template-columns: 1fr; }
+    .hero { padding: 48px 0 64px; }
+    section { padding: 60px 0; }
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <a class="brand" href="#">lagu untukmu.</a>
+  <a class="nav-cta" href="#form">Pesan lagu</a>
+</header>
+
+<!-- HERO -->
+<main>
+<section class="hero" style="border-top:none;">
+  <div class="wrap">
+    <div class="eyebrow">Hadiah personal, dalam bentuk lagu</div>
+    <h1>Lagu yang hanya dibuat untuk orang yang Anda sayangi</h1>
+    <p class="lead">Ada rasa yang tak cukup diucapkan. Ceritakan kenangan dan cinta Anda, lalu kami ubah menjadi lagu personal yang bisa didengarkan dan dibagikan.</p>
+    <a class="btn" href="#form">Pesan lagu sekarang</a>
+    <p class="small">Harga mulai dari Rp59.000</p>
+  </div>
+</section>
+
+<!-- CARA KERJA -->
+<section id="cara-kerja">
+  <div class="wrap">
+    <h2>Sesederhana bercerita.</h2>
+    <p class="section-lead">Tidak perlu pandai merangkai kata. Anda cukup menceritakan orang yang ingin dibahagiakan.</p>
+    <div class="steps">
+      <div class="step">
+        <div class="num">01</div>
+        <h3>Isi form</h3>
+        <p>Ceritakan siapa penerimanya, momen yang dirayakan, dan kenangan yang paling berkesan.</p>
+      </div>
+      <div class="step">
+        <div class="num">02</div>
+        <h3>Bayar</h3>
+        <p>Pilih durasi lagu, lalu selesaikan pembayaran lewat link yang dikirim ke email Anda.</p>
+      </div>
+      <div class="step">
+        <div class="num">03</div>
+        <h3>Terima lagu</h3>
+        <p>Lagu personal Anda dikirim ke email yang sama, siap diputar dan dibagikan.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HARGA -->
+<section id="harga">
+  <div class="wrap">
+    <h2>Pilih panjang ceritanya.</h2>
+    <p class="section-lead">Harga sudah termasuk satu lagu dan satu file audio untuk Anda simpan.</p>
+    <div class="prices">
+      <div class="price">
+        <div class="dur">1 menit</div>
+        <div class="amount">Rp59.000</div>
+        <p>Singkat, manis, dan langsung pada inti perasaan.</p>
+        <a class="btn" href="#form">Pilih 1 menit</a>
+      </div>
+      <div class="price featured">
+        <div class="dur">2 menit</div>
+        <div class="amount">Rp79.000</div>
+        <p>Ruang lebih untuk kenangan berdua. Pilihan yang paling banyak dipesan.</p>
+        <a class="btn" href="#form">Pilih 2 menit</a>
+      </div>
+      <div class="price">
+        <div class="dur">3 menit</div>
+        <div class="amount">Rp99.000</div>
+        <p>Untuk cerita yang ingin lebih lama tinggal.</p>
+        <a class="btn" href="#form">Pilih 3 menit</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTOH -->
+<section id="contoh">
+  <div class="wrap sample">
+    <div>
+      <h2>Hal kecil tentang dia. Jadi bait paling berarti.</h2>
+      <p class="section-lead" style="margin-bottom:0;">Berikut contoh lagu dengan tema cinta. Ini contoh untuk melihat gaya dan suasana lagu, bukan rekaman dari pesanan pelanggan.</p>
+    </div>
+    <div class="sample-card">
+      <div class="tag">Contoh</div>
+      <h3>Tempatku Pulang</h3>
+      <audio controls preload="none" src="sample-tempatku-pulang.mp3"></audio>
+      <p class="lyric-note">Lirik</p>
+      <p class="lyric">Lampu teras sudah menyala
+Kopi hangat di tangan kita
+Kamu bercerita, aku mendengar
+Hari terasa lebih ringan
+
+Di tempatku pulang, ada kamu
+Tawamu yang selalu menenangkan
+Setiap lelah jadi terlupa
+Terima kasih sudah jadi tempat aku pulang</p>
+    </div>
+  </div>
+</section>
+
+<!-- FORM -->
+<section id="form">
+  <div class="wrap order">
+    <div class="order-intro">
+      <div class="eyebrow">Mulai dari cerita Anda</div>
+      <h2>Siapa yang ingin Anda bahagiakan?</h2>
+      <p class="section-lead" style="margin-bottom:0;">Tak perlu pandai merangkai kata. Ceritakan dengan cara Anda sendiri, biarkan kami mengubahnya menjadi nada. Setelah pesanan dikirim, link pembayaran akan dikirim ke email Anda.</p>
+      <p class="small">Kolom bertanda * wajib diisi. Nama panggilan khusus bersifat opsional.</p>
+    </div>
+
+    <div>
+      <form class="order-form" id="orderForm" novalidate>
+
+        <label class="field">
+          <span class="label-text">Nama penerima lagu *</span>
+          <input type="text" name="nama_penerima" placeholder="Contoh: Ibu Sri" required>
+        </label>
+
+        <label class="field">
+          <span class="label-text">Nama Anda (pemesan) *</span>
+          <input type="text" name="nama_pemesan" placeholder="Nama Anda" required>
+        </label>
+
+        <div class="row-2">
+          <label class="field">
+            <span class="label-text">Hubungan dengan penerima *</span>
+            <select name="hubungan" required>
+              <option value="" disabled selected>Pilih hubungan...</option>
+              <option>Ibu</option>
+              <option>Ayah</option>
+              <option>Pasangan</option>
+              <option>Sahabat</option>
+              <option>Anak</option>
+              <option>Lainnya</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span class="label-text">Sapaan dalam lagu *</span>
+            <select name="sapaan" required>
+              <option value="" disabled selected>Pilih sapaan...</option>
+              <option>Mama</option>
+              <option>Ibu</option>
+              <option>kamu</option>
+              <option>kau</option>
+              <option>Nak</option>
+              <option>Sayang</option>
+              <option>Tulis sendiri</option>
+            </select>
+          </label>
+        </div>
+
+        <label class="field" id="wrap-hubungan-lain" hidden>
+          <span class="label-text">Tulis hubungan Anda dengan penerima *</span>
+          <input type="text" name="hubungan_lain" placeholder="Contoh: Paman, Mertua, Rekan kerja" disabled>
+        </label>
+
+        <label class="field" id="wrap-sapaan-lain" hidden>
+          <span class="label-text">Tulis sapaan yang ingin dipakai dalam lagu *</span>
+          <input type="text" name="sapaan_lain" placeholder="Contoh: Bunda, Mas, Cantikku" disabled>
+        </label>
+
+        <div class="row-2">
+          <label class="field">
+            <span class="label-text">Momen atau acara *</span>
+            <select name="momen" required>
+              <option value="" disabled selected>Pilih momen...</option>
+              <option>Ulang tahun</option>
+              <option>Pernikahan</option>
+              <option>Anniversary</option>
+              <option>Hari Ibu</option>
+              <option>Tanpa acara khusus</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span class="label-text">Suasana lagu *</span>
+            <select name="suasana" required>
+              <option value="" disabled selected>Pilih suasana...</option>
+              <option>Hangat</option>
+              <option>Haru</option>
+              <option>Ceria</option>
+              <option>Tenang</option>
+              <option>Semangat</option>
+            </select>
+          </label>
+        </div>
+
+        <label class="field">
+          <span class="label-text">Kenangan bersama *</span>
+          <textarea name="kenangan" placeholder="Ceritakan kenangan bersama dalam 2 sampai 4 kalimat." required></textarea>
+        </label>
+
+        <label class="field">
+          <span class="label-text">Satu kebiasaan atau ciri khas penerima *</span>
+          <textarea name="kebiasaan" placeholder="Contoh: selalu menyeduh kopi sebelum subuh" required></textarea>
+        </label>
+
+        <label class="field">
+          <span class="label-text">Pesan utama dalam satu kalimat *</span>
+          <input type="text" name="pesan_utama" placeholder="Contoh: Terima kasih sudah jadi tempat aku pulang" required>
+        </label>
+
+        <div class="row-2">
+          <label class="field">
+            <span class="label-text">Gaya musik *</span>
+            <select name="gaya" required>
+              <option value="" disabled selected>Pilih gaya...</option>
+              <option>Pop balada</option>
+              <option>Akustik</option>
+              <option>Pop ceria</option>
+              <option>Lullaby</option>
+              <option>Band rock</option>
+              <option>R&amp;B</option>
+              <option>Jazz</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span class="label-text">Email Anda *</span>
+            <input type="email" name="email" placeholder="nama@email.com" required>
+          </label>
+        </div>
+
+        <fieldset class="choice">
+          <legend>Suara penyanyi *</legend>
+          <div class="options">
+            <label><input type="radio" name="suara" value="Wanita" required>Wanita</label>
+            <label><input type="radio" name="suara" value="Pria">Pria</label>
+          </div>
+        </fieldset>
+
+        <fieldset class="choice">
+          <legend>Bahasa lirik *</legend>
+          <div class="options">
+            <label><input type="radio" name="bahasa" value="Indonesia" required>Indonesia</label>
+            <label><input type="radio" name="bahasa" value="English">English</label>
+          </div>
+        </fieldset>
+
+        <fieldset class="choice">
+          <legend>Durasi lagu *</legend>
+          <div class="options">
+            <label><input type="radio" name="durasi" value="1 menit" required>1 menit (Rp59.000)</label>
+            <label><input type="radio" name="durasi" value="2 menit">2 menit (Rp79.000)</label>
+            <label><input type="radio" name="durasi" value="3 menit">3 menit (Rp99.000)</label>
+          </div>
+        </fieldset>
+
+        <label class="field">
+          <span class="label-text">Nama panggilan khusus (opsional)</span>
+          <input type="text" name="panggilan" placeholder="Contoh: Bay, Din, jagoan kecil">
+        </label>
+
+        <label class="check">
+          <input type="checkbox" name="setuju" required>
+          <span>Saya menyetujui <a href="syarat-ketentuan.html">Syarat &amp; Ketentuan</a> dan <a href="kebijakan-privasi.html">Kebijakan Privasi</a>.</span>
+        </label>
+
+        <div class="form-msg" id="formMsg"></div>
+        <button class="btn" type="submit" id="submitBtn">Kirim pesanan</button>
+      </form>
+
+      <div class="thanks" id="thanks">
+        <h3>Pesanan Anda sudah kami terima</h3>
+        <p>Lirik akan kami buat terlebih dahulu. Link pembayaran dikirim ke email Anda dalam beberapa menit. Setelah pembayaran diterima, lagu akan dikirim ke email yang sama.</p>
+        <p style="margin-top:14px;">Kalau ada pertanyaan, hubungi kami di <a href="mailto:laguuntukmu.official@gmail.com" style="color:var(--cream);">laguuntukmu.official@gmail.com</a>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap footer-row">
+    <div class="serif" style="font-size:20px;">lagu untukmu.</div>
+    <div class="footer-links">
+      <a href="syarat-ketentuan.html">Syarat &amp; Ketentuan</a>
+      <a href="kebijakan-privasi.html">Kebijakan Privasi</a>
+      <a href="kebijakan-refund.html">Kebijakan Refund</a>
+      <a href="mailto:laguuntukmu.official@gmail.com">laguuntukmu.official@gmail.com</a>
+    </div>
+  </div>
+  <div class="wrap small" style="margin-top:20px;">&copy; 2026 Lagu Untukmu. Lagu dibuat dengan bantuan AI.</div>
+</footer>
+
+<script>
+  // Isi dengan URL webhook Make "Order Masuk" setelah scenario dibuat.
+  const WEBHOOK_URL = "https://hook.eu1.make.com/lrtojawl3ivrjdl985gxbcqmy9d6omqx";
+
+  const form = document.getElementById("orderForm");
+  const msg = document.getElementById("formMsg");
+  const btn = document.getElementById("submitBtn");
+
+  // Tampilkan kolom isian tambahan hanya saat pilihan "Lainnya" / "Tulis sendiri" dipilih.
+  function syncOther(select, wrapId, input, triggerValue) {
+    const wrap = document.getElementById(wrapId);
+    const show = select.value === triggerValue;
+    wrap.hidden = !show;
+    input.disabled = !show;
+    input.required = show;
+    if (!show) input.value = "";
+  }
+  const hubSel = form.elements["hubungan"];
+  const sapSel = form.elements["sapaan"];
+  hubSel.addEventListener("change", () =>
+    syncOther(hubSel, "wrap-hubungan-lain", form.elements["hubungan_lain"], "Lainnya"));
+  sapSel.addEventListener("change", () =>
+    syncOther(sapSel, "wrap-sapaan-lain", form.elements["sapaan_lain"], "Tulis sendiri"));
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    msg.textContent = "";
+
+    // Validasi: pastikan semua field wajib terisi, termasuk dropdown dan pilihan radio.
+    if (!form.checkValidity()) {
+      form.reportValidity();
+      msg.textContent = "Mohon lengkapi kolom yang bertanda *.";
+      return;
+    }
+
+    if (WEBHOOK_URL.startsWith("ISI_")) {
+      msg.textContent = "Form belum terhubung ke sistem pesanan.";
+      return;
+    }
+
+    const data = Object.fromEntries(new FormData(form).entries());
+    delete data.setuju;
+
+    // Jika pilihan "Lainnya" / "Tulis sendiri" dipakai, kirim isian teks sebagai nilai utama
+    // supaya prompt lirik tidak menerima kata "Lainnya".
+    if (data.hubungan_lain) data.hubungan = data.hubungan_lain;
+    if (data.sapaan_lain) data.sapaan = data.sapaan_lain;
+    delete data.hubungan_lain;
+    delete data.sapaan_lain;
+    data.sumber = "landing-page";
+
+    btn.disabled = true;
+    btn.textContent = "Mengirim...";
+
+    try {
+      const res = await fetch(WEBHOOK_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data)
+      });
+      if (!res.ok) throw new Error("status " + res.status);
+      form.style.display = "none";
+      document.getElementById("thanks").style.display = "block";
+      document.getElementById("thanks").scrollIntoView({ behavior: "smooth", block: "center" });
+    } catch (err) {
+      msg.textContent = "Maaf, pesanan belum terkirim. Silakan coba lagi atau hubungi kami lewat email.";
+      btn.disabled = false;
+      btn.textContent = "Kirim pesanan";
+    }
+  });
+</script>
+</body>
+</html>
