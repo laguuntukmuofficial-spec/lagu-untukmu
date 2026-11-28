@@ -509,7 +509,8 @@ Terima kasih sudah jadi tempat aku pulang</p>
         body: JSON.stringify(data)
       });
       if (!res.ok) throw new Error("status " + res.status);
-      const result = await res.json();
+      let result = null;
+      try { result = await res.json(); } catch (parseErr) { result = null; }
       if (result && result.invoice_url) {
         // Langsung arahkan pembeli ke halaman pembayaran Xendit.
         window.location.href = result.invoice_url;
