@@ -427,7 +427,7 @@ Terima kasih sudah jadi tempat aku pulang</p>
 
       <div class="thanks" id="thanks">
         <h3>Pesanan Anda sudah kami terima</h3>
-        <p>Lirik akan kami buat terlebih dahulu. Link pembayaran dikirim ke email Anda dalam beberapa menit. Setelah pembayaran diterima, lagu akan dikirim ke email yang sama.</p>
+        <p>Lirik sedang kami buat. Jika halaman pembayaran tidak terbuka otomatis, hubungi kami di email di bawah. Setelah pembayaran diterima, lagu akan dikirim ke email Anda.</p>
         <p style="margin-top:14px;">Kalau ada pertanyaan, hubungi kami di <a href="mailto:laguuntukmu.official@gmail.com" style="color:var(--cream);">laguuntukmu.official@gmail.com</a>.</p>
       </div>
     </div>
@@ -509,6 +509,12 @@ Terima kasih sudah jadi tempat aku pulang</p>
         body: JSON.stringify(data)
       });
       if (!res.ok) throw new Error("status " + res.status);
+      const result = await res.json();
+      if (result && result.invoice_url) {
+        // Langsung arahkan pembeli ke halaman pembayaran Xendit.
+        window.location.href = result.invoice_url;
+        return;
+      }
       form.style.display = "none";
       document.getElementById("thanks").style.display = "block";
       document.getElementById("thanks").scrollIntoView({ behavior: "smooth", block: "center" });
