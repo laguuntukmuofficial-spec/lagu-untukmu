@@ -149,6 +149,31 @@
   .thanks h3 { font-family: "Newsreader", serif; font-weight: 400; font-size: 30px; margin-bottom: 12px; }
   .thanks p { color: var(--muted); }
 
+  /* Layar proses dan konfirmasi */
+  .overlay {
+    position: fixed; inset: 0; background: rgba(10, 22, 16, 0.92);
+    display: flex; align-items: center; justify-content: center; padding: 24px; z-index: 50;
+  }
+  .overlay-card {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
+    padding: 36px 32px; max-width: 460px; width: 100%; text-align: center;
+  }
+  .overlay-card h3 { font-family: "Newsreader", serif; font-weight: 400; font-size: 28px; margin: 18px 0 10px; }
+  .overlay-card p { color: var(--muted); margin-bottom: 10px; }
+  .overlay-card .warn { color: var(--accent); font-weight: 500; }
+  .overlay-card .btn { margin-top: 14px; }
+  .spinner {
+    width: 44px; height: 44px; margin: 0 auto; border-radius: 50%;
+    border: 3px solid var(--line); border-top-color: var(--accent);
+    animation: spin 0.9s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .check-icon {
+    width: 52px; height: 52px; margin: 0 auto; border-radius: 50%;
+    background: var(--accent); color: var(--ink); font-size: 28px; line-height: 52px; font-weight: 600;
+  }
+  .email-hl { color: var(--cream); font-weight: 600; word-break: break-all; }
+
   /* Footer */
   footer { border-top: 1px solid var(--line); padding: 40px 0; }
   .footer-row { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px; align-items: center; }
@@ -198,7 +223,7 @@
       <div class="step">
         <div class="num">02</div>
         <h3>Bayar</h3>
-        <p>Pilih durasi lagu, lalu selesaikan pembayaran lewat link yang dikirim ke email Anda.</p>
+        <p>Pilih durasi lagu, lalu selesaikan pembayaran. Link pembayaran juga dikirim ke email Anda.</p>
       </div>
       <div class="step">
         <div class="num">03</div>
@@ -268,7 +293,7 @@ Terima kasih sudah jadi tempat aku pulang</p>
     <div class="order-intro">
       <div class="eyebrow">Mulai dari cerita Anda</div>
       <h2>Siapa yang ingin Anda bahagiakan?</h2>
-      <p class="section-lead" style="margin-bottom:0;">Tak perlu pandai merangkai kata. Ceritakan dengan cara Anda sendiri, biarkan kami mengubahnya menjadi nada. Setelah pesanan dikirim, link pembayaran akan dikirim ke email Anda.</p>
+      <p class="section-lead" style="margin-bottom:0;">Tak perlu pandai merangkai kata. Ceritakan dengan cara Anda sendiri, biarkan kami mengubahnya menjadi nada. Setelah pesanan dikirim, Anda langsung diarahkan ke halaman pembayaran, dan link pembayaran juga dikirim ke email Anda.</p>
       <p class="small">Kolom bertanda * wajib diisi. Nama panggilan khusus bersifat opsional.</p>
     </div>
 
@@ -435,6 +460,25 @@ Terima kasih sudah jadi tempat aku pulang</p>
 </section>
 </main>
 
+<div class="overlay" id="loadingOverlay" hidden role="alertdialog" aria-live="assertive">
+  <div class="overlay-card">
+    <div class="spinner"></div>
+    <h3>Pesanan sedang diproses</h3>
+    <p>Kami sedang menyiapkan lirik dan link pembayaran Anda. Proses ini bisa memakan waktu sekitar 15–30 detik.</p>
+    <p class="warn">Mohon jangan tutup atau memuat ulang jendela ini.</p>
+  </div>
+</div>
+
+<div class="overlay" id="confirmOverlay" hidden role="alertdialog" aria-live="assertive">
+  <div class="overlay-card">
+    <div class="check-icon">&#10003;</div>
+    <h3>Pesanan Anda sudah diterima</h3>
+    <p>Link pembayaran juga kami kirim ke <span class="email-hl" id="confirmEmail"></span>. Jika tidak ada di kotak masuk, cek folder Spam atau Junk.</p>
+    <p>Anda akan diarahkan ke halaman pembayaran dalam <strong id="countdown">8</strong> detik.</p>
+    <a class="btn" id="payNowBtn" href="#">Lanjut ke pembayaran sekarang</a>
+  </div>
+</div>
+
 <footer>
   <div class="wrap footer-row">
     <div class="serif" style="font-size:20px;">lagu untukmu.</div>
@@ -501,6 +545,12 @@ Terima kasih sudah jadi tempat aku pulang</p>
 
     btn.disabled = true;
     btn.textContent = "Mengirim...";
+    const loading = document.getElementById("loadingOverlay");
+    loading.hidden = false;
+
+    // Peringatan jika pembeli mencoba menutup jendela saat proses berjalan.
+    const beforeUnload = (ev) => { ev.preventDefault(); ev.returnValue = ""; };
+    window.addEventListener("beforeunload", beforeUnload);
 
     try {
       const res = await fetch(WEBHOOK_URL, {
@@ -511,15 +561,32 @@ Terima kasih sudah jadi tempat aku pulang</p>
       if (!res.ok) throw new Error("status " + res.status);
       let result = null;
       try { result = await res.json(); } catch (parseErr) { result = null; }
+      window.removeEventListener("beforeunload", beforeUnload);
+      loading.hidden = true;
+
       if (result && result.invoice_url) {
-        // Langsung arahkan pembeli ke halaman pembayaran Xendit.
-        window.location.href = result.invoice_url;
+        // Tampilkan konfirmasi, lalu arahkan ke halaman pembayaran Xendit.
+        const url = result.invoice_url;
+        document.getElementById("confirmEmail").textContent = data.email;
+        const payBtn = document.getElementById("payNowBtn");
+        payBtn.href = url;
+        document.getElementById("confirmOverlay").hidden = false;
+        let left = 8;
+        const cd = document.getElementById("countdown");
+        const timer = setInterval(() => {
+          left -= 1;
+          cd.textContent = left;
+          if (left <= 0) { clearInterval(timer); window.location.href = url; }
+        }, 1000);
+        payBtn.addEventListener("click", () => clearInterval(timer));
         return;
       }
       form.style.display = "none";
       document.getElementById("thanks").style.display = "block";
       document.getElementById("thanks").scrollIntoView({ behavior: "smooth", block: "center" });
     } catch (err) {
+      window.removeEventListener("beforeunload", beforeUnload);
+      loading.hidden = true;
       msg.textContent = "Maaf, pesanan belum terkirim. Silakan coba lagi atau hubungi kami lewat email.";
       btn.disabled = false;
       btn.textContent = "Kirim pesanan";
