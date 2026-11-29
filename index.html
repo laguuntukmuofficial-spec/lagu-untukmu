@@ -738,6 +738,12 @@ Terima kasih sudah jadi tempat aku pulang</p>
     if (data.suasana === "Galau / Rindu" && (data.gaya === "Pop ceria" || data.gaya === "Jazz ceria")) {
       warnings.push("Suasana Galau / Rindu kurang cocok dengan gaya " + data.gaya + ". Pop balada, Akustik, Indie, atau Pop dangdut biasanya lebih pas.");
     }
+    if (data.momen === "Mengenang yang telah tiada" && (data.suasana === "Ceria" || data.suasana === "Semangat" || data.gaya === "Pop ceria" || data.gaya === "Jazz ceria" || data.gaya === "Pop dangdut")) {
+      warnings.push("Momen Mengenang yang telah tiada biasanya lebih pas dengan suasana Haru, Hangat, atau Tenang. Jika memang ingin lagu yang ceria untuk merayakan hidupnya, Anda tetap bisa melanjutkan.");
+    }
+    if (data.momen === "Minta maaf" && (data.suasana === "Ceria" || data.suasana === "Semangat")) {
+      warnings.push("Momen Minta maaf biasanya lebih tulus dengan suasana Hangat, Haru, atau Galau / Rindu daripada " + data.suasana + ".");
+    }
     if (data.gaya === "Lullaby" && data.suasana === "Semangat") {
       warnings.push("Gaya Lullaby (lagu nina bobo) kurang cocok dengan suasana Semangat.");
     }
