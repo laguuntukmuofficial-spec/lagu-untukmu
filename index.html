@@ -181,9 +181,9 @@
   .genre-card h3 { font-family: "Newsreader", serif; font-weight: 400; font-size: 22px; margin-bottom: 4px; }
   .genre-card p { color: var(--muted); font-size: 15px; margin-bottom: 12px; }
   .genre-card audio { width: 100%; }
-  .tip-box { margin-top: 24px; background: var(--panel); border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: 8px; padding: 18px 20px; }
-  .tip-box strong { display: block; color: var(--cream); font-weight: 600; margin-bottom: 8px; }
-  .tip-box ul { margin-left: 18px; color: var(--muted); font-size: 15px; }
+  .tip-box { margin-top: 24px; background: var(--cream-card); border: 1px solid var(--accent); border-radius: 8px; padding: 18px 20px; }
+  .tip-box strong { display: block; color: var(--ink); font-weight: 600; margin-bottom: 8px; }
+  .tip-box ul { margin-left: 18px; color: #2E4236; font-size: 15px; }
   .tip-box li { margin-bottom: 6px; }
   .warn-list { text-align: left; margin: 14px 0 6px 18px; color: var(--muted); }
   .warn-list li { margin-bottom: 8px; }
@@ -310,15 +310,15 @@ Terima kasih sudah jadi tempat aku pulang</p>
     <p class="section-lead">Potongan singkat tiap gaya musik, supaya Anda bisa memilih yang paling pas.</p>
     <div class="genre-grid" id="genreGrid">
       <div class="genre-card"><h3>Pop balada</h3><p>Piano dan string yang hangat, pelan dan menyentuh.</p><audio controls preload="metadata" src="samples/pop-balada.mp3"></audio></div>
-      <div class="genre-card"><h3>Akustik</h3><p>Petikan gitar akustik, sederhana dan intim.</p><audio controls preload="metadata" src="samples/akustik.mp3"></audio></div>
       <div class="genre-card"><h3>Pop ceria</h3><p>Riang, tepuk tangan, enak dinyanyikan bersama.</p><audio controls preload="metadata" src="samples/pop-ceria.mp3"></audio></div>
-      <div class="genre-card"><h3>Lullaby</h3><p>Lembut seperti lagu nina bobo.</p><audio controls preload="metadata" src="samples/lullaby.mp3"></audio></div>
-      <div class="genre-card"><h3>Band rock</h3><p>Gitar listrik dan drum penuh energi.</p><audio controls preload="metadata" src="samples/band-rock.mp3"></audio></div>
+      <div class="genre-card"><h3>Pop dangdut</h3><p>Kendang dan suling, asyik untuk joget.</p><audio controls preload="metadata" src="samples/pop-dangdut.mp3"></audio></div>
+      <div class="genre-card"><h3>Akustik</h3><p>Petikan gitar akustik, sederhana dan intim.</p><audio controls preload="metadata" src="samples/akustik.mp3"></audio></div>
+      <div class="genre-card"><h3>Indie</h3><p>Gitar jernih, jujur dan hangat.</p><audio controls preload="metadata" src="samples/indie.mp3"></audio></div>
       <div class="genre-card"><h3>R&amp;B</h3><p>Groove santai dan halus.</p><audio controls preload="metadata" src="samples/rnb.mp3"></audio></div>
       <div class="genre-card"><h3>Jazz slow</h3><p>Jazz pelan dan romantis, suasana lounge malam.</p><audio controls preload="metadata" src="samples/jazz-slow.mp3"></audio></div>
       <div class="genre-card"><h3>Jazz ceria</h3><p>Swing riang dengan tiupan terompet.</p><audio controls preload="metadata" src="samples/jazz-ceria.mp3"></audio></div>
-      <div class="genre-card"><h3>Pop dangdut</h3><p>Kendang dan suling, asyik untuk joget.</p><audio controls preload="metadata" src="samples/pop-dangdut.mp3"></audio></div>
-      <div class="genre-card"><h3>Indie</h3><p>Gitar jernih, jujur dan hangat.</p><audio controls preload="metadata" src="samples/indie.mp3"></audio></div>
+      <div class="genre-card"><h3>Band rock</h3><p>Gitar listrik dan drum penuh energi.</p><audio controls preload="metadata" src="samples/band-rock.mp3"></audio></div>
+      <div class="genre-card"><h3>Lullaby</h3><p>Lembut seperti lagu nina bobo.</p><audio controls preload="metadata" src="samples/lullaby.mp3"></audio></div>
       <div class="genre-card"><h3>Suara anak</h3><p>Dinyanyikan suara anak, polos dan menggemaskan.</p><audio controls preload="metadata" src="samples/suara-anak.mp3"></audio></div>
     </div>
   </div>
@@ -441,16 +441,24 @@ Terima kasih sudah jadi tempat aku pulang</p>
             <span class="label-text">Gaya musik *</span>
             <select name="gaya" required>
               <option value="" disabled selected>Pilih gaya...</option>
-              <option>Pop balada</option>
-              <option>Akustik</option>
-              <option>Pop ceria</option>
-              <option>Lullaby</option>
-              <option>Band rock</option>
-              <option>R&amp;B</option>
-              <option>Jazz slow</option>
-              <option>Jazz ceria</option>
-              <option>Pop dangdut</option>
-              <option>Indie</option>
+              <optgroup label="Pop">
+                <option>Pop balada</option>
+                <option>Pop ceria</option>
+                <option>Pop dangdut</option>
+              </optgroup>
+              <optgroup label="Akustik dan santai">
+                <option>Akustik</option>
+                <option>Indie</option>
+                <option>R&amp;B</option>
+              </optgroup>
+              <optgroup label="Jazz">
+                <option>Jazz slow</option>
+                <option>Jazz ceria</option>
+              </optgroup>
+              <optgroup label="Lainnya">
+                <option>Band rock</option>
+                <option>Lullaby</option>
+              </optgroup>
             </select>
           </label>
 
