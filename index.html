@@ -174,13 +174,19 @@
   }
   .email-hl { color: var(--cream); font-weight: 600; word-break: break-all; }
 
-  .lyric-preview { text-align: left; white-space: pre-line; font-family: "Newsreader", serif; font-size: 17px; line-height: 1.6; color: var(--cream); background: #0E1D16; border: 1px solid var(--line); border-radius: 8px; padding: 16px 18px; max-height: 40vh; overflow-y: auto; margin: 10px 0 16px; }
+  .lyric-preview { display: block; width: 100%; resize: vertical; text-align: left; white-space: pre-wrap; font-family: "Newsreader", serif; font-size: 17px; line-height: 1.6; color: var(--cream); background: #0E1D16; border: 1px solid var(--line); border-radius: 8px; padding: 16px 18px; max-height: 40vh; overflow-y: auto; margin: 10px 0 16px; }
   .overlay-card { max-height: 92vh; overflow-y: auto; }
   .genre-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; }
   .genre-card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 20px; }
   .genre-card h3 { font-family: "Newsreader", serif; font-weight: 400; font-size: 22px; margin-bottom: 4px; }
   .genre-card p { color: var(--muted); font-size: 15px; margin-bottom: 12px; }
   .genre-card audio { width: 100%; }
+  .addon { display: flex; gap: 12px; align-items: flex-start; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; cursor: pointer; font-size: 15px; color: var(--muted); }
+  .addon strong { color: var(--cream); font-weight: 600; }
+  .addon input { width: 20px; height: 20px; margin-top: 3px; accent-color: var(--accent); flex-shrink: 0; }
+  .addon:has(input:checked) { border-color: var(--accent); }
+  .total-box { font-size: 17px; color: var(--muted); }
+  .total-box strong { color: var(--cream); font-family: "Newsreader", serif; font-size: 24px; font-weight: 400; margin-left: 6px; }
   .tip-box { margin-top: 24px; background: var(--cream-card); border: 1px solid var(--accent); border-radius: 8px; padding: 18px 20px; }
   .tip-box strong { display: block; color: var(--ink); font-weight: 600; margin-bottom: 8px; }
   .tip-box ul { margin-left: 18px; color: #2E4236; font-size: 15px; }
@@ -254,7 +260,7 @@
 <section id="harga">
   <div class="wrap">
     <h2>Pilih panjang ceritanya.</h2>
-    <p class="section-lead">Harga sudah termasuk satu lagu dan satu file audio untuk Anda simpan.</p>
+    <p class="section-lead">Harga sudah termasuk satu lagu dan satu file audio untuk Anda simpan. Tambahkan garansi revisi 1x (Rp19.000 untuk 1 menit, Rp29.000 untuk 2 menit, Rp39.000 untuk 3 menit) jika ingin bisa mengubah lirik atau gaya musik setelah lagu jadi.</p>
     <div class="prices">
       <div class="price">
         <div class="dur">1 menit</div>
@@ -495,6 +501,14 @@ Terima kasih sudah jadi tempat aku pulang</p>
           </div>
         </fieldset>
 
+        <label class="addon">
+          <input type="checkbox" name="garansi" id="garansi" value="Ya">
+          <span><strong>Tambah garansi revisi 1x (<span id="hargaGaransi">+Rp19.000 / Rp29.000 / Rp39.000</span>)</strong><br>
+          Setelah lagu jadi, Anda bisa meminta 1x revisi lirik atau gaya musik dalam 3 hari. Tanpa garansi ini, lagu tidak bisa direvisi.</span>
+        </label>
+
+        <div class="total-box">Total: <strong id="totalHarga">Pilih durasi dulu</strong></div>
+
         <label class="field">
           <span class="label-text">Nama panggilan khusus (opsional)</span>
           <input type="text" name="panggilan" placeholder="Contoh: Bay, Din, jagoan kecil">
@@ -558,12 +572,14 @@ Terima kasih sudah jadi tempat aku pulang</p>
     <div class="check-icon">&#10003;</div>
     <h3>Lirik Anda sudah jadi</h3>
     <div id="lyricWrap" hidden>
-      <p>Berikut pratinjau lirik lagunya. Setelah pembayaran, lirik ini kami ubah menjadi lagu.</p>
-      <div class="lyric-preview" id="lyricPreview"></div>
+      <p>Berikut lirik lagunya. Anda bisa <strong>mengubah lirik langsung di kotak ini</strong> sebelum membayar. Setelah pembayaran, lirik inilah yang kami jadikan lagu.</p>
+      <textarea class="lyric-preview" id="lyricPreview" rows="12" maxlength="2500" aria-label="Lirik lagu, bisa diubah"></textarea>
+      <p class="small" id="lyricHint">Biarkan penanda seperti [Bait 1] dan [Reff] tetap ada supaya susunan lagunya rapi.</p>
+      <p class="form-msg" id="lyricMsg"></p>
     </div>
     <p>Link pembayaran juga kami kirim ke <span class="email-hl" id="confirmEmail"></span>. Jika tidak ada di kotak masuk, cek folder Spam atau Junk.</p>
     <a class="btn" id="payNowBtn" href="#">Lanjut ke pembayaran</a>
-    <p class="small" style="margin-top:14px;">Ada yang ingin diubah dari liriknya? Hubungi kami di <a href="mailto:laguuntukmu.official@gmail.com" style="color:var(--cream);">laguuntukmu.official@gmail.com</a> sebelum membayar.</p>
+    <p class="small" style="margin-top:14px;">Setelah lagu dibuat, perubahan hanya bisa dilakukan jika Anda menambahkan garansi revisi saat memesan.</p>
   </div>
 </div>
 
@@ -603,6 +619,19 @@ Terima kasih sudah jadi tempat aku pulang</p>
     syncOther(hubSel, "wrap-hubungan-lain", form.elements["hubungan_lain"], "Lainnya"));
   sapSel.addEventListener("change", () =>
     syncOther(sapSel, "wrap-sapaan-lain", form.elements["sapaan_lain"], "Tulis sendiri"));
+
+  // Hitung total harga dari durasi dan garansi revisi.
+  const HARGA = { "1 menit": 59000, "2 menit": 79000, "3 menit": 99000 };
+  const GARANSI = { "1 menit": 19000, "2 menit": 29000, "3 menit": 39000 };
+  function updateTotal() {
+    const d = form.querySelector('input[name="durasi"]:checked');
+    const el = document.getElementById("totalHarga");
+    if (!d) { el.textContent = "Pilih durasi dulu"; return; }
+    document.getElementById("hargaGaransi").textContent = "+Rp" + GARANSI[d.value].toLocaleString("id-ID");
+    const t = HARGA[d.value] + (form.elements["garansi"].checked ? GARANSI[d.value] : 0);
+    el.textContent = "Rp" + t.toLocaleString("id-ID");
+  }
+  form.querySelectorAll('input[name="durasi"], #garansi').forEach((i) => i.addEventListener("change", updateTotal));
 
   // Penghitung karakter untuk kolom kenangan.
   const kenEl = document.getElementById("kenangan");
@@ -661,6 +690,7 @@ Terima kasih sudah jadi tempat aku pulang</p>
 
     const data = Object.fromEntries(new FormData(form).entries());
     delete data.setuju;
+    data.garansi = form.elements["garansi"].checked ? "Ya" : "Tidak";
 
     // Jika pilihan "Lainnya" / "Tulis sendiri" dipakai, kirim isian teks sebagai nilai utama
     // supaya prompt lirik tidak menerima kata "Lainnya".
@@ -730,10 +760,35 @@ Terima kasih sudah jadi tempat aku pulang</p>
         if (result.lirik) {
           try { lirik = decodeURIComponent(result.lirik.replace(/\+/g, " ")); } catch (decErr) { lirik = result.lirik; }
         }
+        const lyricBox = document.getElementById("lyricPreview");
         if (lirik.trim()) {
-          document.getElementById("lyricPreview").textContent = lirik;
+          lyricBox.value = lirik;
           document.getElementById("lyricWrap").hidden = false;
         }
+        const liriAwal = lyricBox.value;
+        const lyricMsg = document.getElementById("lyricMsg");
+        payBtn.onclick = async (ev) => {
+          const baru = lyricBox.value.trim();
+          if (!lirik.trim() || baru === liriAwal.trim()) return; // tidak diubah: langsung ke Xendit
+          ev.preventDefault();
+          if (baru.length < 40) { lyricMsg.textContent = "Lirik terlalu pendek. Mohon periksa kembali."; return; }
+          lyricMsg.textContent = "";
+          payBtn.textContent = "Menyimpan lirik...";
+          payBtn.style.pointerEvents = "none";
+          try {
+            const r = await fetch(WEBHOOK_URL, {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ aksi: "update_lirik", invoice_url: url, lirik: baru })
+            });
+            if (!r.ok) throw new Error("status " + r.status);
+            window.location.href = url;
+          } catch (saveErr) {
+            lyricMsg.textContent = "Perubahan lirik belum tersimpan. Silakan coba lagi.";
+            payBtn.textContent = "Lanjut ke pembayaran";
+            payBtn.style.pointerEvents = "";
+          }
+        };
         document.getElementById("confirmOverlay").hidden = false;
         return;
       }
