@@ -533,6 +533,18 @@ Terima kasih sudah jadi tempat aku pulang</p>
   </div>
 </div>
 
+<div class="overlay" id="fullOverlay" hidden role="alertdialog" aria-live="assertive">
+  <div class="overlay-card">
+    <h3>Maaf, pesanan belum bisa kami proses</h3>
+    <p>Kapasitas pembuatan lagu kami sedang penuh untuk sementara. Anda <strong>belum dikenakan biaya apa pun</strong>.</p>
+    <p>Silakan coba lagi beberapa saat lagi. Tim kami sudah menerima pemberitahuan dan akan segera memulihkannya.</p>
+    <p class="small">Ada pertanyaan? Hubungi <a href="mailto:laguuntukmu.official@gmail.com" style="color:var(--cream);">laguuntukmu.official@gmail.com</a>.</p>
+    <div class="overlay-actions">
+      <button type="button" class="btn" onclick="document.getElementById('fullOverlay').hidden = true">Tutup</button>
+    </div>
+  </div>
+</div>
+
 <div class="overlay" id="confirmOverlay" hidden role="alertdialog" aria-live="assertive">
   <div class="overlay-card">
     <div class="check-icon">&#10003;</div>
@@ -690,6 +702,14 @@ Terima kasih sudah jadi tempat aku pulang</p>
       try { result = await res.json(); } catch (parseErr) { result = null; }
       window.removeEventListener("beforeunload", beforeUnload);
       loading.hidden = true;
+
+      // Kapasitas pembuatan lagu sedang habis: jangan lanjut ke pembayaran.
+      if (result && result.status === "penuh") {
+        document.getElementById("fullOverlay").hidden = false;
+        btn.disabled = false;
+        btn.textContent = "Kirim pesanan";
+        return;
+      }
 
       if (result && result.invoice_url) {
         // Tampilkan konfirmasi, lalu arahkan ke halaman pembayaran Xendit.
