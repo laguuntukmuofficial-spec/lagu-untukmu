@@ -181,10 +181,13 @@
   .genre-card h3 { font-family: "Newsreader", serif; font-weight: 400; font-size: 22px; margin-bottom: 4px; }
   .genre-card p { color: var(--muted); font-size: 15px; margin-bottom: 12px; }
   .genre-card audio { width: 100%; }
-  .addon { display: flex; gap: 12px; align-items: flex-start; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; cursor: pointer; font-size: 15px; color: var(--muted); }
-  .addon strong { color: var(--cream); font-weight: 600; }
-  .addon input { width: 20px; height: 20px; margin-top: 3px; accent-color: var(--accent); flex-shrink: 0; }
-  .addon:has(input:checked) { border-color: var(--accent); }
+  .addon { display: flex; gap: 12px; align-items: flex-start; background: #2A2A1A; border: 1.5px solid #8C7642; border-radius: 10px; padding: 14px 16px; cursor: pointer; font-size: 15px; color: #D8CDB4; transition: border-color .2s, background .2s; }
+  .addon strong { color: #E8C97A; font-weight: 600; }
+  .addon .addon-desc strong { color: #F1E9D8; }
+  .addon input { width: 20px; height: 20px; margin-top: 3px; accent-color: #C9A85C; flex-shrink: 0; }
+  .addon-badge { display: inline-block; font-size: 12px; font-weight: 600; background: #C9A85C; color: #11231B; padding: 2px 10px; border-radius: 6px; margin-bottom: 6px; }
+  .addon:hover { border-color: #C9A85C; }
+  .addon:has(input:checked) { border: 2px solid #E8C97A; background: #33301C; }
   .total-box { font-size: 17px; color: var(--muted); }
   .total-box strong { color: var(--cream); font-family: "Newsreader", serif; font-size: 24px; font-weight: 400; margin-left: 6px; }
   .tip-box { margin-top: 24px; background: var(--cream-card); border: 1px solid var(--accent); border-radius: 8px; padding: 18px 20px; }
@@ -512,8 +515,8 @@ Terima kasih sudah jadi tempat aku pulang</p>
 
         <label class="addon">
           <input type="checkbox" name="garansi" id="garansi" value="Ya">
-          <span><strong>Tambah garansi revisi 1x (<span id="hargaGaransi">+Rp19.000 / Rp29.000 / Rp39.000</span>)</strong><br>
-          Setelah lagu jadi, Anda bisa meminta 1x revisi dalam 3 hari, <strong>khusus untuk lirik dan gaya musik</strong>, dengan penerima dan momen yang sama. Tanpa garansi ini, lagu tidak bisa direvisi.</span>
+          <span><span class="addon-badge">Opsional</span><br><strong>Tambah garansi revisi 1x (<span id="hargaGaransi">+Rp19.000 / Rp29.000 / Rp39.000</span>)</strong><br>
+          <span class="addon-desc">Setelah lagu jadi, Anda bisa meminta 1x revisi dalam 3 hari, <strong>khusus untuk lirik dan gaya musik</strong>, dengan penerima dan momen yang sama. Tanpa garansi ini, lagu tidak bisa direvisi.</span></span>
         </label>
 
         <div class="total-box">Total: <strong id="totalHarga">Pilih durasi dulu</strong></div>
