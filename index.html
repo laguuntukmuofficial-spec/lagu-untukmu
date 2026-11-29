@@ -174,6 +174,22 @@
   }
   .email-hl { color: var(--cream); font-weight: 600; word-break: break-all; }
 
+  .lyric-preview { text-align: left; white-space: pre-line; font-family: "Newsreader", serif; font-size: 17px; line-height: 1.6; color: var(--cream); background: #0E1D16; border: 1px solid var(--line); border-radius: 8px; padding: 16px 18px; max-height: 40vh; overflow-y: auto; margin: 10px 0 16px; }
+  .overlay-card { max-height: 92vh; overflow-y: auto; }
+  .genre-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; }
+  .genre-card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 20px; }
+  .genre-card h3 { font-family: "Newsreader", serif; font-weight: 400; font-size: 22px; margin-bottom: 4px; }
+  .genre-card p { color: var(--muted); font-size: 15px; margin-bottom: 12px; }
+  .genre-card audio { width: 100%; }
+  .tip-box { margin-top: 24px; background: var(--panel); border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: 8px; padding: 18px 20px; }
+  .tip-box strong { display: block; color: var(--cream); font-weight: 600; margin-bottom: 8px; }
+  .tip-box ul { margin-left: 18px; color: var(--muted); font-size: 15px; }
+  .tip-box li { margin-bottom: 6px; }
+  .warn-list { text-align: left; margin: 14px 0 6px 18px; color: var(--muted); }
+  .warn-list li { margin-bottom: 8px; }
+  .overlay-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 10px; }
+  .btn-ghost { background: transparent; color: var(--cream); border: 1px solid var(--line); }
+
   /* Footer */
   footer { border-top: 1px solid var(--line); padding: 40px 0; }
   .footer-row { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px; align-items: center; }
@@ -287,6 +303,27 @@ Terima kasih sudah jadi tempat aku pulang</p>
   </div>
 </section>
 
+<!-- CONTOH PER GAYA -->
+<section id="contoh-gaya">
+  <div class="wrap">
+    <h2>Dengarkan dulu gayanya.</h2>
+    <p class="section-lead">Potongan singkat tiap gaya musik, supaya Anda bisa memilih yang paling pas.</p>
+    <div class="genre-grid" id="genreGrid">
+      <div class="genre-card"><h3>Pop balada</h3><p>Piano dan string yang hangat, pelan dan menyentuh.</p><audio controls preload="metadata" src="samples/pop-balada.mp3"></audio></div>
+      <div class="genre-card"><h3>Akustik</h3><p>Petikan gitar akustik, sederhana dan intim.</p><audio controls preload="metadata" src="samples/akustik.mp3"></audio></div>
+      <div class="genre-card"><h3>Pop ceria</h3><p>Riang, tepuk tangan, enak dinyanyikan bersama.</p><audio controls preload="metadata" src="samples/pop-ceria.mp3"></audio></div>
+      <div class="genre-card"><h3>Lullaby</h3><p>Lembut seperti lagu nina bobo.</p><audio controls preload="metadata" src="samples/lullaby.mp3"></audio></div>
+      <div class="genre-card"><h3>Band rock</h3><p>Gitar listrik dan drum penuh energi.</p><audio controls preload="metadata" src="samples/band-rock.mp3"></audio></div>
+      <div class="genre-card"><h3>R&amp;B</h3><p>Groove santai dan halus.</p><audio controls preload="metadata" src="samples/rnb.mp3"></audio></div>
+      <div class="genre-card"><h3>Jazz slow</h3><p>Jazz pelan dan romantis, suasana lounge malam.</p><audio controls preload="metadata" src="samples/jazz-slow.mp3"></audio></div>
+      <div class="genre-card"><h3>Jazz ceria</h3><p>Swing riang dengan tiupan terompet.</p><audio controls preload="metadata" src="samples/jazz-ceria.mp3"></audio></div>
+      <div class="genre-card"><h3>Pop dangdut</h3><p>Kendang dan suling, asyik untuk joget.</p><audio controls preload="metadata" src="samples/pop-dangdut.mp3"></audio></div>
+      <div class="genre-card"><h3>Indie</h3><p>Gitar jernih, jujur dan hangat.</p><audio controls preload="metadata" src="samples/indie.mp3"></audio></div>
+      <div class="genre-card"><h3>Suara anak</h3><p>Dinyanyikan suara anak, polos dan menggemaskan.</p><audio controls preload="metadata" src="samples/suara-anak.mp3"></audio></div>
+    </div>
+  </div>
+</section>
+
 <!-- FORM -->
 <section id="form">
   <div class="wrap order">
@@ -294,6 +331,14 @@ Terima kasih sudah jadi tempat aku pulang</p>
       <div class="eyebrow">Mulai dari cerita Anda</div>
       <h2>Siapa yang ingin Anda bahagiakan?</h2>
       <p class="section-lead" style="margin-bottom:0;">Tak perlu pandai merangkai kata. Ceritakan dengan cara Anda sendiri, biarkan kami mengubahnya menjadi nada. Setelah pesanan dikirim, Anda langsung diarahkan ke halaman pembayaran, dan link pembayaran juga dikirim ke email Anda.</p>
+      <div class="tip-box">
+        <strong>Tips supaya lagu terasa personal</strong>
+        <ul>
+          <li>Tulis kenangan yang spesifik: kapan, di mana, apa yang terjadi. Contoh: "Setiap Minggu pagi Ibu masak nasi uduk sambil nyanyi lagu lama."</li>
+          <li>Sebutkan kebiasaan atau kata-kata khas penerima, karena itu yang membuat lagu terasa "dia banget".</li>
+          <li>Pastikan ejaan nama dan panggilan sudah benar. Kami memakainya persis seperti yang Anda tulis.</li>
+        </ul>
+      </div>
       <p class="small">Kolom bertanda * wajib diisi. Nama panggilan khusus bersifat opsional.</p>
     </div>
 
@@ -377,7 +422,8 @@ Terima kasih sudah jadi tempat aku pulang</p>
 
         <label class="field">
           <span class="label-text">Kenangan bersama *</span>
-          <textarea name="kenangan" placeholder="Ceritakan kenangan bersama dalam 2 sampai 4 kalimat." required></textarea>
+          <textarea name="kenangan" id="kenangan" placeholder="Ceritakan kenangan bersama dalam 2 sampai 4 kalimat." required minlength="40"></textarea>
+          <span class="hint" id="kenanganCount">Minimal 40 karakter, supaya lagunya personal. (0/40)</span>
         </label>
 
         <label class="field">
@@ -401,7 +447,10 @@ Terima kasih sudah jadi tempat aku pulang</p>
               <option>Lullaby</option>
               <option>Band rock</option>
               <option>R&amp;B</option>
-              <option>Jazz</option>
+              <option>Jazz slow</option>
+              <option>Jazz ceria</option>
+              <option>Pop dangdut</option>
+              <option>Indie</option>
             </select>
           </label>
 
@@ -416,6 +465,8 @@ Terima kasih sudah jadi tempat aku pulang</p>
           <div class="options">
             <label><input type="radio" name="suara" value="Wanita" required>Wanita</label>
             <label><input type="radio" name="suara" value="Pria">Pria</label>
+            <label><input type="radio" name="suara" value="Anak laki-laki">Anak laki-laki</label>
+            <label><input type="radio" name="suara" value="Anak perempuan">Anak perempuan</label>
           </div>
         </fieldset>
 
@@ -469,13 +520,30 @@ Terima kasih sudah jadi tempat aku pulang</p>
   </div>
 </div>
 
+<div class="overlay" id="warnOverlay" hidden role="alertdialog" aria-live="assertive">
+  <div class="overlay-card">
+    <h3>Cek sebentar sebelum lanjut</h3>
+    <p>Ada pilihan yang mungkin kurang cocok:</p>
+    <ul class="warn-list" id="warnList"></ul>
+    <p>Apakah Anda yakin ingin meneruskan pesanan?</p>
+    <div class="overlay-actions">
+      <button type="button" class="btn btn-ghost" id="warnBack">Ubah pilihan</button>
+      <button type="button" class="btn" id="warnGo">Ya, lanjutkan</button>
+    </div>
+  </div>
+</div>
+
 <div class="overlay" id="confirmOverlay" hidden role="alertdialog" aria-live="assertive">
   <div class="overlay-card">
     <div class="check-icon">&#10003;</div>
-    <h3>Pesanan Anda sudah diterima</h3>
+    <h3>Lirik Anda sudah jadi</h3>
+    <div id="lyricWrap" hidden>
+      <p>Berikut pratinjau lirik lagunya. Setelah pembayaran, lirik ini kami ubah menjadi lagu.</p>
+      <div class="lyric-preview" id="lyricPreview"></div>
+    </div>
     <p>Link pembayaran juga kami kirim ke <span class="email-hl" id="confirmEmail"></span>. Jika tidak ada di kotak masuk, cek folder Spam atau Junk.</p>
-    <p>Anda akan diarahkan ke halaman pembayaran dalam <strong id="countdown">8</strong> detik.</p>
-    <a class="btn" id="payNowBtn" href="#">Lanjut ke pembayaran sekarang</a>
+    <a class="btn" id="payNowBtn" href="#">Lanjut ke pembayaran</a>
+    <p class="small" style="margin-top:14px;">Ada yang ingin diubah dari liriknya? Hubungi kami di <a href="mailto:laguuntukmu.official@gmail.com" style="color:var(--cream);">laguuntukmu.official@gmail.com</a> sebelum membayar.</p>
   </div>
 </div>
 
@@ -516,6 +584,45 @@ Terima kasih sudah jadi tempat aku pulang</p>
   sapSel.addEventListener("change", () =>
     syncOther(sapSel, "wrap-sapaan-lain", form.elements["sapaan_lain"], "Tulis sendiri"));
 
+  // Penghitung karakter untuk kolom kenangan.
+  const kenEl = document.getElementById("kenangan");
+  const kenCount = document.getElementById("kenanganCount");
+  kenEl.addEventListener("input", () => {
+    const n = kenEl.value.trim().length;
+    kenCount.textContent = n >= 40
+      ? "Bagus, cerita Anda sudah cukup detail. (" + n + " karakter)"
+      : "Minimal 40 karakter, supaya lagunya personal. (" + n + "/40)";
+  });
+
+  // Sembunyikan kartu contoh lagu yang file audionya belum diupload.
+  document.querySelectorAll(".genre-card audio").forEach((a) => {
+    a.addEventListener("error", () => {
+      a.closest(".genre-card").remove();
+      const grid = document.getElementById("genreGrid");
+      if (grid && !grid.querySelector(".genre-card")) document.getElementById("contoh-gaya").remove();
+    });
+    a.load();
+  });
+
+  // Tampilkan daftar peringatan; hasilnya true jika pembeli memilih lanjut.
+  function askWarning(items) {
+    return new Promise((resolve) => {
+      const overlay = document.getElementById("warnOverlay");
+      const list = document.getElementById("warnList");
+      list.innerHTML = "";
+      items.forEach((t) => { const li = document.createElement("li"); li.textContent = t; list.appendChild(li); });
+      overlay.hidden = false;
+      const done = (ok) => {
+        overlay.hidden = true;
+        document.getElementById("warnBack").onclick = null;
+        document.getElementById("warnGo").onclick = null;
+        resolve(ok);
+      };
+      document.getElementById("warnBack").onclick = () => done(false);
+      document.getElementById("warnGo").onclick = () => done(true);
+    });
+  }
+
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
     msg.textContent = "";
@@ -542,6 +649,26 @@ Terima kasih sudah jadi tempat aku pulang</p>
     delete data.hubungan_lain;
     delete data.sapaan_lain;
     data.sumber = "landing-page";
+
+    if ((data.kenangan || "").trim().length < 40) {
+      msg.textContent = "Cerita kenangan minimal 40 karakter, supaya lagunya terasa personal.";
+      form.elements["kenangan"].focus();
+      return;
+    }
+
+    // Cek pilihan yang kurang cocok, lalu minta konfirmasi pembeli.
+    const warnings = [];
+    const anak = data.suara === "Anak laki-laki" || data.suara === "Anak perempuan";
+    if (anak && data.hubungan === "Pasangan") {
+      warnings.push("Suara anak dipilih untuk lagu kepada pasangan. Lirik dari suara anak akan bernuansa sayang keluarga, bukan romantis.");
+    }
+    if (anak && (data.momen === "Pernikahan" || data.momen === "Anniversary")) {
+      warnings.push("Suara anak dipilih untuk momen " + data.momen + ". Lagu akan terdengar seperti dinyanyikan anak untuk orang tuanya.");
+    }
+    if (data.gaya === "Lullaby" && data.suasana === "Semangat") {
+      warnings.push("Gaya Lullaby (lagu nina bobo) kurang cocok dengan suasana Semangat.");
+    }
+    if (warnings.length && !(await askWarning(warnings))) return;
 
     btn.disabled = true;
     btn.textContent = "Mengirim...";
@@ -570,15 +697,16 @@ Terima kasih sudah jadi tempat aku pulang</p>
         document.getElementById("confirmEmail").textContent = data.email;
         const payBtn = document.getElementById("payNowBtn");
         payBtn.href = url;
+        // Lirik dikirim Make dalam bentuk ter-encode (encodeURL) supaya JSON tetap valid.
+        let lirik = "";
+        if (result.lirik) {
+          try { lirik = decodeURIComponent(result.lirik.replace(/\+/g, " ")); } catch (decErr) { lirik = result.lirik; }
+        }
+        if (lirik.trim()) {
+          document.getElementById("lyricPreview").textContent = lirik;
+          document.getElementById("lyricWrap").hidden = false;
+        }
         document.getElementById("confirmOverlay").hidden = false;
-        let left = 8;
-        const cd = document.getElementById("countdown");
-        const timer = setInterval(() => {
-          left -= 1;
-          cd.textContent = left;
-          if (left <= 0) { clearInterval(timer); window.location.href = url; }
-        }, 1000);
-        payBtn.addEventListener("click", () => clearInterval(timer));
         return;
       }
       form.style.display = "none";
