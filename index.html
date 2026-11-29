@@ -223,9 +223,9 @@
 <main>
 <section class="hero" style="border-top:none;">
   <div class="wrap">
-    <div class="eyebrow">Hadiah personal, dalam bentuk lagu</div>
-    <h1>Lagu yang hanya dibuat untuk orang yang Anda sayangi</h1>
-    <p class="lead">Ada rasa yang tak cukup diucapkan. Ceritakan kenangan dan cinta Anda, lalu kami ubah menjadi lagu personal yang bisa didengarkan dan dibagikan.</p>
+    <div class="eyebrow" id="heroEyebrow">Hadiah personal, dalam bentuk lagu</div>
+    <h1 id="heroTitle">Lagu yang hanya dibuat untuk orang yang Anda sayangi</h1>
+    <p class="lead" id="heroLead">Ada rasa yang tak cukup diucapkan. Ceritakan kenangan dan cinta Anda, lalu kami ubah menjadi lagu personal yang bisa didengarkan dan dibagikan.</p>
     <a class="btn" href="#form">Pesan lagu sekarang</a>
     <p class="small">Harga mulai dari Rp59.000</p>
   </div>
@@ -405,11 +405,19 @@ Terima kasih sudah jadi tempat aku pulang</p>
             <span class="label-text">Momen atau acara *</span>
             <select name="momen" required>
               <option value="" disabled selected>Pilih momen...</option>
-              <option>Ulang tahun</option>
-              <option>Pernikahan</option>
-              <option>Anniversary</option>
-              <option>Hari Ibu</option>
-              <option>Tanpa acara khusus</option>
+              <optgroup label="Perayaan">
+                <option>Ulang tahun</option>
+                <option>Pernikahan</option>
+                <option>Anniversary</option>
+                <option>Hari Ibu</option>
+                <option>Tanpa acara khusus</option>
+              </optgroup>
+              <optgroup label="Ungkapan perasaan">
+                <option>Rindu / LDR</option>
+                <option>Minta maaf</option>
+                <option>Perpisahan</option>
+                <option>Mengenang yang telah tiada</option>
+              </optgroup>
             </select>
           </label>
 
@@ -422,6 +430,7 @@ Terima kasih sudah jadi tempat aku pulang</p>
               <option>Ceria</option>
               <option>Tenang</option>
               <option>Semangat</option>
+              <option>Galau / Rindu</option>
             </select>
           </label>
         </div>
@@ -620,6 +629,14 @@ Terima kasih sudah jadi tempat aku pulang</p>
   sapSel.addEventListener("change", () =>
     syncOther(sapSel, "wrap-sapaan-lain", form.elements["sapaan_lain"], "Tulis sendiri"));
 
+  // Versi halaman untuk promosi galau: tautan dengan ?tema=galau
+  if (new URLSearchParams(location.search).get("tema") === "galau") {
+    document.getElementById("heroEyebrow").textContent = "Untuk rasa yang belum sempat tersampaikan";
+    document.getElementById("heroTitle").textContent = "Ada rindu atau maaf yang belum sempat terucap?";
+    document.getElementById("heroLead").textContent = "Ceritakan rindu, maaf, atau kenangan Anda. Kami ubah menjadi lagu personal yang jujur dan menyentuh, untuk dia yang jauh, yang pernah terluka, atau yang telah tiada.";
+    form.elements["suasana"].value = "Galau / Rindu";
+  }
+
   // Hitung total harga dari durasi dan garansi revisi.
   const HARGA = { "1 menit": 59000, "2 menit": 79000, "3 menit": 99000 };
   const GARANSI = { "1 menit": 19000, "2 menit": 29000, "3 menit": 39000 };
@@ -714,6 +731,9 @@ Terima kasih sudah jadi tempat aku pulang</p>
     }
     if (anak && (data.momen === "Pernikahan" || data.momen === "Anniversary")) {
       warnings.push("Suara anak dipilih untuk momen " + data.momen + ". Lagu akan terdengar seperti dinyanyikan anak untuk orang tuanya.");
+    }
+    if (data.suasana === "Galau / Rindu" && (data.gaya === "Pop ceria" || data.gaya === "Jazz ceria")) {
+      warnings.push("Suasana Galau / Rindu kurang cocok dengan gaya " + data.gaya + ". Pop balada, Akustik, Indie, atau Pop dangdut biasanya lebih pas.");
     }
     if (data.gaya === "Lullaby" && data.suasana === "Semangat") {
       warnings.push("Gaya Lullaby (lagu nina bobo) kurang cocok dengan suasana Semangat.");
