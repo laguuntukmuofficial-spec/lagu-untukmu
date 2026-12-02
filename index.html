@@ -174,6 +174,7 @@
   }
   .email-hl { color: var(--cream); font-weight: 600; word-break: break-all; }
 
+  .genre-hint { display: block; margin-top: 6px; font-size: 13px; color: #E8C97A; }
   .lyric-note-box { text-align: left; background: #2A2A1A; border: 1px solid #8C7642; color: #D8CDB4; border-radius: 8px; padding: 10px 14px; font-size: 14px; line-height: 1.5; margin: 10px 0 0; }
   .lyric-note-box strong { color: #E8C97A; font-weight: 600; }
   .btn-reset { font-size: 14px; padding: 8px 14px; border-radius: 8px; cursor: pointer; margin: -6px 0 10px; }
@@ -233,7 +234,7 @@
     <h1 id="heroTitle">Lagu yang hanya dibuat untuk orang yang Anda sayangi</h1>
     <p class="lead" id="heroLead">Ada rasa yang tak cukup diucapkan. Ceritakan kenangan dan cinta Anda, lalu kami ubah menjadi lagu personal yang bisa didengarkan dan dibagikan.</p>
     <a class="btn" href="#form">Pesan lagu sekarang</a>
-    <p class="small">Harga mulai dari Rp59.000</p>
+    <p class="small">Harga mulai dari Rp47.000</p>
   </div>
 </section>
 
@@ -270,19 +271,19 @@
     <div class="prices">
       <div class="price">
         <div class="dur">1 menit</div>
-        <div class="amount">Rp59.000</div>
+        <div class="amount">Rp47.000</div>
         <p>Singkat, manis, dan langsung pada inti perasaan.</p>
         <a class="btn" href="#form">Pilih 1 menit</a>
       </div>
       <div class="price featured">
         <div class="dur">2 menit</div>
-        <div class="amount">Rp79.000</div>
+        <div class="amount">Rp67.000</div>
         <p>Ruang lebih untuk kenangan berdua. Pilihan yang paling banyak dipesan.</p>
         <a class="btn" href="#form">Pilih 2 menit</a>
       </div>
       <div class="price">
         <div class="dur">3 menit</div>
-        <div class="amount">Rp99.000</div>
+        <div class="amount">Rp87.000</div>
         <p>Untuk cerita yang ingin lebih lama tinggal.</p>
         <a class="btn" href="#form">Pilih 3 menit</a>
       </div>
@@ -329,6 +330,7 @@ Terima kasih sudah jadi tempat aku pulang</p>
       <div class="genre-card"><h3>R&amp;B</h3><p>Groove santai dan halus.</p><audio controls preload="metadata" src="samples/rnb.mp3"></audio></div>
       <div class="genre-card"><h3>Jazz slow</h3><p>Jazz pelan dan romantis, suasana lounge malam.</p><audio controls preload="metadata" src="samples/jazz-slow.mp3"></audio></div>
       <div class="genre-card"><h3>Jazz ceria</h3><p>Swing riang dengan tiupan terompet.</p><audio controls preload="metadata" src="samples/jazz-ceria.mp3"></audio></div>
+      <div class="genre-card"><h3>Reggae</h3><p>Santai dan ceria, groove khas pantai.</p><audio controls preload="metadata" src="samples/reggae.mp3"></audio></div>
       <div class="genre-card"><h3>Band rock</h3><p>Gitar listrik dan drum penuh energi.</p><audio controls preload="metadata" src="samples/band-rock.mp3"></audio></div>
       <div class="genre-card"><h3>Lullaby</h3><p>Lembut seperti lagu nina bobo.</p><audio controls preload="metadata" src="samples/lullaby.mp3"></audio></div>
       <div class="genre-card"><h3>Suara anak</h3><p>Dinyanyikan suara anak, polos dan menggemaskan.</p><audio controls preload="metadata" src="samples/suara-anak.mp3"></audio></div>
@@ -436,6 +438,7 @@ Terima kasih sudah jadi tempat aku pulang</p>
               <option>Ceria</option>
               <option>Tenang</option>
               <option>Semangat</option>
+              <option>Lucu</option>
               <option>Galau / Rindu</option>
             </select>
           </label>
@@ -477,10 +480,12 @@ Terima kasih sudah jadi tempat aku pulang</p>
                 <option>Jazz ceria</option>
               </optgroup>
               <optgroup label="Lainnya">
+                <option>Reggae</option>
                 <option>Band rock</option>
                 <option>Lullaby</option>
               </optgroup>
             </select>
+            <span class="genre-hint" id="genreHint" hidden></span>
           </label>
 
           <label class="field">
@@ -510,9 +515,9 @@ Terima kasih sudah jadi tempat aku pulang</p>
         <fieldset class="choice">
           <legend>Durasi lagu *</legend>
           <div class="options">
-            <label><input type="radio" name="durasi" value="1 menit" required>1 menit (Rp59.000)</label>
-            <label><input type="radio" name="durasi" value="2 menit">2 menit (Rp79.000)</label>
-            <label><input type="radio" name="durasi" value="3 menit">3 menit (Rp99.000)</label>
+            <label><input type="radio" name="durasi" value="1 menit" required>1 menit (Rp47.000)</label>
+            <label><input type="radio" name="durasi" value="2 menit">2 menit (Rp67.000)</label>
+            <label><input type="radio" name="durasi" value="3 menit">3 menit (Rp87.000)</label>
           </div>
         </fieldset>
 
@@ -655,8 +660,27 @@ Terima kasih sudah jadi tempat aku pulang</p>
     return "";
   }
 
+  // Rekomendasi gaya musik sesuai suasana.
+  const REKOMENDASI = {
+    "Hangat": "Pop balada, Akustik, Indie, R&B",
+    "Haru": "Pop balada, Akustik, Jazz slow",
+    "Ceria": "Pop ceria, Pop dangdut, Reggae, Jazz ceria",
+    "Tenang": "Akustik, Lullaby, Jazz slow, Indie",
+    "Semangat": "Band rock, Pop ceria, Pop dangdut",
+    "Galau / Rindu": "Pop balada, Indie, Akustik",
+    "Lucu": "Pop dangdut, Reggae, Pop ceria, Jazz ceria"
+  };
+  function updateGenreHint() {
+    const hint = document.getElementById("genreHint");
+    const r = REKOMENDASI[form.elements["suasana"].value];
+    hint.hidden = !r;
+    if (r) hint.textContent = "Cocok untuk suasana " + form.elements["suasana"].value + ": " + r;
+  }
+  form.elements["suasana"].addEventListener("change", updateGenreHint);
+  updateGenreHint();
+
   // Hitung total harga dari durasi dan garansi revisi.
-  const HARGA = { "1 menit": 59000, "2 menit": 79000, "3 menit": 99000 };
+  const HARGA = { "1 menit": 47000, "2 menit": 67000, "3 menit": 87000 };
   const GARANSI = { "1 menit": 19000, "2 menit": 29000, "3 menit": 39000 };
   function updateTotal() {
     const d = form.querySelector('input[name="durasi"]:checked');
@@ -753,11 +777,14 @@ Terima kasih sudah jadi tempat aku pulang</p>
     if (data.suasana === "Galau / Rindu" && (data.gaya === "Pop ceria" || data.gaya === "Jazz ceria")) {
       warnings.push("Suasana Galau / Rindu kurang cocok dengan gaya " + data.gaya + ". Pop balada, Akustik, Indie, atau Pop dangdut biasanya lebih pas.");
     }
-    if (data.momen === "Mengenang yang telah tiada" && (data.suasana === "Ceria" || data.suasana === "Semangat" || data.gaya === "Pop ceria" || data.gaya === "Jazz ceria" || data.gaya === "Pop dangdut")) {
+    if (data.momen === "Mengenang yang telah tiada" && (data.suasana === "Ceria" || data.suasana === "Semangat" || data.suasana === "Lucu" || data.gaya === "Pop ceria" || data.gaya === "Jazz ceria" || data.gaya === "Pop dangdut")) {
       warnings.push("Momen Mengenang yang telah tiada biasanya lebih pas dengan suasana Haru, Hangat, atau Tenang. Jika memang ingin lagu yang ceria untuk merayakan hidupnya, Anda tetap bisa melanjutkan.");
     }
-    if (data.momen === "Minta maaf" && (data.suasana === "Ceria" || data.suasana === "Semangat")) {
+    if (data.momen === "Minta maaf" && (data.suasana === "Ceria" || data.suasana === "Semangat" || data.suasana === "Lucu")) {
       warnings.push("Momen Minta maaf biasanya lebih tulus dengan suasana Hangat, Haru, atau Galau / Rindu daripada " + data.suasana + ".");
+    }
+    if (data.gaya === "Reggae" && (data.momen === "Mengenang yang telah tiada" || data.suasana === "Haru" || data.suasana === "Galau / Rindu")) {
+      warnings.push("Gaya Reggae bernuansa santai dan ceria, jadi kurang cocok untuk lagu yang sangat haru atau sedih. Pop balada, Akustik, atau Indie biasanya lebih pas.");
     }
     if (data.gaya === "Lullaby" && data.suasana === "Semangat") {
       warnings.push("Gaya Lullaby (lagu nina bobo) kurang cocok dengan suasana Semangat.");
@@ -818,7 +845,7 @@ Terima kasih sudah jadi tempat aku pulang</p>
         });
         resetBtn.onclick = () => { lyricBox.value = liriAwal; resetBtn.hidden = true; lyricMsg.textContent = ""; };
         payBtn.onclick = async (ev) => {
-          const baru = lyricBox.value.trim();
+          const baru = lyricBox.value.trim().replace(/["\u201C\u201D]/g, "'");
           if (!lirik.trim() || baru === liriAwal.trim()) return; // tidak diubah: langsung ke Xendit
           ev.preventDefault();
           const cekLirik = periksaLirik(liriAwal, baru);
