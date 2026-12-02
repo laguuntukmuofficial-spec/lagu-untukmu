@@ -89,7 +89,10 @@
   .price.featured { background: var(--cream-card); color: var(--ink); border-color: var(--cream-card); }
   .price .dur { font-size: 16px; color: var(--muted); }
   .price.featured .dur { color: #5B6A60; }
-  .price .amount { font-family: "Newsreader", serif; font-size: 40px; margin: 10px 0 14px; }
+  .price .amount { font-family: "Newsreader", serif; font-size: 40px; margin: 4px 0 14px; }
+  .price .was { font-size: 16px; color: var(--muted); text-decoration: line-through; margin-top: 10px; }
+  .price.featured .was { color: #6E7B71; }
+  .launch-tag { display: inline-block; font-size: 13px; font-weight: 600; background: #C9A85C; color: #11231B; padding: 3px 12px; border-radius: 6px; margin-bottom: 14px; }
   .price p { font-size: 16px; color: var(--muted); margin-bottom: 22px; flex: 1; }
   .price.featured p { color: #4E5C52; }
   .price .btn { text-align: center; }
@@ -234,7 +237,7 @@
     <h1 id="heroTitle">Lagu yang hanya dibuat untuk orang yang Anda sayangi</h1>
     <p class="lead" id="heroLead">Ada rasa yang tak cukup diucapkan. Ceritakan kenangan dan cinta Anda, lalu kami ubah menjadi lagu personal yang bisa didengarkan dan dibagikan.</p>
     <a class="btn" href="#form">Pesan lagu sekarang</a>
-    <p class="small">Harga mulai dari Rp47.000</p>
+    <p class="small">Harga peluncuran mulai dari Rp49.000</p>
   </div>
 </section>
 
@@ -266,24 +269,28 @@
 <!-- HARGA -->
 <section id="harga">
   <div class="wrap">
+    <span class="launch-tag">Harga peluncuran, waktu terbatas</span>
     <h2>Pilih panjang ceritanya.</h2>
     <p class="section-lead">Harga sudah termasuk satu lagu dan satu file audio untuk Anda simpan. Tambahkan garansi revisi 1x (Rp19.000 untuk 1 menit, Rp29.000 untuk 2 menit, Rp39.000 untuk 3 menit) jika ingin bisa mengubah lirik atau gaya musik setelah lagu jadi.</p>
     <div class="prices">
       <div class="price">
         <div class="dur">1 menit</div>
-        <div class="amount">Rp47.000</div>
+        <div class="was">Rp79.000</div>
+        <div class="amount">Rp49.000</div>
         <p>Singkat, manis, dan langsung pada inti perasaan.</p>
         <a class="btn" href="#form">Pilih 1 menit</a>
       </div>
       <div class="price featured">
         <div class="dur">2 menit</div>
-        <div class="amount">Rp67.000</div>
+        <div class="was">Rp99.000</div>
+        <div class="amount">Rp69.000</div>
         <p>Ruang lebih untuk kenangan berdua. Pilihan yang paling banyak dipesan.</p>
         <a class="btn" href="#form">Pilih 2 menit</a>
       </div>
       <div class="price">
         <div class="dur">3 menit</div>
-        <div class="amount">Rp87.000</div>
+        <div class="was">Rp129.000</div>
+        <div class="amount">Rp89.000</div>
         <p>Untuk cerita yang ingin lebih lama tinggal.</p>
         <a class="btn" href="#form">Pilih 3 menit</a>
       </div>
@@ -515,9 +522,9 @@ Terima kasih sudah jadi tempat aku pulang</p>
         <fieldset class="choice">
           <legend>Durasi lagu *</legend>
           <div class="options">
-            <label><input type="radio" name="durasi" value="1 menit" required>1 menit (Rp47.000)</label>
-            <label><input type="radio" name="durasi" value="2 menit">2 menit (Rp67.000)</label>
-            <label><input type="radio" name="durasi" value="3 menit">3 menit (Rp87.000)</label>
+            <label><input type="radio" name="durasi" value="1 menit" required>1 menit (Rp49.000)</label>
+            <label><input type="radio" name="durasi" value="2 menit">2 menit (Rp69.000)</label>
+            <label><input type="radio" name="durasi" value="3 menit">3 menit (Rp89.000)</label>
           </div>
         </fieldset>
 
@@ -680,7 +687,7 @@ Terima kasih sudah jadi tempat aku pulang</p>
   updateGenreHint();
 
   // Hitung total harga dari durasi dan garansi revisi.
-  const HARGA = { "1 menit": 47000, "2 menit": 67000, "3 menit": 87000 };
+  const HARGA = { "1 menit": 49000, "2 menit": 69000, "3 menit": 89000 };
   const GARANSI = { "1 menit": 19000, "2 menit": 29000, "3 menit": 39000 };
   function updateTotal() {
     const d = form.querySelector('input[name="durasi"]:checked');
