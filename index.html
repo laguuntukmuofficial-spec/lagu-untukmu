@@ -90,7 +90,13 @@
   .price .dur { font-size: 16px; color: var(--muted); }
   .price.featured .dur { color: #5B6A60; }
   .price .amount { font-family: "Newsreader", serif; font-size: 40px; margin: 4px 0 14px; }
-  .price .was { font-size: 16px; color: var(--muted); text-decoration: line-through; margin-top: 10px; }
+  .was-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+  .price .was { font-family: "Newsreader", serif; font-style: italic; font-size: 22px; color: #D9906A; text-decoration: line-through; text-decoration-thickness: 2px; text-decoration-color: #D9906A; }
+  .price.featured .was { color: #B5673F; text-decoration-color: #B5673F; }
+  .save-pill { font-size: 12px; font-weight: 600; letter-spacing: .02em; background: #C9A85C; color: #11231B; padding: 3px 10px; border-radius: 20px; }
+  .price.featured .save-pill { background: #11231B; color: #E8C97A; }
+  fieldset.flash { animation: flash 1.4s ease; }
+  @keyframes flash { 0%,100% { box-shadow: none; } 30% { box-shadow: 0 0 0 3px #C9A85C; } }
   .price.featured .was { color: #6E7B71; }
   .launch-tag { display: inline-block; font-size: 13px; font-weight: 600; background: #C9A85C; color: #11231B; padding: 3px 12px; border-radius: 6px; margin-bottom: 14px; }
   .price p { font-size: 16px; color: var(--muted); margin-bottom: 22px; flex: 1; }
@@ -178,6 +184,7 @@
   }
   .email-hl { color: var(--cream); font-weight: 600; word-break: break-all; }
 
+  .genre-moment { display: block; font-size: 13px; color: #E8C97A; margin: -2px 0 8px; }
   .genre-hint { display: block; margin-top: 6px; font-size: 13px; color: #E8C97A; }
   .lyric-note-box { text-align: left; background: #2A2A1A; border: 1px solid #8C7642; color: #D8CDB4; border-radius: 8px; padding: 10px 14px; font-size: 14px; line-height: 1.5; margin: 10px 0 0; }
   .lyric-note-box strong { color: #E8C97A; font-weight: 600; }
@@ -276,24 +283,24 @@
     <div class="prices">
       <div class="price">
         <div class="dur">1 menit</div>
-        <div class="was">Rp79.000</div>
+        <div class="was-row"><span class="was">Rp79.000</span><span class="save-pill">Hemat Rp30.000</span></div>
         <div class="amount">Rp49.000</div>
         <p>Singkat, manis, dan langsung pada inti perasaan.</p>
-        <a class="btn" href="#form">Pilih 1 menit</a>
+        <a class="btn pick-durasi" href="#form" data-durasi="1 menit">Pilih 1 menit</a>
       </div>
       <div class="price featured">
         <div class="dur">2 menit</div>
-        <div class="was">Rp99.000</div>
+        <div class="was-row"><span class="was">Rp99.000</span><span class="save-pill">Hemat Rp30.000</span></div>
         <div class="amount">Rp69.000</div>
         <p>Ruang lebih untuk kenangan berdua. Pilihan yang paling banyak dipesan.</p>
-        <a class="btn" href="#form">Pilih 2 menit</a>
+        <a class="btn pick-durasi" href="#form" data-durasi="2 menit">Pilih 2 menit</a>
       </div>
       <div class="price">
         <div class="dur">3 menit</div>
-        <div class="was">Rp129.000</div>
+        <div class="was-row"><span class="was">Rp129.000</span><span class="save-pill">Hemat Rp40.000</span></div>
         <div class="amount">Rp89.000</div>
         <p>Untuk cerita yang ingin lebih lama tinggal.</p>
-        <a class="btn" href="#form">Pilih 3 menit</a>
+        <a class="btn pick-durasi" href="#form" data-durasi="3 menit">Pilih 3 menit</a>
       </div>
     </div>
   </div>
@@ -332,20 +339,20 @@ Aku tetap memilih kamu</p>
 <section id="contoh-gaya">
   <div class="wrap">
     <h2>Dengarkan dulu gayanya.</h2>
-    <p class="section-lead">Potongan singkat tiap gaya musik, supaya Anda bisa memilih yang paling pas.</p>
+    <p class="section-lead">Contoh lagu untuk berbagai momen. Dengarkan, lalu pilih gaya yang paling pas untuk orang tersayang Anda.</p>
     <div class="genre-grid" id="genreGrid">
-      <div class="genre-card"><h3>Pop balada</h3><p>Piano dan string yang hangat, pelan dan menyentuh.</p><audio controls preload="metadata" src="samples/pop-balada.mp3"></audio></div>
-      <div class="genre-card"><h3>Pop ceria</h3><p>Riang, tepuk tangan, enak dinyanyikan bersama.</p><audio controls preload="metadata" src="samples/pop-ceria.mp3"></audio></div>
-      <div class="genre-card"><h3>Pop dangdut</h3><p>Kendang dan suling, asyik untuk joget.</p><audio controls preload="metadata" src="samples/pop-dangdut.mp3"></audio></div>
-      <div class="genre-card"><h3>Akustik</h3><p>Petikan gitar akustik, sederhana dan intim.</p><audio controls preload="metadata" src="samples/akustik.mp3"></audio></div>
-      <div class="genre-card"><h3>Indie</h3><p>Gitar jernih, jujur dan hangat.</p><audio controls preload="metadata" src="samples/indie.mp3"></audio></div>
-      <div class="genre-card"><h3>R&amp;B</h3><p>Groove santai dan halus.</p><audio controls preload="metadata" src="samples/rnb.mp3"></audio></div>
-      <div class="genre-card"><h3>Jazz slow</h3><p>Jazz pelan dan romantis, suasana lounge malam.</p><audio controls preload="metadata" src="samples/jazz-slow.mp3"></audio></div>
-      <div class="genre-card"><h3>Jazz ceria</h3><p>Swing riang dengan tiupan terompet.</p><audio controls preload="metadata" src="samples/jazz-ceria.mp3"></audio></div>
-      <div class="genre-card"><h3>Reggae</h3><p>Santai dan ceria, groove khas pantai.</p><audio controls preload="metadata" src="samples/reggae.mp3"></audio></div>
-      <div class="genre-card"><h3>Band rock</h3><p>Gitar listrik dan drum penuh energi.</p><audio controls preload="metadata" src="samples/band-rock.mp3"></audio></div>
-      <div class="genre-card"><h3>Lullaby</h3><p>Lembut seperti lagu nina bobo.</p><audio controls preload="metadata" src="samples/lullaby.mp3"></audio></div>
-      <div class="genre-card"><h3>Suara anak</h3><p>Dinyanyikan suara anak, polos dan menggemaskan.</p><audio controls preload="metadata" src="samples/suara-anak.mp3"></audio></div>
+      <div class="genre-card"><h3>Terima Kasih, Ibu</h3><span class="genre-moment">Pop balada · Hari Ibu</span><p>Untuk tangan yang dulu menuntunmu, dan kini pantas mendengar terima kasih.</p><audio controls preload="none" src="samples/pop-balada.mp3"></audio></div>
+      <div class="genre-card"><h3>Satu Tahun Kita</h3><span class="genre-moment">Pop ceria · Anniversary</span><p>Rayakan setiap tawa yang sudah kalian kumpulkan bersama.</p><audio controls preload="none" src="samples/pop-ceria.mp3"></audio></div>
+      <div class="genre-card"><h3>Goyang Ulang Tahun</h3><span class="genre-moment">Pop dangdut · Ulang tahun sahabat</span><p>Kado yang bikin sahabatmu senyum, lalu ikut bergoyang.</p><audio controls preload="none" src="samples/pop-dangdut.mp3"></audio></div>
+      <div class="genre-card"><h3>Asal Kamu Ada</h3><span class="genre-moment">Akustik · Untuk pasangan</span><p>Bahagia yang sederhana: secangkir kopi dan dia di sisimu.</p><audio controls preload="none" src="samples/akustik.mp3"></audio></div>
+      <div class="genre-card"><h3>Pulang Padamu</h3><span class="genre-moment">Indie · Rindu / LDR</span><p>Saat jarak terasa jauh, biarkan lagu ini yang memeluknya.</p><audio controls preload="none" src="samples/indie.mp3"></audio></div>
+      <div class="genre-card"><h3>Satu Kesempatan</h3><span class="genre-moment">R&amp;B · Minta maaf</span><p>Kadang maaf lebih mudah dinyanyikan daripada diucapkan.</p><audio controls preload="none" src="samples/rnb.mp3"></audio></div>
+      <div class="genre-card"><h3>Aku Memilihmu</h3><span class="genre-moment">Jazz slow · Pernikahan</span><p>Janji seumur hidup, dalam lagu yang hanya milik kalian berdua.</p><audio controls preload="none" src="samples/jazz-slow.mp3"></audio></div>
+      <div class="genre-card"><h3>Enam Puluh Tahun</h3><span class="genre-moment">Jazz ceria · Ulang tahun orang tua</span><p>Untuk Ayah dan Ibu yang senyumnya tetap paling bercahaya.</p><audio controls preload="none" src="samples/jazz-ceria.mp3"></audio></div>
+      <div class="genre-card"><h3>Yang Penting Bahagia</h3><span class="genre-moment">Reggae · Ulang tahun teman, lucu</span><p>Ucapan ulang tahun yang jahil, hangat, dan susah dilupakan.</p><audio controls preload="none" src="samples/reggae.mp3"></audio></div>
+      <div class="genre-card"><h3>Terbanglah Tinggi</h3><span class="genre-moment">Band rock · Perpisahan dan wisuda</span><p>Melepasnya ke langkah baru, dengan bangga dan sedikit haru.</p><audio controls preload="none" src="samples/band-rock.mp3"></audio></div>
+      <div class="genre-card"><h3>Sampai Pagi</h3><span class="genre-moment">Lullaby · Untuk si kecil</span><p>Pelukan dalam bentuk lagu, untuk mengantar si kecil tidur.</p><audio controls preload="none" src="samples/lullaby.mp3"></audio></div>
+      <div class="genre-card"><h3>Ayah Jagoanku</h3><span class="genre-moment">Suara anak · Untuk Ayah</span><p>Suara polos si kecil, untuk pahlawan pertamanya.</p><audio controls preload="none" src="samples/suara-anak.mp3"></audio></div>
     </div>
   </div>
 </section>
@@ -721,7 +728,28 @@ Aku tetap memilih kamu</p>
       const grid = document.getElementById("genreGrid");
       if (grid && !grid.querySelector(".genre-card")) document.getElementById("contoh-gaya").remove();
     });
-    a.load();
+    // Cek ringan apakah file ada, tanpa mengunduh lagunya.
+    if (window.fetch) fetch(a.getAttribute("src"), { method: "HEAD" }).then((r) => { if (!r.ok) a.dispatchEvent(new Event("error")); }).catch(() => {});
+  });
+
+  // Seluruh kotak harga bisa diklik, meneruskan ke tombolnya.
+  document.querySelectorAll(".price").forEach((card) => {
+    const btn = card.querySelector(".pick-durasi");
+    if (!btn) return;
+    card.style.cursor = "pointer";
+    card.addEventListener("click", (e) => { if (!e.target.closest(".pick-durasi")) btn.click(); });
+  });
+
+  // Tombol "Pilih x menit" langsung memilih durasi di form.
+  document.querySelectorAll(".pick-durasi").forEach((b) => {
+    b.addEventListener("click", () => {
+      const r = form.querySelector('input[name="durasi"][value="' + b.dataset.durasi + '"]');
+      if (!r) return;
+      r.checked = true;
+      r.dispatchEvent(new Event("change", { bubbles: true }));
+      const fs = r.closest("fieldset");
+      if (fs) { fs.classList.remove("flash"); void fs.offsetWidth; fs.classList.add("flash"); }
+    });
   });
 
   // Tampilkan daftar peringatan; hasilnya true jika pembeli memilih lanjut.
