@@ -118,6 +118,15 @@
     font-family: "Newsreader", serif; font-style: italic; font-size: 19px; line-height: 1.7;
     color: var(--cream); white-space: pre-line;
   }
+  .story-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start; margin-top: 28px; }
+  .story-row { margin-top: 16px; }
+  .story-k { display: block; font-size: 14px; color: var(--muted); margin-bottom: 6px; }
+  .story-v { display: block; font-size: 16px; line-height: 1.55; color: var(--cream); background: var(--field); border-radius: 8px; padding: 10px 14px; }
+  .story-n { display: inline-flex; width: 20px; height: 20px; border-radius: 50%; background: #C9A85C; color: #11231B; font: 600 12px/1 "Inter", sans-serif; font-style: normal; align-items: center; justify-content: center; margin-right: 8px; vertical-align: 2px; }
+  .story-lyric { white-space: normal; margin-top: 16px; }
+  .lyric-hl { color: #E8C97A; border-bottom: 1px dashed #C9A85C; }
+  .story-cta { text-align: center; margin-top: 28px; }
+  @media (max-width: 760px) { .story-grid { grid-template-columns: 1fr; } }
   .sample-meta { font-size: 14px; color: var(--accent); margin: 4px 0 12px; }
   .lyric-note { font-size: 16px; color: var(--muted); margin-top: 14px; }
 
@@ -308,30 +317,28 @@
 
 <!-- CONTOH -->
 <section id="contoh">
-  <div class="wrap sample">
-    <div>
-      <h2>Hal kecil tentang dia. Jadi bait paling berarti.</h2>
-      <p class="section-lead" style="margin-bottom:0;">Berikut contoh lagu dengan tema cinta. Ini contoh untuk melihat gaya dan suasana lagu, bukan rekaman dari pesanan pelanggan.</p>
+  <div class="wrap">
+    <h2>Dari ceritamu, jadi lagunya.</h2>
+    <p class="section-lead">Anda cukup bercerita. Detail kecil yang Anda tulis, kami ubah menjadi bait yang hanya milik dia. Contoh di bawah memakai cerita karangan, bukan pesanan pelanggan.</p>
+    <div class="story-grid">
+      <div class="sample-card">
+        <div class="tag">Cerita dari pemesan</div>
+        <div class="story-row"><span class="story-k">Untuk</span><span class="story-v">Pasangan · Anniversary ke-10</span></div>
+        <div class="story-row"><span class="story-k"><span class="story-n">1</span>Kenangan bersama</span><span class="story-v">Pertama ketemu waktu kehujanan di halte. Dia senyum lalu meminjamkan payungnya.</span></div>
+        <div class="story-row"><span class="story-k"><span class="story-n">2</span>Kebiasaan khas</span><span class="story-v">Selalu menggenggam tanganku setiap menyeberang jalan.</span></div>
+        <div class="story-row"><span class="story-k"><span class="story-n">3</span>Pesan utama</span><span class="story-v">Sampai tua nanti, aku tetap memilih kamu.</span></div>
+      </div>
+      <div class="sample-card">
+        <div class="tag">Jadi lagu ini</div>
+        <h3>Cinta yang Tak Pernah Usai</h3>
+        <p class="sample-meta">Pop balada · Haru · Suara wanita · 1 menit</p>
+        <audio controls preload="none" src="sample-cinta-tak-pernah-usai.mp3"></audio>
+        <p class="lyric story-lyric">Masih kuingat pagi pertama<br><span class="lyric-hl"><span class="story-n">1</span>Kau tersenyum di bawah hujan</span><br>Bertahun lewat, rambut memutih<br><span class="lyric-hl"><span class="story-n">2</span>Genggammu tetap sama hangat</span></p>
+        <p class="lyric story-lyric">Cinta ini tak pernah usai<br>Meski waktu terus berlari<br>Di setiap napas yang kupunya<br>Namamu yang selalu kusebut</p>
+        <p class="lyric story-lyric">Sampai nanti di ujung senja<br><span class="lyric-hl"><span class="story-n">3</span>Aku tetap memilih kamu</span></p>
+      </div>
     </div>
-    <div class="sample-card">
-      <div class="tag">Contoh</div>
-      <h3>Cinta yang Tak Pernah Usai</h3>
-      <p class="sample-meta">Pop balada · Haru · Suara wanita · 1 menit</p>
-      <audio controls preload="none" src="sample-cinta-tak-pernah-usai.mp3"></audio>
-      <p class="lyric-note">Lirik</p>
-      <p class="lyric">Masih kuingat pagi pertama
-Kau tersenyum di bawah hujan
-Bertahun lewat, rambut memutih
-Genggammu tetap sama hangat
-
-Cinta ini tak pernah usai
-Meski waktu terus berlari
-Di setiap napas yang kupunya
-Namamu yang selalu kusebut
-
-Sampai nanti di ujung senja
-Aku tetap memilih kamu</p>
-    </div>
+    <div class="story-cta"><a class="btn" href="#form">Ceritakan kisah Anda</a></div>
   </div>
 </section>
 
