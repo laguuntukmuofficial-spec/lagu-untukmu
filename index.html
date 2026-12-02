@@ -260,8 +260,24 @@
   .addon-badge { display: inline-block; font-size: 12px; font-weight: 600; background: #C9A85C; color: #11231B; padding: 2px 10px; border-radius: 6px; margin-bottom: 6px; }
   .addon:hover { border-color: #C9A85C; }
   .addon:has(input:checked) { border: 2px solid #E8C97A; background: #33301C; }
-  .total-box { font-size: 17px; color: var(--muted); }
-  .total-box strong { color: var(--cream); font-family: "Newsreader", serif; font-size: 24px; font-weight: 400; margin-left: 6px; }
+  .total-box { margin: 4px 0 6px; }
+  .t-label { font-size: 15px; color: var(--muted); margin-bottom: 2px; }
+  .t-was-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 2px; }
+  .t-was { font-family: "Newsreader", serif; font-style: italic; font-size: 22px; color: #D9906A; text-decoration: line-through; text-decoration-thickness: 2px; text-decoration-color: #D9906A; }
+  .t-amt { font-family: "Newsreader", serif; font-size: 40px; line-height: 1.1; color: var(--cream); }
+  .t-amt.kosong { font-size: 24px; color: var(--muted); }
+  .promo-box { margin: 4px 0 18px; }
+  .promo-opt { color: var(--muted); font-size: 13px; font-weight: 400; }
+  .promo-row { display: flex; gap: 8px; max-width: 460px; margin-top: 6px; }
+  .promo-row input { flex: 1; text-transform: uppercase; letter-spacing: .06em; }
+  .promo-row input.salah { border-color: #B5673F; }
+  .promo-row input::placeholder { text-transform: none; letter-spacing: 0; }
+  .promo-msg:empty { margin: 0; }
+  .promo-btn { background: transparent; color: var(--cream); border: 1px solid #5E7466; border-radius: 8px; padding: 0 18px; font-size: 15px; font-family: inherit; cursor: pointer; min-height: 44px; }
+  .promo-btn:disabled { opacity: .5; cursor: wait; }
+  .promo-msg { font-size: 14px; margin-top: 8px; min-height: 0; }
+  .promo-msg.ok { color: #C9A85C; }
+  .promo-msg.gagal { color: #D9906A; }
   .tip-box { margin-top: 24px; background: var(--cream-card); border: 1px solid var(--accent); border-radius: 8px; padding: 18px 20px; }
   .tip-box strong { display: block; color: var(--ink); font-weight: 600; margin-bottom: 8px; }
   .tip-box ul { margin-left: 18px; color: #2E4236; font-size: 15px; }
@@ -601,7 +617,20 @@
           <span class="addon-desc">Setelah lagu jadi, Anda bisa meminta 1x revisi dalam 3 hari, <strong>khusus untuk lirik dan gaya musik</strong>, dengan penerima dan momen yang sama. Tanpa garansi ini, lagu tidak bisa direvisi.</span></span>
         </label>
 
-        <div class="total-box">Total: <strong id="totalHarga">Pilih durasi dulu</strong></div>
+        <div class="promo-box">
+          <span class="label-text">Punya kode promo? <span class="promo-opt">(opsional)</span></span>
+          <div class="promo-row">
+            <input type="text" id="promoInput" placeholder="Contoh: HARIIBU" autocomplete="off" autocapitalize="characters">
+            <button type="button" class="promo-btn" id="promoBtn">Pakai</button>
+          </div>
+          <p class="promo-msg" id="promoMsg"></p>
+        </div>
+
+        <div class="total-box">
+          <div class="t-label">Total</div>
+          <div class="t-was-row" id="totalWasRow" hidden><span class="t-was" id="totalWas"></span><span class="save-pill" id="totalSave"></span></div>
+          <div class="t-amt kosong" id="totalHarga">Pilih durasi dulu</div>
+        </div>
 
         <label class="field">
           <span class="label-text">Nama panggilan khusus (opsional)</span>
@@ -785,14 +814,76 @@
   // Hitung total harga dari durasi dan garansi revisi.
   const HARGA = { "1 menit": 49000, "2 menit": 69000, "3 menit": 89000 };
   const GARANSI = { "1 menit": 19000, "2 menit": 29000, "3 menit": 39000 };
+  // Kode promo: dicek ke Apps Script. Potongan di sini hanya tampilan, harga final dihitung ulang di server.
+  let promo = null;
+  const rp = (n) => "Rp" + Number(n).toLocaleString("id-ID");
+  function hitungPotongan(sub) {
+    if (!promo) return 0;
+    const p = promo.jenis === "persen" ? Math.round(sub * Math.min(promo.nilai, 100) / 100) : Math.round(promo.nilai);
+    return Math.max(0, Math.min(p, sub - (promo.minimal || 10000)));
+  }
   function updateTotal() {
     const d = form.querySelector('input[name="durasi"]:checked');
     const el = document.getElementById("totalHarga");
-    if (!d) { el.textContent = "Pilih durasi dulu"; return; }
+    const wasRow = document.getElementById("totalWasRow");
+    if (!d) { el.textContent = "Pilih durasi dulu"; el.classList.add("kosong"); wasRow.hidden = true; return; }
     document.getElementById("hargaGaransi").textContent = "+Rp" + GARANSI[d.value].toLocaleString("id-ID");
-    const t = HARGA[d.value] + (form.elements["garansi"].checked ? GARANSI[d.value] : 0);
-    el.textContent = "Rp" + t.toLocaleString("id-ID");
+    const sub = HARGA[d.value] + (form.elements["garansi"].checked ? GARANSI[d.value] : 0);
+    const pot = hitungPotongan(sub);
+    el.classList.remove("kosong");
+    el.textContent = rp(sub - pot);
+    wasRow.hidden = !pot;
+    if (pot) {
+      document.getElementById("totalWas").textContent = rp(sub);
+      document.getElementById("totalSave").textContent = "Hemat " + rp(pot);
+    }
   }
+  const promoInput = document.getElementById("promoInput");
+  const promoBtn = document.getElementById("promoBtn");
+  const promoMsg = document.getElementById("promoMsg");
+  function lepasPromo(pesan) {
+    promo = null;
+    promoInput.readOnly = false;
+    promoBtn.textContent = "Pakai";
+    promoMsg.className = "promo-msg" + (pesan ? " gagal" : "");
+    promoMsg.textContent = pesan || "";
+    updateTotal();
+  }
+  async function pakaiPromo() {
+    if (promo) { promoInput.value = ""; lepasPromo(""); return; }
+    const kode = promoInput.value.trim().toUpperCase();
+    promoInput.classList.remove("salah");
+    if (!kode) { promoMsg.className = "promo-msg gagal"; promoMsg.textContent = "Tulis kode promonya dulu."; return; }
+    promoBtn.disabled = true;
+    promoBtn.textContent = "Mengecek...";
+    try {
+      const d = form.querySelector('input[name="durasi"]:checked');
+      const res = await fetch(WEBHOOK_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({ aksi: "cek_promo", kode: kode, durasi: d ? d.value : "", garansi: form.elements["garansi"].checked ? "Ya" : "Tidak" })
+      });
+      const r = await res.json();
+      if (r && r.status === "ok") {
+        promo = { kode: r.kode, jenis: r.jenis, nilai: r.nilai, minimal: r.minimal };
+        promoInput.value = r.kode;
+        promoInput.readOnly = true;
+        promoBtn.textContent = "Hapus";
+        promoMsg.className = "promo-msg ok";
+        promoMsg.textContent = "\u2713 Kode " + r.kode + " dipakai";
+        updateTotal();
+      } else {
+        promoInput.classList.add("salah");
+        lepasPromo("Kode ini tidak ditemukan atau sudah tidak berlaku.");
+      }
+    } catch (e) {
+      lepasPromo("Kode belum bisa dicek. Silakan coba lagi.");
+    }
+    promoBtn.disabled = false;
+  }
+  promoBtn.addEventListener("click", pakaiPromo);
+  promoInput.addEventListener("keydown", (ev) => { if (ev.key === "Enter") { ev.preventDefault(); pakaiPromo(); } });
+  promoInput.addEventListener("input", () => { promoInput.classList.remove("salah"); if (!promo) { promoMsg.textContent = ""; } });
   form.querySelectorAll('input[name="durasi"], #garansi').forEach((i) => i.addEventListener("change", updateTotal));
 
   // Penghitung karakter untuk kolom kenangan.
@@ -882,6 +973,7 @@
     delete data.hubungan_lain;
     delete data.sapaan_lain;
     data.sumber = "landing-page";
+    if (promo) data.kode_promo = promo.kode;
 
     if ((data.kenangan || "").trim().length < 40) {
       msg.textContent = "Cerita kenangan minimal 40 karakter, supaya lagunya terasa personal.";
@@ -937,6 +1029,13 @@
       loading.hidden = true;
 
       // Kapasitas pembuatan lagu sedang habis: jangan lanjut ke pembayaran.
+      if (result && result.status === "promo_tidak_berlaku") {
+        lepasPromo("Kode promo ini sudah tidak berlaku, jadi total kembali ke harga normal.");
+        msg.textContent = "Kode promo sudah tidak berlaku. Periksa total, lalu kirim pesanan lagi.";
+        btn.disabled = false;
+        btn.textContent = "Kirim pesanan";
+        return;
+      }
       if (result && result.status === "error") throw new Error("server error");
 
       if (result && result.status === "penuh") {
