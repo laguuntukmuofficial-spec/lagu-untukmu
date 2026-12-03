@@ -257,6 +257,8 @@
   .btn-reset { font-size: 14px; padding: 8px 14px; border-radius: 8px; cursor: pointer; margin: -6px 0 10px; }
   .lyric-preview { display: block; width: 100%; resize: vertical; text-align: left; white-space: pre-wrap; font-family: "Newsreader", serif; font-size: 17px; line-height: 1.6; color: var(--cream); background: #0E1D16; border: 1px solid var(--line); border-radius: 8px; padding: 16px 18px; max-height: 40vh; overflow-y: auto; margin: 10px 0 16px; }
   .overlay-card { max-height: 92vh; overflow-y: auto; }
+  .gratis-note { text-align: left; background: #1A2418; border: 1px solid #5A4A26; color: #D8CDB4; border-radius: 8px; padding: 10px 14px; font-size: 14px; line-height: 1.5; margin: 4px 0 12px; }
+  .gratis-note b { color: #E8C97A; font-weight: 500; }
   .genre-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; }
   .genre-card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 20px; }
   .genre-card h3 { font-family: "Newsreader", serif; font-weight: 400; font-size: 22px; margin-bottom: 4px; }
@@ -833,13 +835,14 @@
     <div class="check-icon">&#10003;</div>
     <h3>Lirik Anda sudah jadi</h3>
     <div id="lyricWrap" hidden>
-      <p>Berikut lirik lagunya. Anda bisa <strong>mengubah lirik langsung di kotak ini</strong> sebelum membayar. Setelah pembayaran, lirik inilah yang kami jadikan lagu.</p>
+      <p id="lyricIntro">Berikut lirik lagunya. Anda bisa <strong>mengubah lirik langsung di kotak ini</strong> sebelum membayar. Setelah pembayaran, lirik inilah yang kami jadikan lagu.</p>
       <div class="lyric-note-box"><strong>Lirik akan dinyanyikan persis seperti yang Anda tulis.</strong> Periksa ejaan setiap kata, dan jangan hapus tanda [Bait], [Reff], dan [Penutup].</div>
       <textarea class="lyric-preview" id="lyricPreview" rows="12" maxlength="2500" aria-label="Lirik lagu, bisa diubah"></textarea>
       <button type="button" class="btn-ghost btn-reset" id="resetLyric" hidden>Kembalikan lirik asli</button>
       <p class="form-msg" id="lyricMsg"></p>
     </div>
-    <p>Link pembayaran juga kami kirim ke <span class="email-hl" id="confirmEmail"></span>. Jika tidak ada di kotak masuk, cek folder Spam atau Junk.</p>
+    <p id="confirmEmailP">Link pembayaran juga kami kirim ke <span class="email-hl" id="confirmEmail"></span>. Jika tidak ada di kotak masuk, cek folder Spam atau Junk.</p>
+    <div class="gratis-note" id="gratisNote" hidden><b>Lagu ini gratis dari kode <span id="gratisKode"></span>.</b> Tidak ada pembayaran. Lagu langsung kami buat setelah Anda menekan tombol di bawah.</div>
     <a class="btn" id="payNowBtn" href="#">Lanjut ke pembayaran</a>
     <p class="small" style="margin-top:14px;">Setelah lagu dibuat, perubahan hanya bisa dilakukan jika Anda menambahkan garansi revisi saat memesan.</p>
   </div>
@@ -1001,6 +1004,7 @@
   }
   function hitungPotongan(sub, durasi) {
     if (!promo) return 0;
+    if (promo.jenis === "gratis") return sub;
     let p;
     if (promo.tipe === "hadiah") {
       if (pilihanHadiah() === "naik" && durasi && durasi.charAt(0) !== "3") return 0;
@@ -1042,7 +1046,7 @@
     const sub = HARGA[d] + (form.elements["garansi"].checked ? GARANSI[d] : 0);
     const pot = hitungPotongan(sub, d);
     el.classList.remove("kosong");
-    el.textContent = rp(sub - pot);
+    el.textContent = sub - pot === 0 ? "Gratis" : rp(sub - pot);
     wasRow.hidden = !pot;
     if (pot) {
       document.getElementById("totalWas").textContent = rp(sub);
@@ -1087,6 +1091,7 @@
         promoBtn.textContent = "Hapus";
         promoMsg.className = "promo-msg ok";
         if (promo.tipe === "referal") promoMsg.textContent = "✓ Kode teman" + (r.pemilik ? " dari " + r.pemilik : "") + " dipakai: potongan " + rp(r.nilai) + " untuk pesanan pertama";
+        else if (promo.jenis === "gratis") promoMsg.textContent = "✓ Kode " + r.kode + " dipakai: lagu ini gratis untukmu";
         else if (promo.tipe === "hadiah") promoMsg.textContent = "✓ Kode hadiah dipakai. Pilih hadiahmu:";
         else promoMsg.textContent = "✓ Kode " + r.kode + " dipakai";
         renderHadiah();
@@ -1328,9 +1333,19 @@
       if (result && result.invoice_url) {
         // Tampilkan konfirmasi, lalu arahkan ke halaman pembayaran Xendit.
         const url = result.invoice_url;
+        const gratis = result.gratis === true;
         document.getElementById("confirmEmail").textContent = data.email;
         const payBtn = document.getElementById("payNowBtn");
         payBtn.href = url;
+        document.getElementById("confirmEmailP").hidden = gratis;
+        document.getElementById("gratisNote").hidden = !gratis;
+        if (gratis) {
+          document.getElementById("gratisKode").textContent = data.kode_promo || "";
+          payBtn.textContent = "Buat lagunya sekarang";
+          document.getElementById("lyricIntro").innerHTML = "Berikut lirik lagunya. Anda bisa <strong>mengubah lirik langsung di kotak ini</strong>. Setelah tombol di bawah ditekan, lirik inilah yang kami jadikan lagu.";
+        } else {
+          payBtn.textContent = "Lanjut ke pembayaran";
+        }
         // Lirik dikirim Make dalam bentuk ter-encode (encodeURL) supaya JSON tetap valid.
         let lirik = "";
         if (result.lirik) {
@@ -1351,27 +1366,44 @@
         resetBtn.onclick = () => { lyricBox.value = liriAwal; resetBtn.hidden = true; lyricMsg.textContent = ""; };
         payBtn.onclick = async (ev) => {
           const baru = lyricBox.value.trim().replace(/["\u201C\u201D]/g, "'");
-          if (!lirik.trim() || baru === liriAwal.trim()) return; // tidak diubah: langsung ke Xendit
+          const diubah = !!lirik.trim() && baru !== liriAwal.trim();
+          if (!diubah && !gratis) return; // tidak diubah: langsung ke Xendit
           ev.preventDefault();
-          const cekLirik = periksaLirik(liriAwal, baru);
-          if (cekLirik) { lyricMsg.textContent = cekLirik; lyricBox.focus(); return; }
+          if (diubah) {
+            const cekLirik = periksaLirik(liriAwal, baru);
+            if (cekLirik) { lyricMsg.textContent = cekLirik; lyricBox.focus(); return; }
+          }
           lyricMsg.textContent = "";
-          payBtn.textContent = "Menyimpan lirik...";
+          const teksAsal = payBtn.textContent;
+          payBtn.textContent = gratis ? "Menyiapkan lagu..." : "Menyimpan lirik...";
           payBtn.style.pointerEvents = "none";
-          try {
+          const kirim = async (isi) => {
             const r = await fetch(WEBHOOK_URL, {
               method: "POST",
               headers: { "Content-Type": "text/plain;charset=utf-8" },
-              body: JSON.stringify({ aksi: "update_lirik", invoice_url: url, lirik: baru })
+              body: JSON.stringify(isi)
             });
             if (!r.ok) throw new Error("status " + r.status);
             let rj = null;
             try { rj = await r.json(); } catch (e2) { rj = null; }
-            if (rj && rj.status === "error") throw new Error("server error");
+            return rj;
+          };
+          try {
+            if (diubah) {
+              const rj = await kirim({ aksi: "update_lirik", invoice_url: url, lirik: baru });
+              if (rj && rj.status === "error") throw new Error("server error");
+            }
+            if (gratis) {
+              const rk = await kirim({ aksi: "konfirmasi_gratis", invoice_url: url });
+              if (rk && rk.status === "ok" && rk.url) { window.location.href = rk.url; return; }
+              const e3 = new Error("gratis gagal");
+              e3.pesan = rk && rk.pesan;
+              throw e3;
+            }
             window.location.href = url;
           } catch (saveErr) {
-            lyricMsg.textContent = "Perubahan lirik belum tersimpan. Silakan coba lagi.";
-            payBtn.textContent = "Lanjut ke pembayaran";
+            lyricMsg.textContent = saveErr.pesan || (gratis ? "Lagu belum bisa dibuat. Silakan coba lagi." : "Perubahan lirik belum tersimpan. Silakan coba lagi.");
+            payBtn.textContent = teksAsal;
             payBtn.style.pointerEvents = "";
           }
         };
