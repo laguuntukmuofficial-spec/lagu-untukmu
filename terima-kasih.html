@@ -173,7 +173,7 @@
 
   // Isi dengan nomor WhatsApp bisnis, format internasional tanpa + dan spasi. Contoh: "6281234567890".
   // Selama masih kosong, tombol WhatsApp tidak ditampilkan.
-  const WA_NUMBER = "";
+  const WA_NUMBER = "6285196994770";
   if (WA_NUMBER) {
     const wa = document.getElementById("waBtn");
     wa.href = "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent("Halo Lagu Untukmu, saya sudah membayar pesanan lagu dan ingin bertanya.");
@@ -181,7 +181,8 @@
   }
 
   const q = new URLSearchParams(location.search);
-  const kode = q.get("p"), token = q.get("t");
+  // Midtrans menambahkan ?order_id=... di belakang link, jadi ambil bagian yang valid saja.
+  const kode = (q.get("p") || "").replace(/[^0-9A-Za-z].*$/, ""), token = (q.get("t") || "").replace(/[^0-9a-f].*$/i, "");
   const el = (id) => document.getElementById(id);
   const tampil = (id) => ["stProses", "stSiap", "stAntre", "stUmum"].forEach((s) => { el(s).hidden = s !== id; });
 
