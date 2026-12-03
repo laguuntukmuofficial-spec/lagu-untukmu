@@ -52,6 +52,23 @@
   .row-btn { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
   .contact { font-size: 15px; color: var(--muted); margin-top: 22px; }
   .contact a { color: var(--cream); }
+  .u-box, .u-done { margin-top: 40px; background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 26px 24px; }
+  .u-done { text-align: center; }
+  .u-title { font-family: "Newsreader", serif; font-style: italic; font-weight: 400; font-size: 26px; line-height: 1.25; margin-bottom: 8px; }
+  .u-lead { font-size: 15px; margin-bottom: 16px; }
+  .u-lead strong { color: var(--gold); font-weight: 500; }
+  .u-stars { display: flex; gap: 6px; margin-bottom: 18px; }
+  .u-stars button { background: none; border: none; cursor: pointer; font-size: 34px; line-height: 1; color: #3A4A40; padding: 2px; }
+  .u-stars button.on { color: var(--gold); }
+  .u-field { display: block; font-size: 15px; margin-bottom: 14px; }
+  .u-field .muted { font-size: 13px; }
+  .u-field textarea { display: block; width: 100%; margin-top: 6px; background: #08130E; color: var(--cream); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; font: inherit; font-size: 15px; resize: vertical; }
+  .u-izin { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; color: #CFC6B4; margin: 4px 0 16px; cursor: pointer; }
+  .u-izin input { accent-color: var(--gold); margin-top: 4px; }
+  .u-err { color: #D9906A; font-size: 14px; min-height: 0; margin-bottom: 8px; }
+  .u-err:empty { margin: 0; }
+  .u-code { display: inline-block; font-family: "Newsreader", serif; font-size: 28px; letter-spacing: .08em; color: #E8C97A; border: 1px dashed var(--gold); border-radius: 12px; padding: 12px 22px; margin: 14px 0 10px; }
+  .u-info { color: var(--gold); font-size: 14px; margin-bottom: 14px; }
   footer { text-align: center; color: var(--muted); font-size: 14px; padding: 28px 24px; }
   @media (max-width: 560px) { .player { padding: 14px; gap: 12px; } }
 </style>
@@ -95,6 +112,30 @@
       </div>
       <div class="lyrics" id="lyrics"></div>
       <p class="note">Link ini berlaku 7 hari. File lagu juga sudah dikirim ke email Anda.</p>
+
+      <!-- Ulasan -->
+      <div class="u-box" id="ulasanBox">
+        <h2 class="u-title">Bagaimana rasanya mendengar lagumu?</h2>
+        <p class="muted u-lead">Isi ulasan singkat (cukup 30 detik) dan dapatkan <strong>kode diskon 15%</strong> untuk lagu berikutnya, apa pun penilaianmu.</p>
+        <div class="u-stars" id="uStars" role="radiogroup" aria-label="Penilaian bintang">
+          <button type="button" data-n="1" aria-label="1 bintang">&#9733;</button><button type="button" data-n="2" aria-label="2 bintang">&#9733;</button><button type="button" data-n="3" aria-label="3 bintang">&#9733;</button><button type="button" data-n="4" aria-label="4 bintang">&#9733;</button><button type="button" data-n="5" aria-label="5 bintang">&#9733;</button>
+        </div>
+        <label class="u-field">Apa yang paling kamu suka? <span class="muted">(opsional)</span>
+          <textarea id="uSuka" rows="2" maxlength="1000" placeholder="Contoh: liriknya pas banget dengan kenangan kami"></textarea></label>
+        <label class="u-field">Apa yang bisa kami buat lebih baik? <span class="muted">(opsional)</span>
+          <textarea id="uSaran" rows="2" maxlength="1000"></textarea></label>
+        <label class="u-izin" id="uIzinWrap" hidden><input type="checkbox" id="uIzin"> <span>Boleh kami tampilkan ulasanmu di halaman kami (nama depan saja)? Kami mungkin merapikan ejaannya.</span></label>
+        <p class="u-err" id="uErr"></p>
+        <button type="button" class="btn" id="uKirim">Kirim dan ambil kode diskon</button>
+      </div>
+      <div class="u-done" id="ulasanDone" hidden>
+        <p class="u-title" style="margin-bottom:6px">Terima kasih sudah bercerita.</p>
+        <p class="muted">Sebagai ucapan terima kasih, ini kode spesial untuk lagu berikutnya, untukmu atau orang tersayang lainnya.</p>
+        <div class="u-code" id="uKode"></div>
+        <p class="u-info" id="uInfo"></p>
+        <button type="button" class="btn ghost" id="uSalin">Salin kode</button>
+        <p class="note" style="margin-top:12px">Kode juga dikirim ke email Anda.</p>
+      </div>
     </section>
 
     <!-- 3. Masuk antrean -->
@@ -203,6 +244,7 @@
     el("pTitle").textContent = "Lagu untuk " + penerima;
     const meta = [r.gaya, r.suasana, r.durasi].filter(Boolean).join(" · ");
     tampilLirik(r.lirik || "");
+    siapkanUlasan(r);
     el("copyBtn").onclick = () => {
       const teks = (r.lirik || "").replace(/^\[.*\]$/gm, "").replace(/\n{3,}/g, "\n\n").trim();
       const ok = () => { el("copyBtn").textContent = "Lirik disalin"; setTimeout(() => { el("copyBtn").textContent = "Salin lirik"; }, 2000); };
@@ -229,6 +271,49 @@
     } catch (e) {
       el("pMeta").textContent = "Lagu belum bisa dimuat di sini. File lagu ada di email Anda.";
     }
+  }
+
+
+  // ===== Ulasan =====
+  let bintang = 0;
+  function tampilKode(kode, berlaku) {
+    el("ulasanBox").hidden = true;
+    el("ulasanDone").hidden = false;
+    el("uKode").textContent = kode;
+    el("uInfo").textContent = "Diskon 15% \u00b7 1x pakai" + (berlaku ? " \u00b7 berlaku sampai " + berlaku : "");
+    el("uSalin").onclick = () => {
+      if (navigator.clipboard) navigator.clipboard.writeText(kode).then(() => { el("uSalin").textContent = "Kode disalin"; });
+    };
+  }
+  function siapkanUlasan(r) {
+    if (r.ulasan && r.ulasan.kode) { tampilKode(r.ulasan.kode, r.ulasan.berlaku); return; }
+    el("uStars").querySelectorAll("button").forEach((b) => {
+      b.addEventListener("click", () => {
+        bintang = Number(b.dataset.n);
+        el("uStars").querySelectorAll("button").forEach((x) => x.classList.toggle("on", Number(x.dataset.n) <= bintang));
+        el("uIzinWrap").hidden = bintang < 4;
+        el("uErr").textContent = "";
+      });
+    });
+    el("uKirim").addEventListener("click", async () => {
+      if (!bintang) { el("uErr").textContent = "Pilih bintangnya dulu."; return; }
+      el("uKirim").disabled = true;
+      el("uKirim").textContent = "Mengirim...";
+      try {
+        const res = await fetch(API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ aksi: "kirim_ulasan", p: kode, t: token, bintang: bintang, suka: el("uSuka").value.trim(), saran: el("uSaran").value.trim(), izin: bintang >= 4 && el("uIzin").checked })
+        });
+        const h = await res.json();
+        if (h && h.status === "ok" && h.kode) { tampilKode(h.kode, h.berlaku); return; }
+        throw new Error("gagal");
+      } catch (e) {
+        el("uErr").textContent = "Ulasan belum terkirim. Silakan coba lagi.";
+        el("uKirim").disabled = false;
+        el("uKirim").textContent = "Kirim dan ambil kode diskon";
+      }
+    });
   }
 
   function siapkanPlayer(url) {
