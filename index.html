@@ -545,7 +545,7 @@
         <a class="btn pick-durasi" href="#form" data-durasi="3 menit">Pilih 3 menit</a>
       </div>
     </div>
-    <p class="assure"><span>Pembayaran aman lewat Xendit</span><span>Garansi revisi tersedia</span><span>Ceritamu dijaga privasinya</span></p>
+    <p class="assure"><span>Pembayaran aman lewat Midtrans</span><span>Garansi revisi tersedia</span><span>Ceritamu dijaga privasinya</span></p>
   </div>
 </section>
 
@@ -791,7 +791,7 @@
     <details><summary>Apakah lagunya bisa direvisi?</summary><p>Bisa, jika Anda menambahkan garansi revisi saat memesan. Revisi 1x untuk lirik atau gaya musik, dalam 3 hari setelah lagu dikirim. Sebelum membayar, Anda juga bisa membaca dan mengubah liriknya dulu.</p></details>
     <details><summary>Apakah lagunya dibuat dengan AI?</summary><p>Ya. Lirik dan musiknya dibuat dengan bantuan AI, berdasarkan cerita, nama, dan kenangan yang Anda tulis. Karena itu setiap lagu berbeda dan hanya milik Anda.</p></details>
     <details><summary>Bagaimana dengan privasi ceritaku?</summary><p>Cerita Anda hanya dipakai untuk membuat lagu Anda. Ulasan baru kami tampilkan jika Anda mengizinkannya, dan hanya dengan nama depan. Selengkapnya ada di <a href="kebijakan-privasi.html">Kebijakan Privasi</a>.</p></details>
-    <details><summary>Bagaimana cara membayarnya?</summary><p>Pembayaran diproses oleh Xendit. Pilihan metode pembayaran yang tersedia tampil di halaman pembayaran setelah Anda mengirim pesanan.</p></details>
+    <details><summary>Bagaimana cara membayarnya?</summary><p>Pembayaran diproses oleh Midtrans. Anda bisa membayar dengan QRIS (semua e-wallet dan m-banking), GoPay, atau transfer Virtual Account bank. Pilihannya tampil di halaman pembayaran setelah Anda mengirim pesanan.</p></details>
   </div>
 </section>
 </main>
@@ -800,7 +800,7 @@
   <div class="overlay-card">
     <div class="spinner"></div>
     <h3>Pesanan sedang diproses</h3>
-    <p>Kami sedang menyiapkan lirik dan link pembayaran Anda. Proses ini bisa memakan waktu sekitar 15–30 detik.</p>
+    <p>Kami sedang menulis lirik dari ceritamu. Biasanya kurang dari 1 menit.</p>
     <p class="warn">Mohon jangan tutup atau memuat ulang jendela ini.</p>
   </div>
 </div>
@@ -1310,6 +1310,7 @@
     window.addEventListener("beforeunload", beforeUnload);
 
     try {
+      data.lirik_terpisah = "ya";   // server langsung membuat pesanan + link bayar; lirik diminta sesudahnya
       const res = await fetch(WEBHOOK_URL, {
         method: "POST",
         headers: { "Content-Type": "text/plain;charset=utf-8" },
@@ -1318,6 +1319,23 @@
       if (!res.ok) throw new Error("status " + res.status);
       let result = null;
       try { result = await res.json(); } catch (parseErr) { result = null; }
+
+      // Minta lirik. Kalau lebih dari 50 detik, lanjut saja: lirik tetap dibuat dan dikirim bersama lagunya.
+      if (result && result.invoice_url && !result.lirik) {
+        const henti = new AbortController();
+        const batas = setTimeout(() => henti.abort(), 50000);
+        try {
+          const rl = await fetch(WEBHOOK_URL, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify({ aksi: "tulis_lirik", invoice_url: result.invoice_url }),
+            signal: henti.signal
+          });
+          const jl = rl.ok ? await rl.json() : null;
+          if (jl && jl.lirik) result.lirik = jl.lirik;
+        } catch (lirikErr) { /* lirik terlambat: lanjut tanpa pratinjau */ }
+        clearTimeout(batas);
+      }
       window.removeEventListener("beforeunload", beforeUnload);
       loading.hidden = true;
 
@@ -1339,7 +1357,7 @@
       }
 
       if (result && result.invoice_url) {
-        // Tampilkan konfirmasi, lalu arahkan ke halaman pembayaran Xendit.
+        // Tampilkan konfirmasi, lalu arahkan ke halaman pembayaran Midtrans.
         const url = result.invoice_url;
         const gratis = result.gratis === true;
         document.getElementById("confirmEmail").textContent = data.email;
@@ -1375,7 +1393,7 @@
         payBtn.onclick = async (ev) => {
           const baru = lyricBox.value.trim().replace(/["\u201C\u201D]/g, "'");
           const diubah = !!lirik.trim() && baru !== liriAwal.trim();
-          if (!diubah && !gratis) return; // tidak diubah: langsung ke Xendit
+          if (!diubah && !gratis) return; // tidak diubah: langsung ke halaman bayar
           ev.preventDefault();
           if (diubah) {
             const cekLirik = periksaLirik(liriAwal, baru);
