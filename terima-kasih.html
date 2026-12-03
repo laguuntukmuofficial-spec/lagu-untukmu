@@ -27,6 +27,11 @@
   @keyframes pulse { 0%,100% { opacity: .3; } 50% { opacity: 1; } }
   .wait .txt { margin-left: 6px; font-size: 15px; }
   .note { color: var(--muted); font-size: 14px; margin-top: 18px; }
+  .p-bar { height: 3px; background: var(--line); border-radius: 2px; overflow: hidden; margin-top: 12px; }
+  .p-fill { height: 100%; width: 0; background: var(--gold); transition: width 1s linear; }
+  .tunggu-lirik { margin-top: 32px; background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 24px 24px 26px; }
+  .tl-title { font-family: "Newsreader", serif; font-style: italic; font-size: 24px; line-height: 1.25; margin-bottom: 6px; }
+  .tl-lead { color: var(--muted); font-size: 15px; margin-bottom: 20px; }
   .player { display: flex; align-items: center; gap: 16px; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; margin-top: 22px; }
   .play-btn { width: 54px; height: 54px; border-radius: 50%; background: var(--gold); color: var(--ink); border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
   .play-btn:disabled { opacity: .5; cursor: wait; }
@@ -82,16 +87,23 @@
     <section id="stProses" hidden>
       <div class="eye">Pembayaran berhasil</div>
       <h1 id="prosesTitle">Lagumu sedang kami buat.</h1>
-      <p class="lead">Biasanya selesai dalam 1 sampai 2 menit. Tetap di halaman ini, lagunya akan muncul di sini.</p>
+      <p class="lead">Biasanya selesai dalam 2 sampai 3 menit. Tetap di halaman ini, lagunya akan muncul di sini.</p>
       <div class="wait"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="txt" id="waitText">Menyusun nada dan merekam suara</span></div>
+      <div class="p-bar" aria-hidden="true"><div class="p-fill" id="prosesFill"></div></div>
+      <div class="tunggu-lirik" id="tungguLirik" hidden>
+        <p class="tl-title">Liriknya sudah siap. Nadanya masih rahasia.</p>
+        <p class="tl-lead">Baca pelan-pelan sambil menunggu, atau coba senandungkan versimu sendiri. Sebentar lagi kamu dengar versi aslinya.</p>
+        <div class="lyrics" id="prosesLirik"></div>
+      </div>
       <p class="note">Salinan lagu juga dikirim ke email Anda.</p>
     </section>
 
     <!-- 2. Lagu siap -->
     <section id="stSiap" hidden>
-      <div class="eye">Lagumu sudah jadi</div>
+      <div class="eye" id="siapEye">Lagumu sudah jadi</div>
       <h1 id="siapTitle">Lagumu sudah jadi.</h1>
-      <div class="player">
+      <p class="lead" id="siapLead" hidden></p>
+      <div class="player" id="siapPlayer">
         <button class="play-btn" id="playBtn" type="button" aria-label="Putar lagu" disabled>
           <svg id="playIcon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
         </button>
@@ -103,7 +115,7 @@
         <div class="p-time" id="pTime"></div>
         <audio id="audio" preload="auto"></audio>
       </div>
-      <div class="actions">
+      <div class="actions" id="siapActions">
         <a class="btn" id="dlBtn" href="#" download aria-disabled="true">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 4v11m0 0l-4-4m4 4l4-4M5 19h14"/></svg>
           Unduh MP3
@@ -111,7 +123,7 @@
         <button class="btn ghost" id="copyBtn" type="button">Salin lirik</button>
       </div>
       <div class="lyrics" id="lyrics"></div>
-      <p class="note">Link ini berlaku 7 hari. File lagu juga sudah dikirim ke email Anda.</p>
+      <p class="note" id="siapNote">Link ini berlaku 7 hari. File lagu juga sudah dikirim ke email Anda.</p>
 
       <!-- Ulasan -->
       <div class="u-box" id="ulasanBox">
@@ -151,7 +163,7 @@
         <div class="eye" style="margin-bottom:10px">Terima kasih</div>
         <h2 id="umumTitle">Pembayaran Anda berhasil</h2>
         <p class="muted" id="umumLead">Lagu personal Anda sedang kami buat.</p>
-        <ol class="steps">
+        <ol class="steps" id="umumSteps">
           <li><strong>Lagu sedang diproses.</strong> Biasanya selesai dalam beberapa menit.</li>
           <li><strong>Lagu dikirim ke email Anda</strong> dalam bentuk file MP3, ke alamat email yang Anda isi saat memesan.</li>
           <li><strong>Belum masuk?</strong> Cek folder Spam, Junk, atau Promosi.</li>
@@ -204,16 +216,21 @@
     } catch (e) { r = null; }
 
     if (r && r.status === "siap") return tampilSiap(r);
+    if (r && r.status === "ulasan") return tampilUlasanSaja(r);
     if (r && r.status === "antre") return tampil("stAntre");
     if (r && (r.status === "tidak_ditemukan" || r.status === "kedaluwarsa")) {
       if (r.status === "kedaluwarsa") {
         el("umumTitle").textContent = "Link lagu ini sudah tidak berlaku";
         el("umumLead").textContent = "Untuk menjaga privasi, link putar dan unduh hanya berlaku 7 hari. File lagu tetap ada di email Anda.";
+        el("umumSteps").hidden = true;
       }
       return tampil("stUmum");
     }
     // proses, menunggu, atau koneksi sedang bermasalah: tetap menunggu
     if (r && r.penerima) el("prosesTitle").textContent = "Lagu untuk " + r.penerima + " sedang kami buat.";
+    if (r && r.lirik && el("tungguLirik").hidden) { tampilLirik(r.lirik, "prosesLirik"); el("tungguLirik").hidden = false; }
+    // Garis progres: naik pelan menuju 95% dalam sekitar 3 menit, tidak pernah penuh sebelum lagu siap.
+    el("prosesFill").style.width = (95 * (1 - Math.exp(-(Date.now() - mulai) / 70000))).toFixed(1) + "%";
     tampil("stProses");
     if (Date.now() - mulai > BATAS_MENIT * 60000) return tampil("stAntre");
     langkah = (langkah + 1) % pesanTunggu.length;
@@ -221,8 +238,8 @@
     setTimeout(cekStatus, JEDA_DETIK * 1000);
   }
 
-  function tampilLirik(teks) {
-    const box = el("lyrics");
+  function tampilLirik(teks, idBox) {
+    const box = el(idBox || "lyrics");
     box.textContent = "";
     teks.split(/\r?\n/).forEach((baris) => {
       const t = baris.trim();
@@ -236,6 +253,18 @@
         box.appendChild(document.createTextNode(t + "\n"));
       }
     });
+  }
+
+  // Hari ke-8 sampai ke-30: lagu tidak diputar dari link (privasi), tapi ulasan masih bisa diisi.
+  function tampilUlasanSaja(r) {
+    tampil("stSiap");
+    const penerima = r.penerima || "orang tersayang";
+    el("siapEye").textContent = "Terima kasih";
+    el("siapTitle").textContent = "Terima kasih sudah memilih Lagu Untukmu.";
+    el("siapLead").textContent = "Lagu untuk " + penerima + " sudah kami kirim ke email Anda. Untuk menjaga privasi, lagu hanya bisa diputar dari link ini selama 7 hari pertama, tapi cerita Anda tentang lagunya masih kami tunggu.";
+    el("siapLead").hidden = false;
+    ["siapPlayer", "siapActions", "lyrics", "siapNote"].forEach((id) => { el(id).hidden = true; });
+    siapkanUlasan(r);
   }
 
   async function tampilSiap(r) {

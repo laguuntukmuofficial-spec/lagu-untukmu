@@ -244,6 +244,16 @@
     animation: spin 0.9s linear infinite;
   }
   @keyframes spin { to { transform: rotate(360deg); } }
+  .eq { display: flex; gap: 6px; justify-content: center; align-items: flex-end; height: 44px; }
+  .eq span { width: 6px; height: 100%; border-radius: 3px; background: var(--accent); transform-origin: bottom; animation: eq 1.1s ease-in-out infinite; }
+  .eq span:nth-child(2) { animation-delay: .15s; } .eq span:nth-child(3) { animation-delay: .3s; background: var(--cream); }
+  .eq span:nth-child(4) { animation-delay: .45s; } .eq span:nth-child(5) { animation-delay: .6s; }
+  @keyframes eq { 0%,100% { transform: scaleY(.25); } 50% { transform: scaleY(1); } }
+  .load-step { min-height: 26px; color: var(--cream) !important; transition: opacity .4s; }
+  .load-bar { height: 4px; border-radius: 2px; background: var(--line); overflow: hidden; margin: 6px 0 16px; }
+  .load-fill { height: 100%; width: 0; background: var(--accent); transition: width 1s linear; }
+  .load-tip { font-size: 14px; }
+  @media (prefers-reduced-motion: reduce) { .eq span { animation: none; transform: scaleY(.6); } }
   .check-icon {
     width: 52px; height: 52px; margin: 0 auto; border-radius: 50%;
     background: var(--accent); color: var(--ink); font-size: 28px; line-height: 52px; font-weight: 600;
@@ -798,9 +808,11 @@
 
 <div class="overlay" id="loadingOverlay" hidden role="alertdialog" aria-live="assertive">
   <div class="overlay-card">
-    <div class="spinner"></div>
-    <h3>Pesanan sedang diproses</h3>
-    <p>Kami sedang menulis lirik dari ceritamu. Biasanya kurang dari 1 menit.</p>
+    <div class="eq" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+    <h3 id="loadTitle">Lirikmu sedang ditulis</h3>
+    <p class="load-step" id="loadStep">Membaca ceritamu...</p>
+    <div class="load-bar" aria-hidden="true"><div class="load-fill" id="loadFill"></div></div>
+    <p class="load-tip">Setelah ini kamu bisa membaca dan mengubah liriknya sebelum membayar.</p>
     <p class="warn">Mohon jangan tutup atau memuat ulang jendela ini.</p>
   </div>
 </div>
@@ -866,6 +878,34 @@
 
 <script>
   // Alamat mesin Apps Script (web app /exec).
+  // Animasi menunggu lirik: langkah berganti tiap 6 detik, bar naik pelan sampai 92%.
+  let loadTimer = null;
+  function mulaiLoading(penerima) {
+    const nama = (penerima || "").trim() || "orang tersayangmu";
+    const langkah = ["Membaca ceritamu...", "Mencari kata yang paling pas untuk " + nama + "...", "Menyusun bait pertama...",
+      "Merangkai reff...", "Merapikan rima dan suku kata...", "Sentuhan akhir, sebentar lagi..."];
+    const mulai = Date.now();
+    let i = 0;
+    const step = document.getElementById("loadStep"), fill = document.getElementById("loadFill");
+    step.textContent = langkah[0];
+    fill.style.width = "0%";
+    clearInterval(loadTimer);
+    loadTimer = setInterval(() => {
+      const detik = (Date.now() - mulai) / 1000;
+      fill.style.width = (92 * (1 - Math.exp(-detik / 18))).toFixed(1) + "%";
+      const ke = Math.min(langkah.length - 1, Math.floor(detik / 6));
+      if (ke !== i) {
+        i = ke;
+        step.style.opacity = 0;
+        setTimeout(() => { step.textContent = langkah[i]; step.style.opacity = 1; }, 350);
+      }
+    }, 1000);
+  }
+  function hentikanLoading() {
+    clearInterval(loadTimer);
+    document.getElementById("loadFill").style.width = "100%";
+  }
+
   const WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbwQP2Nji3wODz5-_YWfiMENyzDY1eACbbAhAM49WBjFGrNgYCcwOqAR9ZEiBiKMAORMdA/exec";
 
   const form = document.getElementById("orderForm");
@@ -1305,6 +1345,7 @@
     btn.textContent = "Mengirim...";
     const loading = document.getElementById("loadingOverlay");
     loading.hidden = false;
+    mulaiLoading(data.nama_penerima);
 
     // Peringatan jika pembeli mencoba menutup jendela saat proses berjalan.
     const beforeUnload = (ev) => { ev.preventDefault(); ev.returnValue = ""; };
@@ -1338,6 +1379,7 @@
         clearTimeout(batas);
       }
       window.removeEventListener("beforeunload", beforeUnload);
+      hentikanLoading();
       loading.hidden = true;
 
       // Kapasitas pembuatan lagu sedang habis: jangan lanjut ke pembayaran.
@@ -1405,11 +1447,14 @@
           payBtn.textContent = gratis ? "Menyiapkan lagu..." : "Menyimpan lirik...";
           payBtn.style.pointerEvents = "none";
           const kirim = async (isi) => {
+            const henti = new AbortController();
+            const batas = setTimeout(() => henti.abort(), 25000);   // jangan sampai tombol macet selamanya
             const r = await fetch(WEBHOOK_URL, {
               method: "POST",
               headers: { "Content-Type": "text/plain;charset=utf-8" },
-              body: JSON.stringify(isi)
-            });
+              body: JSON.stringify(isi),
+              signal: henti.signal
+            }).finally(() => clearTimeout(batas));
             if (!r.ok) throw new Error("status " + r.status);
             let rj = null;
             try { rj = await r.json(); } catch (e2) { rj = null; }
@@ -1428,6 +1473,12 @@
               throw e3;
             }
             window.location.href = url;
+            // Kalau browser tidak pindah halaman sendiri, tombol jadi link biasa ke halaman bayar.
+            setTimeout(() => {
+              payBtn.onclick = null;
+              payBtn.textContent = "Lanjut ke pembayaran \u2192";
+              payBtn.style.pointerEvents = "";
+            }, 4000);
           } catch (saveErr) {
             lyricMsg.textContent = saveErr.pesan || (gratis ? "Lagu belum bisa dibuat. Silakan coba lagi." : "Perubahan lirik belum tersimpan. Silakan coba lagi.");
             payBtn.textContent = teksAsal;
@@ -1442,6 +1493,7 @@
       document.getElementById("thanks").scrollIntoView({ behavior: "smooth", block: "center" });
     } catch (err) {
       window.removeEventListener("beforeunload", beforeUnload);
+      hentikanLoading();
       loading.hidden = true;
       msg.textContent = "Maaf, pesanan belum terkirim. Silakan coba lagi atau hubungi kami lewat email.";
       btn.disabled = false;
