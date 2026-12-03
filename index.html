@@ -1110,6 +1110,14 @@
   promoInput.addEventListener("input", () => { promoInput.classList.remove("salah"); if (!promo) { promoMsg.textContent = ""; } });
   form.querySelectorAll('input[name="durasi"], #garansi').forEach((i) => i.addEventListener("change", updateTotal));
 
+  // Link dengan kode otomatis, misalnya laguuntukmu.com/?kode=TEMANBARU
+  (function () {
+    const kodeLink = (new URLSearchParams(location.search).get("kode") || "").trim().toUpperCase().replace(/[^A-Z0-9-]/g, "").slice(0, 30);
+    if (!kodeLink) return;
+    promoInput.value = kodeLink;
+    pakaiPromo();
+  })();
+
   // Penghitung karakter untuk kolom kenangan.
   const kenEl = document.getElementById("kenangan");
   const kenCount = document.getElementById("kenanganCount");
