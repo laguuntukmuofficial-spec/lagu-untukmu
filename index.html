@@ -187,6 +187,12 @@
   .order-intro .small { margin-top: 20px; }
   form.order-form { display: flex; flex-direction: column; gap: 22px; }
   .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .col-field { display: flex; flex-direction: column; gap: 12px; }
+  .field-lain { background: rgba(214, 230, 184, 0.07); border: 1px solid rgba(214, 230, 184, 0.45); border-radius: 12px; padding: 14px 14px 16px; animation: lainMuncul .35s ease-out; }
+  .field-lain .label-text { color: var(--accent); }
+  .field-lain input { border-color: rgba(214, 230, 184, 0.45); }
+  @keyframes lainMuncul { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .field-lain { animation: none; } }
   [hidden] { display: none !important; }
   label.field { display: flex; flex-direction: column; gap: 8px; font-size: 16px; }
   label.field .label-text { font-weight: 500; }
@@ -599,6 +605,7 @@
         </label>
 
         <div class="row-2">
+          <div class="col-field">
           <label class="field">
             <span class="label-text">Hubungan dengan penerima *</span>
             <select name="hubungan" required>
@@ -611,7 +618,13 @@
               <option>Lainnya</option>
             </select>
           </label>
+          <label class="field field-lain" id="wrap-hubungan-lain" hidden>
+            <span class="label-text">&#8627; Tulis hubungan Anda *</span>
+            <input type="text" name="hubungan_lain" placeholder="Contoh: Paman, Mertua" disabled>
+          </label>
+          </div>
 
+          <div class="col-field">
           <label class="field">
             <span class="label-text">Sapaan dalam lagu *</span>
             <select name="sapaan" required>
@@ -625,17 +638,12 @@
               <option>Tulis sendiri</option>
             </select>
           </label>
+          <label class="field field-lain" id="wrap-sapaan-lain" hidden>
+            <span class="label-text">&#8627; Tulis sapaan dalam lagu *</span>
+            <input type="text" name="sapaan_lain" placeholder="Contoh: Bunda, Cantikku" disabled>
+          </label>
+          </div>
         </div>
-
-        <label class="field" id="wrap-hubungan-lain" hidden>
-          <span class="label-text">Tulis hubungan Anda dengan penerima *</span>
-          <input type="text" name="hubungan_lain" placeholder="Contoh: Paman, Mertua, Rekan kerja" disabled>
-        </label>
-
-        <label class="field" id="wrap-sapaan-lain" hidden>
-          <span class="label-text">Tulis sapaan yang ingin dipakai dalam lagu *</span>
-          <input type="text" name="sapaan_lain" placeholder="Contoh: Bunda, Mas, Cantikku" disabled>
-        </label>
 
         <div class="row-2">
           <label class="field">
@@ -924,10 +932,12 @@
   function syncOther(select, wrapId, input, triggerValue) {
     const wrap = document.getElementById(wrapId);
     const show = select.value === triggerValue;
+    const baruMuncul = show && wrap.hidden;
     wrap.hidden = !show;
     input.disabled = !show;
     input.required = show;
     if (!show) input.value = "";
+    if (baruMuncul) input.focus({ preventScroll: false });   // langsung siap diketik, tepat di bawah pilihannya
   }
   const hubSel = form.elements["hubungan"];
   const sapSel = form.elements["sapaan"];
