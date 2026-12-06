@@ -113,7 +113,7 @@
   fieldset.flash { animation: flash 1.4s ease; }
   @keyframes flash { 0%,100% { box-shadow: none; } 30% { box-shadow: 0 0 0 3px #C9A85C; } }
   .price.featured .was { color: #6E7B71; }
-  .launch-tag { display: inline-block; font-size: 13px; font-weight: 600; background: #C9A85C; color: #11231B; padding: 3px 12px; border-radius: 6px; margin-bottom: 14px; }
+  .launch-tag { display: inline-block; font-size: 15px; font-weight: 600; background: #C9A85C; color: #11231B; padding: 6px 14px; border-radius: 8px; margin-bottom: 16px; }
   .price p { font-size: 16px; color: var(--muted); margin-bottom: 22px; flex: 1; }
   .price.featured p { color: #4E5C52; }
   .price .btn { text-align: center; }
@@ -180,7 +180,8 @@
   .price-strip .from { color: var(--muted); font-size: 15px; }
   .price-strip .strike { font-family: "Newsreader", serif; font-style: italic; color: #D9906A; text-decoration: line-through; text-decoration-thickness: 2px; font-size: 20px; margin: 0 6px; }
   .price-strip .now { font-family: "Newsreader", serif; font-size: 32px; }
-  .price-strip .tag { display: block; color: #C9A85C; font-size: 13px; margin-top: 2px; }
+  .price-strip .tag { display: inline-block; color: #E2C57F; font-size: 14.5px; margin-top: 8px; padding: 4px 12px; border: 1px solid rgba(201,168,92,.55); border-radius: 999px; background: rgba(201,168,92,.10); }
+  .price-strip .tag b { font-weight: 600; color: #F1E9D8; }
   @media (max-width: 760px) { .mini-steps { grid-template-columns: 1fr; } .player { padding: 14px; } }
 
   /* Contoh lagu */
@@ -436,7 +437,7 @@
 </head>
 <body>
 
-<a class="pita" id="pitaMomen" href="#form" hidden><span class="pita-dot" aria-hidden="true">&#10022;</span> <b>Kado Hari Ibu masih sempat.</b> Lagu jadi dalam hitungan menit setelah bayar. <span class="pita-go">Buat sekarang &rarr;</span></a>
+<a class="pita" id="pitaMomen" href="#form" hidden><span class="pita-dot" aria-hidden="true">&#10022;</span> <span id="pitaText"></span> <span class="pita-go">Buat sekarang &rarr;</span></a>
 <header class="nav">
   <a class="brand" href="#"><img src="logo-monogram-krem.png" alt="" width="81" height="48" class="brand-mark">lagu untukmu.</a>
   <nav class="nav-links">
@@ -527,7 +528,7 @@
       <div class="mini-step"><div class="n">3</div><h3>Lagu tiba di email</h3><p>Siap diputar dan dibagikan.</p></div>
     </div>
     <div class="price-strip">
-      <div><span class="from">Mulai dari</span><span class="strike">Rp79.000</span><span class="now">Rp49.000</span><span class="tag">Harga peluncuran, waktu terbatas</span></div>
+      <div><span class="from">Mulai dari</span><span class="strike">Rp79.000</span><span class="now">Rp49.000</span><span class="tag promo-tag">Harga peluncuran sampai <b class="promoTgl">31 Des 2026</b></span></div>
       <a class="btn-pill" href="#form">Mulai ceritakan <span aria-hidden="true">&rarr;</span></a>
     </div>
   </div>
@@ -578,7 +579,7 @@
 <!-- HARGA -->
 <section id="harga">
   <div class="wrap">
-    <span class="launch-tag">Harga peluncuran, waktu terbatas</span>
+    <span class="launch-tag">Harga peluncuran sampai <span class="promoTgl">31 Des 2026</span></span>
     <h2>Pilih panjang ceritanya.</h2>
     <p class="momen-line" id="momenLine" hidden><span aria-hidden="true" style="color:#C9A85C">&#10022;</span><span id="momenText"></span></p>
     <p class="section-lead">Harga sudah termasuk satu lagu dan satu file audio untuk Anda simpan. Tambahkan garansi revisi 1x (Rp19.000 untuk 1 menit, Rp29.000 untuk 2 menit, Rp39.000 untuk 3 menit) jika ingin bisa mengubah lirik atau gaya musik setelah lagu jadi.</p>
@@ -1039,16 +1040,27 @@
   // Baris momen di dekat harga. Tampil sampai hari H, lalu hilang sendiri.
   // Tambahkan momen berikutnya di daftar ini (tanggal dalam WIB).
   (function () {
-    // Pita momen di paling atas: tampil sampai akhir hari momennya (WIB)
-    const PITA = [{ sampai: "2026-12-22" }];
-    PITA.forEach((p) => { if (Date.now() <= new Date(p.sampai + "T23:59:59+07:00").getTime()) document.getElementById("pitaMomen").hidden = false; });
+    // ================= MOMEN =================
+    // Satu daftar untuk pita di paling atas dan baris di atas harga.
+    // mulai  : tanggal pita mulai tampil
+    // sampai : hari terakhir (tampil sampai pukul 23:59 WIB)
+    // pita   : teks pita emas di paling atas
+    // harga  : teks kecil di atas daftar harga
+    // Momen yang sudah lewat boleh dibiarkan; yang tampil hanya momen yang sedang berjalan.
     const MOMEN = [
-      { sampai: "2026-12-22", teks: "<b>Hari Ibu, 22 Desember.</b> Lagu jadi beberapa menit setelah bayar, jadi masih sempat meski besok." }
+      { mulai: "2026-12-01", sampai: "2026-12-22",
+        pita: "<b>Kado Hari Ibu masih sempat.</b> Lagu jadi dalam hitungan menit setelah bayar.",
+        harga: "<b>Hari Ibu, 22 Desember.</b> Lagu jadi beberapa menit setelah bayar, jadi masih sempat meski besok." },
+      { mulai: "2027-01-25", sampai: "2027-02-14",
+        pita: "<b>Kado Valentine paling personal.</b> Lagu dengan namanya, jadi dalam hitungan menit.",
+        harga: "<b>Valentine, 14 Februari.</b> Lagu jadi beberapa menit setelah bayar, jadi masih sempat meski besok." }
     ];
     const kini = Date.now();
-    const m = MOMEN.find((x) => kini < new Date(x.sampai + "T23:59:59+07:00").getTime());
+    const m = MOMEN.find((x) => kini >= new Date(x.mulai + "T00:00:00+07:00").getTime() && kini <= new Date(x.sampai + "T23:59:59+07:00").getTime());
     if (!m) return;
-    document.getElementById("momenText").innerHTML = m.teks;
+    if (m.pita) { document.getElementById("pitaText").innerHTML = m.pita; document.getElementById("pitaMomen").hidden = false; }
+    if (!m.harga) return;
+    document.getElementById("momenText").innerHTML = m.harga;
     document.getElementById("momenLine").hidden = false;
   })();
 
