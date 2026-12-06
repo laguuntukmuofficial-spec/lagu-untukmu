@@ -125,7 +125,19 @@
   .btn-pill { display: inline-flex; align-items: center; gap: 8px; background: var(--cream); color: var(--ink); padding: 14px 26px; border-radius: 999px; text-decoration: none; font-weight: 500; font-size: 16px; border: 1px solid var(--cream); }
   .btn-ghost { display: inline-flex; align-items: center; gap: 8px; color: var(--cream); padding: 14px 24px; border-radius: 999px; text-decoration: none; font-size: 16px; border: 1px solid #5E7466; }
   .btn-pill:hover, .btn-ghost:hover { filter: brightness(1.08); }
-  .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .hero-play { cursor: pointer; font: inherit; padding: 8px 20px 8px 8px; gap: 12px; text-align: left; }
+  .hp-icon { width: 40px; height: 40px; border-radius: 50%; background: #C9A85C; color: #0B1812; display: inline-flex; align-items: center; justify-content: center; flex: none; }
+  .hp-icon svg { width: 18px; height: 18px; }
+  .hp-text { display: flex; flex-direction: column; line-height: 1.25; font-size: 15px; }
+  .hp-text small { color: var(--muted); font-size: 12.5px; }
+  .hero-trust { list-style: none; padding: 0; margin: 22px 0 0; display: flex; flex-wrap: wrap; gap: 8px 22px; color: #C9D2C4; font-size: 14.5px; }
+  .hero-trust span { color: #C9A85C; margin-right: 4px; }
+  .pita { display: block; background: #C9A85C; color: #0B1812; text-align: center; text-decoration: none; font-size: 14px; line-height: 1.4; padding: 10px 16px; }
+  .pita b { font-weight: 600; }
+  .pita-go { text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; margin-left: 4px; }
+  .pita-dot { opacity: .7; }
+  .submit-note { text-align: center; color: var(--muted); font-size: 13.5px; margin-top: 10px; }
   .hero .eyebrow { color: #C9A85C; letter-spacing: 0.14em; }
   .hero h1 { font-style: italic; max-width: 760px; }
   .nav-links { display: flex; align-items: center; gap: 22px; }
@@ -424,6 +436,7 @@
 </head>
 <body>
 
+<a class="pita" id="pitaMomen" href="#form" hidden><span class="pita-dot" aria-hidden="true">&#10022;</span> <b>Kado Hari Ibu masih sempat.</b> Lagu jadi dalam hitungan menit setelah bayar. <span class="pita-go">Buat sekarang &rarr;</span></a>
 <header class="nav">
   <a class="brand" href="#"><img src="logo-monogram-krem.png" alt="" width="81" height="48" class="brand-mark">lagu untukmu.</a>
   <nav class="nav-links">
@@ -442,8 +455,16 @@
     <p class="lead" id="heroLead">Ceritakan kenanganmu. Kami ubah menjadi lagu, dengan namanya di dalam lirik.</p>
     <div class="hero-actions">
       <a class="btn-pill" href="#form">Buat lagunya</a>
-      <a class="btn-ghost" href="#kisah">Dengarkan kisahnya <span aria-hidden="true">&darr;</span></a>
+      <button class="btn-ghost hero-play" id="heroPlay" type="button" aria-label="Putar contoh lagu">
+        <span class="hp-icon" aria-hidden="true"><svg id="heroIcon" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+        <span class="hp-text"><span id="heroPlayLabel">Dengarkan contohnya</span><small>&ldquo;Di Halte yang Sama&rdquo; &middot; 1 menit</small></span>
+      </button>
     </div>
+    <ul class="hero-trust">
+      <li><span aria-hidden="true">&#10003;</span> Lihat liriknya dulu, baru bayar</li>
+      <li><span aria-hidden="true">&#10003;</span> Jadi dalam hitungan menit</li>
+      <li><span aria-hidden="true">&#10003;</span> Mulai Rp49 ribu</li>
+    </ul>
     <p class="hero-rating" id="heroRating" hidden></p>
   </div>
 </section>
@@ -812,7 +833,8 @@
         </label>
 
         <div class="form-msg" id="formMsg"></div>
-        <button class="btn" type="submit" id="submitBtn">Kirim pesanan</button>
+        <button class="btn" type="submit" id="submitBtn">Lihat lirikku dulu</button>
+        <p class="submit-note">Belum ada pembayaran di langkah ini. Kamu akan membaca liriknya dulu.</p>
       </form>
 
       <div class="thanks" id="thanks">
@@ -975,8 +997,13 @@
     const PAUSE = '<path d="M7 5h4v14H7zM13 5h4v14h-4z"/>';
     const fmt = (t) => Math.floor(t / 60) + ":" + String(Math.floor(t % 60)).padStart(2, "0");
     btn.addEventListener("click", () => { if (a.paused) a.play().catch(() => {}); else a.pause(); });
-    a.addEventListener("play", () => { icon.innerHTML = PAUSE; btn.setAttribute("aria-label", "Jeda lagu contoh"); });
-    a.addEventListener("pause", () => { icon.innerHTML = PLAY; btn.setAttribute("aria-label", "Putar lagu contoh"); });
+    // Tombol putar di hero memakai lagu contoh yang sama
+    const hBtn = document.getElementById("heroPlay"), hIcon = document.getElementById("heroIcon"), hLbl = document.getElementById("heroPlayLabel");
+    if (hBtn) hBtn.addEventListener("click", () => { if (a.paused) a.play().catch(() => {}); else a.pause(); });
+    a.addEventListener("play", () => { icon.innerHTML = PAUSE; btn.setAttribute("aria-label", "Jeda lagu contoh");
+      if (hBtn) { hIcon.innerHTML = PAUSE; hLbl.textContent = "Sedang diputar"; hBtn.setAttribute("aria-label", "Jeda contoh lagu"); } });
+    a.addEventListener("pause", () => { icon.innerHTML = PLAY; btn.setAttribute("aria-label", "Putar lagu contoh");
+      if (hBtn) { hIcon.innerHTML = PLAY; hLbl.textContent = "Dengarkan contohnya"; hBtn.setAttribute("aria-label", "Putar contoh lagu"); } });
     a.addEventListener("timeupdate", () => {
       if (!a.duration) return;
       fill.style.width = (a.currentTime / a.duration * 100) + "%";
@@ -1012,6 +1039,9 @@
   // Baris momen di dekat harga. Tampil sampai hari H, lalu hilang sendiri.
   // Tambahkan momen berikutnya di daftar ini (tanggal dalam WIB).
   (function () {
+    // Pita momen di paling atas: tampil sampai akhir hari momennya (WIB)
+    const PITA = [{ sampai: "2026-12-22" }];
+    PITA.forEach((p) => { if (Date.now() <= new Date(p.sampai + "T23:59:59+07:00").getTime()) document.getElementById("pitaMomen").hidden = false; });
     const MOMEN = [
       { sampai: "2026-12-22", teks: "<b>Hari Ibu, 22 Desember.</b> Lagu jadi beberapa menit setelah bayar, jadi masih sempat meski besok." }
     ];
@@ -1420,7 +1450,7 @@
         lepasPromo(result.pesan || "Kode ini sudah tidak berlaku, jadi total kembali ke harga normal.");
         msg.textContent = "Kode promo sudah tidak berlaku. Periksa total, lalu kirim pesanan lagi.";
         btn.disabled = false;
-        btn.textContent = "Kirim pesanan";
+        btn.textContent = "Lihat lirikku dulu";
         return;
       }
       if (result && result.status === "error") throw new Error("server error");
@@ -1428,7 +1458,7 @@
       if (result && result.status === "penuh") {
         document.getElementById("fullOverlay").hidden = false;
         btn.disabled = false;
-        btn.textContent = "Kirim pesanan";
+        btn.textContent = "Lihat lirikku dulu";
         return;
       }
 
@@ -1530,7 +1560,7 @@
       loading.hidden = true;
       msg.textContent = "Maaf, pesanan belum terkirim. Silakan coba lagi atau hubungi kami lewat email.";
       btn.disabled = false;
-      btn.textContent = "Kirim pesanan";
+      btn.textContent = "Lihat lirikku dulu";
     }
   });
 </script>
