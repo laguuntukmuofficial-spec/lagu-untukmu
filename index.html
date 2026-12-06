@@ -137,6 +137,17 @@
   .pita b { font-weight: 600; }
   .pita-go { text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; margin-left: 4px; }
   .pita-dot { opacity: .7; }
+  .steps-bar { display: flex; align-items: center; gap: 10px; margin-bottom: 22px; font-size: 14px; color: var(--muted); }
+  .sb-item { display: flex; align-items: center; gap: 8px; }
+  .sb-item span { width: 26px; height: 26px; border-radius: 50%; border: 1px solid var(--line); display: inline-flex; align-items: center; justify-content: center; font-size: 13px; }
+  .sb-item.aktif { color: var(--cream); }
+  .sb-item.aktif span { background: #C9A85C; border-color: #C9A85C; color: #0B1812; font-weight: 600; }
+  .sb-item.selesai span { border-color: #C9A85C; color: #C9A85C; }
+  .sb-line { flex: 1; height: 1px; background: var(--line); max-width: 80px; }
+  .back-step { background: none; border: none; color: var(--muted); font: inherit; font-size: 14px; padding: 0 0 16px; cursor: pointer; }
+  .back-step:hover { color: var(--cream); }
+  .label-text .opt { color: var(--muted); font-weight: 400; }
+  #step2 .row-2 { margin-bottom: 18px; }
   .submit-note { text-align: center; color: var(--muted); font-size: 13.5px; margin-top: 10px; }
   .hero .eyebrow { color: #C9A85C; letter-spacing: 0.14em; }
   .hero h1 { font-style: italic; max-width: 760px; }
@@ -625,11 +636,18 @@
           <li>Pastikan ejaan nama dan panggilan sudah benar. Kami memakainya persis seperti yang Anda tulis.</li>
         </ul>
       </div>
-      <p class="small">Kolom bertanda * wajib diisi. Nama panggilan khusus bersifat opsional.</p>
+      <p class="small">Hanya 2 langkah: ceritamu dulu, lalu pilih lagunya. Kolom bertanda * wajib diisi.</p>
     </div>
 
     <div>
       <form class="order-form" id="orderForm" novalidate>
+        <div class="steps-bar" aria-hidden="true">
+          <div class="sb-item aktif" id="sb1"><span>1</span> Ceritamu</div>
+          <div class="sb-line"></div>
+          <div class="sb-item" id="sb2"><span>2</span> Lagunya</div>
+        </div>
+
+        <div class="step" id="step1">
 
         <label class="field">
           <span class="label-text">Nama penerima lagu *</span>
@@ -682,7 +700,7 @@
           </div>
         </div>
 
-        <div class="row-2">
+        <div>
           <label class="field">
             <span class="label-text">Momen atau acara *</span>
             <select name="momen" required>
@@ -703,19 +721,6 @@
             </select>
           </label>
 
-          <label class="field">
-            <span class="label-text">Suasana lagu *</span>
-            <select name="suasana" required>
-              <option value="" disabled selected>Pilih suasana...</option>
-              <option>Hangat</option>
-              <option>Haru</option>
-              <option>Ceria</option>
-              <option>Tenang</option>
-              <option>Semangat</option>
-              <option>Lucu</option>
-              <option>Galau / Rindu</option>
-            </select>
-          </label>
         </div>
 
         <label class="field">
@@ -730,22 +735,47 @@
         </label>
 
         <label class="field">
-          <span class="label-text">Kebiasaan atau ciri khas penerima *</span>
-          <textarea name="kebiasaan" placeholder="Contoh: selalu menggenggam tanganku setiap menyeberang jalan, dan bersenandung lagu lama saat memasak" required></textarea>
+          <span class="label-text">Kebiasaan atau ciri khas penerima <span class="opt">(opsional)</span></span>
+          <textarea name="kebiasaan" placeholder="Contoh: selalu menggenggam tanganku setiap menyeberang jalan, dan bersenandung lagu lama saat memasak"></textarea>
         </label>
 
         <label class="field">
-          <span class="label-text">Pesan utama dalam satu kalimat *</span>
-          <input type="text" name="pesan_utama" placeholder="Contoh: Terima kasih sudah jadi tempat aku pulang" required>
+          <span class="label-text">Pesan utama dalam satu kalimat <span class="opt">(opsional)</span></span>
+          <input type="text" name="pesan_utama" placeholder="Contoh: Terima kasih sudah jadi tempat aku pulang">
         </label>
 
+        <label class="field">
+          <span class="label-text">Nama panggilan khusus (opsional)</span>
+          <input type="text" name="panggilan" placeholder="Contoh: Bay, Din, jagoan kecil">
+        </label>
+
+        <p class="form-msg" id="stepMsg"></p>
+        <button type="button" class="btn" id="keStep2">Lanjut: pilih lagunya &rarr;</button>
+        </div>
+
+        <div class="step" id="step2" hidden>
+        <button type="button" class="back-step" id="keStep1">&larr; Kembali ke cerita</button>
         <div class="row-2">
+          <label class="field">
+            <span class="label-text">Suasana lagu *</span>
+            <span class="hint" id="suasanaAuto" hidden>Kami pilihkan sesuai momen. Boleh diganti.</span>
+            <select name="suasana" id="suasanaSel" required>
+              <option value="" disabled selected>Pilih suasana...</option>
+              <option>Hangat</option>
+              <option>Haru</option>
+              <option>Ceria</option>
+              <option>Tenang</option>
+              <option>Semangat</option>
+              <option>Lucu</option>
+              <option>Galau / Rindu</option>
+            </select>
+          </label>
           <label class="field">
             <span class="label-text">Gaya musik *</span>
             <select name="gaya" required>
-              <option value="" disabled selected>Pilih gaya...</option>
+              <option value="" disabled>Pilih gaya...</option>
               <optgroup label="Pop">
-                <option>Pop balada</option>
+                <option selected>Pop balada</option>
                 <option>Pop ceria</option>
                 <option>Pop dangdut</option>
               </optgroup>
@@ -767,16 +797,11 @@
             <span class="genre-hint" id="genreHint" hidden></span>
           </label>
 
-          <label class="field">
-            <span class="label-text">Email Anda *</span>
-            <input type="email" name="email" placeholder="nama@email.com" required>
-          </label>
         </div>
-
         <fieldset class="choice">
           <legend>Suara penyanyi *</legend>
           <div class="options">
-            <label><input type="radio" name="suara" value="Wanita" required>Wanita</label>
+            <label><input type="radio" name="suara" value="Wanita" required checked>Wanita</label>
             <label><input type="radio" name="suara" value="Pria">Pria</label>
             <label><input type="radio" name="suara" value="Anak laki-laki">Anak laki-laki</label>
             <label><input type="radio" name="suara" value="Anak perempuan">Anak perempuan</label>
@@ -786,7 +811,7 @@
         <fieldset class="choice">
           <legend>Bahasa lirik *</legend>
           <div class="options">
-            <label><input type="radio" name="bahasa" value="Indonesia" required>Indonesia</label>
+            <label><input type="radio" name="bahasa" value="Indonesia" required checked>Indonesia</label>
             <label><input type="radio" name="bahasa" value="English">English</label>
           </div>
         </fieldset>
@@ -824,9 +849,9 @@
         </div>
 
         <label class="field">
-          <span class="label-text">Nama panggilan khusus (opsional)</span>
-          <input type="text" name="panggilan" placeholder="Contoh: Bay, Din, jagoan kecil">
-        </label>
+            <span class="label-text">Email Anda *</span>
+            <input type="email" name="email" placeholder="nama@email.com" required>
+          </label>
 
         <label class="check">
           <input type="checkbox" name="setuju" required>
@@ -836,6 +861,7 @@
         <div class="form-msg" id="formMsg"></div>
         <button class="btn" type="submit" id="submitBtn">Lihat lirikku dulu</button>
         <p class="submit-note">Belum ada pembayaran di langkah ini. Kamu akan membaca liriknya dulu.</p>
+        </div>
       </form>
 
       <div class="thanks" id="thanks">
@@ -1300,7 +1326,9 @@
     if (!cta || !hero || !formSec || !("IntersectionObserver" in window)) return;
     let lewatHero = false, diForm = false;
     const atur = () => cta.classList.toggle("tampil", lewatHero && !diForm);
-    new IntersectionObserver((e) => { lewatHero = !e[0].isIntersecting; atur(); }).observe(hero);
+    // Tombol baru muncul setelah bagian kisah selesai, supaya tidak menutupi puncak ceritanya
+    const kisah = document.getElementById("kisah") || hero;
+    new IntersectionObserver((e) => { lewatHero = !e[0].isIntersecting && e[0].boundingClientRect.top < 0; atur(); }).observe(kisah);
     new IntersectionObserver((e) => { diForm = e[0].isIntersecting; atur(); }, { rootMargin: "0px 0px -30% 0px" }).observe(formSec);
   })();
 
@@ -1355,11 +1383,47 @@
     });
   }
 
+  // ===== Formulir 2 langkah =====
+  const step1 = document.getElementById("step1"), step2 = document.getElementById("step2");
+  const stepMsg = document.getElementById("stepMsg");
+  function keLangkah(n) {
+    step1.hidden = n !== 1; step2.hidden = n !== 2;
+    document.getElementById("sb1").className = "sb-item " + (n === 1 ? "aktif" : "selesai");
+    document.getElementById("sb2").className = "sb-item" + (n === 2 ? " aktif" : "");
+    document.getElementById("form").scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+  function langkah1Valid() {
+    const isian = Array.from(step1.querySelectorAll("input, select, textarea")).filter((x) => !x.disabled);
+    for (const x of isian) { if (!x.checkValidity()) { x.reportValidity(); return false; } }
+    if ((form.elements["kenangan"].value || "").trim().length < 40) {
+      stepMsg.textContent = "Cerita kenangan minimal 40 karakter, supaya lagunya terasa personal.";
+      form.elements["kenangan"].focus(); return false;
+    }
+    return true;
+  }
+  document.getElementById("keStep2").addEventListener("click", () => {
+    stepMsg.textContent = "";
+    if (langkah1Valid()) keLangkah(2);
+  });
+  document.getElementById("keStep1").addEventListener("click", () => keLangkah(1));
+
+  // Suasana otomatis mengikuti momen, selama belum diganti sendiri
+  const SUASANA_MOMEN = { "Ulang tahun": "Ceria", "Pernikahan": "Hangat", "Anniversary": "Hangat", "Hari Ibu": "Haru",
+    "Tanpa acara khusus": "Hangat", "Rindu / LDR": "Galau / Rindu", "Minta maaf": "Haru", "Perpisahan": "Haru", "Mengenang yang telah tiada": "Haru" };
+  const suasanaSel = document.getElementById("suasanaSel");
+  let suasanaManual = false;
+  suasanaSel.addEventListener("change", () => { suasanaManual = true; document.getElementById("suasanaAuto").hidden = true; });
+  form.elements["momen"].addEventListener("change", (ev) => {
+    const s = SUASANA_MOMEN[ev.target.value];
+    if (s && !suasanaManual) { suasanaSel.value = s; document.getElementById("suasanaAuto").hidden = false; }
+  });
+
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
     msg.textContent = "";
 
     // Validasi: pastikan semua field wajib terisi, termasuk dropdown dan pilihan radio.
+    if (!langkah1Valid()) { keLangkah(1); return; }
     if (!form.checkValidity()) {
       form.reportValidity();
       msg.textContent = "Mohon lengkapi kolom yang bertanda *.";
