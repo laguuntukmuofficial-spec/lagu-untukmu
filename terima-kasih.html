@@ -70,6 +70,13 @@
   .u-field textarea { display: block; width: 100%; margin-top: 6px; background: #08130E; color: var(--cream); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; font: inherit; font-size: 15px; resize: vertical; }
   .u-izin { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; color: #CFC6B4; margin: 4px 0 16px; cursor: pointer; }
   .u-izin input { accent-color: var(--gold); margin-top: 4px; }
+  .r-box { margin-top: 40px; background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 26px 24px; }
+  .r-box .u-lead strong { color: var(--gold); font-weight: 500; }
+  .r-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 14px; }
+  .r-row select, .r-box textarea { display: block; width: 100%; margin-top: 6px; background: #08130E; color: var(--cream); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; font: inherit; font-size: 15px; }
+  .r-box textarea { font-family: "Newsreader", serif; font-size: 16px; line-height: 1.6; resize: vertical; }
+  .r-info { margin-top: 28px; color: var(--muted); font-size: 14px; }
+  @media (max-width: 560px) { .r-row { grid-template-columns: 1fr; } }
   .u-err { color: #D9906A; font-size: 14px; min-height: 0; margin-bottom: 8px; }
   .u-err:empty { margin: 0; }
   .u-code { display: inline-block; font-family: "Newsreader", serif; font-size: 28px; letter-spacing: .08em; color: #E8C97A; border: 1px dashed var(--gold); border-radius: 12px; padding: 12px 22px; margin: 14px 0 10px; }
@@ -124,6 +131,35 @@
       </div>
       <div class="lyrics" id="lyrics"></div>
       <p class="note" id="siapNote">Link ini berlaku 7 hari. File lagu juga sudah dikirim ke email Anda.</p>
+
+      <!-- Revisi: hanya untuk pesanan dengan garansi revisi, maksimal 3 hari -->
+      <div class="r-box" id="revisiBox" hidden>
+        <h2 class="u-title">Ingin ada yang diubah?</h2>
+        <p class="muted u-lead">Anda memiliki <strong>garansi revisi 1x</strong>, berlaku sampai <span id="rBatas"></span>. Ubah lirik atau gaya musiknya, lalu kami buatkan ulang lagunya.</p>
+        <button type="button" class="btn ghost" id="rBuka">Ajukan revisi</button>
+        <div id="rForm" hidden>
+          <label class="u-field">Lirik <span class="muted">(ubah bagian yang ingin diganti; biarkan tanda seperti [Reff])</span>
+            <textarea id="rLirik" rows="12" maxlength="5000"></textarea></label>
+          <div class="r-row">
+            <label class="u-field" style="margin:0">Gaya musik
+              <select id="rGaya">
+                <option>Pop balada</option><option>Pop ceria</option><option>Pop dangdut</option><option>Akustik</option><option>Indie</option><option>R&amp;B</option><option>Jazz slow</option><option>Jazz ceria</option><option>Reggae</option><option>Band rock</option><option>Lullaby</option>
+              </select></label>
+            <label class="u-field" style="margin:0">Suasana
+              <select id="rSuasana">
+                <option>Hangat</option><option>Haru</option><option>Ceria</option><option>Tenang</option><option>Semangat</option><option>Lucu</option><option>Galau / Rindu</option>
+              </select></label>
+            <label class="u-field" style="margin:0">Suara penyanyi
+              <select id="rSuara">
+                <option>Wanita</option><option>Pria</option><option>Anak laki-laki</option><option>Anak perempuan</option>
+              </select></label>
+          </div>
+          <label class="u-izin"><input type="checkbox" id="rYakin"> <span>Saya mengerti revisi hanya bisa dilakukan 1 kali, dan lagu baru akan menggantikan lagu ini.</span></label>
+          <p class="u-err" id="rErr"></p>
+          <button type="button" class="btn" id="rKirim">Kirim revisi</button>
+        </div>
+      </div>
+      <p class="r-info" id="revisiInfo" hidden></p>
 
       <!-- Ulasan -->
       <div class="u-box" id="ulasanBox">
@@ -275,6 +311,7 @@
     const meta = [r.gaya, r.suasana, r.durasi].filter(Boolean).join(" · ");
     tampilLirik(r.lirik || "");
     siapkanUlasan(r);
+    siapkanRevisi(r);
     el("copyBtn").onclick = () => {
       const teks = (r.lirik || "").replace(/^\[.*\]$/gm, "").replace(/\n{3,}/g, "\n\n").trim();
       const ok = () => { el("copyBtn").textContent = "Lirik disalin"; setTimeout(() => { el("copyBtn").textContent = "Salin lirik"; }, 2000); };
@@ -315,6 +352,44 @@
       if (navigator.clipboard) navigator.clipboard.writeText(kode).then(() => { el("uSalin").textContent = "Kode disalin"; });
     };
   }
+  function siapkanRevisi(r) {
+    const rv = r.revisi;
+    if (!rv) return;                                   // tanpa garansi: tidak ada apa-apa
+    if (!rv.bisa) {
+      el("revisiInfo").textContent = rv.sudah ? "Ini lagu hasil revisi. Garansi revisi 1x sudah dipakai." : "Masa garansi revisi (3 hari) untuk lagu ini sudah berakhir.";
+      el("revisiInfo").hidden = false;
+      return;
+    }
+    el("rBatas").textContent = rv.batas;
+    el("revisiBox").hidden = false;
+    el("rLirik").value = r.lirik || "";
+    if (r.gaya) el("rGaya").value = r.gaya;
+    if (r.suasana) el("rSuasana").value = r.suasana;
+    if (rv.suara) el("rSuara").value = rv.suara;
+    if (location.hash === "#revisi") setTimeout(() => el("revisiBox").scrollIntoView({ behavior: "smooth", block: "start" }), 300);
+    el("rBuka").onclick = () => { el("rForm").hidden = false; el("rBuka").hidden = true; el("rLirik").focus(); };
+    el("rKirim").onclick = async () => {
+      if (!el("rYakin").checked) { el("rErr").textContent = "Centang dulu pernyataan di atas."; return; }
+      el("rErr").textContent = "";
+      el("rKirim").disabled = true;
+      el("rKirim").textContent = "Mengirim revisi...";
+      try {
+        const res = await fetch(API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ aksi: "minta_revisi", p: kode, t: token, lirik: el("rLirik").value, gaya: el("rGaya").value, suasana: el("rSuasana").value, suara: el("rSuara").value })
+        });
+        const h = await res.json();
+        if (h && h.status === "ok") { location.reload(); return; }   // halaman langsung menampilkan proses pembuatan ulang
+        throw new Error((h && h.pesan) || "gagal");
+      } catch (e) {
+        el("rErr").textContent = e.message && e.message !== "gagal" ? e.message : "Revisi belum terkirim. Silakan coba lagi.";
+        el("rKirim").disabled = false;
+        el("rKirim").textContent = "Kirim revisi";
+      }
+    };
+  }
+
   function siapkanUlasan(r) {
     if (r.ulasan && r.ulasan.kode) { tampilKode(r.ulasan.kode, r.ulasan.berlaku); return; }
     el("uStars").querySelectorAll("button").forEach((b) => {
