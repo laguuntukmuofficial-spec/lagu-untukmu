@@ -165,6 +165,24 @@
   .back-step:hover { color: var(--cream); }
   .label-text .opt { color: var(--muted); font-weight: 400; }
   #step2 .row-2 { margin-bottom: 18px; }
+  .step-head { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-radius: 12px; margin-bottom: 22px; }
+  .step-head .sh-n { width: 30px; height: 30px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-weight: 600; font-size: 14px; color: #0B1812; flex: none; }
+  .step-head .sh-t { display: block; font-size: 17px; font-weight: 600; }
+  .step-head .sh-s { display: block; font-size: 13px; color: var(--muted); }
+  #step1 .step-head { background: rgba(201, 168, 92, 0.12); border: 1px solid rgba(201, 168, 92, 0.45); }
+  #step1 .step-head .sh-n { background: #C9A85C; }
+  #step1 .step-head .sh-t { color: #E8C97A; }
+  #step2 .step-head { background: rgba(214, 230, 184, 0.08); border: 1px solid rgba(214, 230, 184, 0.4); }
+  #step2 .step-head .sh-n { background: var(--accent); }
+  #step2 .step-head .sh-t { color: var(--accent); }
+  .grp { font-size: 14px; font-weight: 600; color: var(--accent); margin: 8px 0 14px; padding-top: 18px; border-top: 1px solid var(--line); }
+  .grp.pertama { border-top: 0; padding-top: 0; margin-top: 0; }
+  .ken-bar { height: 4px; border-radius: 2px; background: var(--line); overflow: hidden; }
+  .ken-bar i { display: block; height: 100%; width: 0; background: #E3A048; transition: width .25s; }
+  .ken-bar.cukup i { background: var(--accent); }
+  #kenanganCount.kurang { color: #E8B26A; }
+  #kenanganCount.ok { color: var(--accent); }
+  textarea.belum-cukup { border-color: #E07A5F !important; box-shadow: 0 0 0 3px rgba(224, 122, 95, 0.18); }
   .submit-note { text-align: center; color: var(--muted); font-size: 13.5px; margin-top: 10px; }
   .hero .eyebrow { color: #C9A85C; letter-spacing: 0.14em; }
   .hero h1 { font-style: italic; max-width: 760px; }
@@ -665,6 +683,7 @@
         </div>
 
         <div class="step" id="step1">
+        <div class="step-head"><span class="sh-n">1</span><span><span class="sh-t">Ceritamu</span><span class="sh-s">Langkah 1 dari 2 · tentang dia dan kenangan kalian</span></span></div>
 
         <label class="field">
           <span class="label-text">Nama penerima lagu *</span>
@@ -748,7 +767,8 @@
             <span class="story-chips"><span>Di mana dan kapan</span><span>Apa yang terjadi</span><span>Benda atau kata-kata khas</span><span>Perasaanmu saat itu</span></span>
           </span>
           <textarea name="kenangan" id="kenangan" placeholder="Contoh: Pertama ketemu di halte dekat kampus waktu hujan deras, Desember 2016. Dia meminjamkan payung birunya, lalu kami jalan bareng sampai warung bakso. Sampai sekarang payung itu masih dia simpan." required minlength="40" rows="5"></textarea>
-          <span class="hint" id="kenanganCount">Minimal 40 karakter. Idealnya 3 sampai 5 kalimat.</span>
+          <span class="ken-bar" id="kenBar" aria-hidden="true"><i></i></span>
+          <span class="hint" id="kenanganCount" aria-live="polite">Mulai dari satu momen kecil aja, misalnya di mana kalian pertama ketemu.</span>
         </label>
 
         <label class="field">
@@ -772,6 +792,8 @@
 
         <div class="step" id="step2" hidden>
         <button type="button" class="back-step" id="keStep1">&larr; Kembali ke cerita</button>
+        <div class="step-head"><span class="sh-n">2</span><span><span class="sh-t">Lagunya</span><span class="sh-s">Langkah 2 dari 2 · musik, durasi, dan pengiriman</span></span></div>
+        <div class="grp pertama">Musik dan suara</div>
         <div class="row-2">
           <label class="field">
             <span class="label-text">Suasana lagu *</span>
@@ -833,6 +855,7 @@
           </div>
         </fieldset>
 
+        <div class="grp">Durasi dan harga</div>
         <fieldset class="choice">
           <legend>Durasi lagu *</legend>
           <div class="options">
@@ -865,6 +888,7 @@
           <div class="t-amt kosong" id="totalHarga">Pilih durasi dulu</div>
         </div>
 
+        <div class="grp">Kirim ke</div>
         <label class="field">
             <span class="label-text">Email Anda *</span>
             <input type="email" name="email" placeholder="nama@email.com" required>
@@ -1306,12 +1330,23 @@
   // Penghitung karakter untuk kolom kenangan.
   const kenEl = document.getElementById("kenangan");
   const kenCount = document.getElementById("kenanganCount");
-  kenEl.addEventListener("input", () => {
-    const n = kenEl.value.trim().length;
-    kenCount.textContent = n > 0 && n < 40
-      ? "Minimal 40 karakter. Kurang " + (40 - n) + " karakter lagi."
-      : "Minimal 40 karakter. Idealnya 3 sampai 5 kalimat.";
-  });
+  const kenBar = document.getElementById("kenBar");
+  function hitungKenangan() {
+    const n = kenEl.value.trim().length, sisa = 40 - n;
+    let t;
+    if (n === 0) t = "\u270F\uFE0F Mulai dari satu momen kecil aja, misalnya di mana kalian pertama ketemu.";
+    else if (n < 20) t = "\u270F\uFE0F Awal yang manis! Ceritain dikit lagi ya (tambah " + sisa + " karakter).";
+    else if (n < 40) t = "\u270F\uFE0F Dikit lagi! Tinggal " + sisa + " karakter, lagunya udah kebayang nih.";
+    else if (n < 150) t = "\u2713 Udah cukup! Mau tambah satu detail kecil biar makin \"dia banget\"?";
+    else t = "\u2728 Detail banget, lagunya bakal terasa milik kalian berdua.";
+    kenCount.textContent = t;
+    kenCount.className = "hint " + (n >= 40 ? "ok" : (n > 0 ? "kurang" : ""));
+    kenBar.className = "ken-bar" + (n >= 40 ? " cukup" : "");
+    kenBar.firstElementChild.style.width = Math.min(100, Math.round(n / 150 * 100)) + "%";
+    if (n >= 40) kenEl.classList.remove("belum-cukup");
+  }
+  kenEl.addEventListener("input", hitungKenangan);
+  hitungKenangan();
 
 
   // Hanya satu lagu contoh yang berbunyi: lagu lain otomatis berhenti.
@@ -1436,11 +1471,16 @@
     document.getElementById("form").scrollIntoView({ behavior: "smooth", block: "start" });
   }
   function langkah1Valid() {
-    const isian = Array.from(step1.querySelectorAll("input, select, textarea")).filter((x) => !x.disabled);
+    const isian = Array.from(step1.querySelectorAll("input, select, textarea")).filter((x) => !x.disabled && x.name !== "kenangan");
     for (const x of isian) { if (!x.checkValidity()) { x.reportValidity(); return false; } }
-    if ((form.elements["kenangan"].value || "").trim().length < 40) {
-      stepMsg.textContent = "Cerita kenangan minimal 40 karakter, supaya lagunya terasa personal.";
-      form.elements["kenangan"].focus(); return false;
+    const nKen = (form.elements["kenangan"].value || "").trim().length;
+    if (nKen < 40) {
+      stepMsg.textContent = "Ceritanya masih kurang " + (40 - nKen) + " karakter. Satu kalimat lagi aja, biar liriknya nggak asal jadi \uD83D\uDC9B";
+      const k = form.elements["kenangan"];
+      k.classList.add("belum-cukup");
+      k.scrollIntoView({ behavior: "smooth", block: "center" });
+      setTimeout(() => k.focus({ preventScroll: true }), 300);
+      return false;
     }
     return true;
   }
