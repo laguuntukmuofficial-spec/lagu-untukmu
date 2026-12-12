@@ -461,6 +461,9 @@
   .hadiah-pilih label:has(input:checked) { border-color: #C9A85C; }
   .hadiah-pilih input { accent-color: #C9A85C; margin-top: 4px; }
   .hadiah-pilih small { display: block; color: var(--muted); font-size: 13px; }
+  .t-tenggat { display: block; font-size: 14px; color: #E8C97A; margin-top: 8px; }
+  .t-tenggat.mepet { font-weight: 600; }
+  .pay-tenggat { font-size: 14px; color: #E8C97A; text-align: center; margin: 4px 0 12px; }
   .t-naik { display: inline-block; font-size: 12px; font-weight: 600; background: #C9A85C; color: var(--ink); padding: 3px 10px; border-radius: 20px; margin-bottom: 4px; }
   /* Tombol menempel di HP */
   .sticky-cta { display: none; }
@@ -507,6 +510,42 @@
     .sticky-cta.tampil { transform: translateY(0); }
     footer { padding-bottom: 90px; }
   }
+
+  /* Nama diketik di hero */
+  .hero-untuk { font-family: "Newsreader", serif; font-style: italic; font-size: clamp(26px, 3.6vw, 40px); color: #E8C97A; margin: 18px 0 0; min-height: 1.3em; }
+  .hero-untuk .ketik { border-right: 2px solid #E8C97A; padding-right: 3px; animation: kedip .9s steps(1) infinite; }
+  @keyframes kedip { 50% { border-color: transparent; } }
+  /* Hadiah biasa vs lagu */
+  #banding h2 { max-width: 640px; }
+  .banding-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 28px; }
+  .bd-card { border: 1px solid var(--line); border-radius: 18px; padding: 24px 22px; background: rgba(255,255,255,.02); }
+  .bd-card h3 { font-family: "Newsreader", serif; font-weight: 400; font-size: 24px; margin-bottom: 14px; }
+  .bd-card ul { list-style: none; padding: 0; margin: 0; }
+  .bd-card li { display: flex; gap: 12px; padding: 10px 0; border-top: 1px solid var(--line); line-height: 1.45; }
+  .bd-card li:first-child { border-top: none; }
+  .bd-card .ic { flex: 0 0 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; margin-top: 1px; }
+  .bd-biasa { color: var(--muted); }
+  .bd-biasa .ic { background: rgba(224,122,95,.14); color: #E07A5F; }
+  .bd-lagu { border-color: #C9A85C; background: linear-gradient(180deg, rgba(201,168,92,.10), rgba(201,168,92,.02)); position: relative; }
+  .bd-lagu .ic { background: rgba(214,230,184,.16); color: var(--accent); }
+  .bd-lagu b { color: #E8C97A; font-weight: 600; }
+  .bd-pita { position: absolute; top: -12px; right: 18px; background: #C9A85C; color: #0B1812; font-size: 12px; font-weight: 700; letter-spacing: .08em; padding: 4px 12px; border-radius: 99px; }
+  @media (max-width: 640px) { .banding-grid { grid-template-columns: 1fr; } }
+  /* Untuk siapa */
+  .siapa-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-top: 30px; }
+  .polar { background: #F4ECDB; color: #1E1A12; border: none; border-radius: 6px; padding: 10px 10px 14px; font: inherit; cursor: pointer; text-align: center; box-shadow: 0 10px 24px rgba(0,0,0,.35); transform: rotate(var(--r, 0deg)); transition: transform .2s, box-shadow .2s; }
+  .polar:hover, .polar:focus-visible { transform: rotate(0deg) translateY(-4px) scale(1.03); box-shadow: 0 16px 30px rgba(0,0,0,.45); outline: none; }
+  .polar .scene { aspect-ratio: 1 / 1; border-radius: 3px; display: grid; place-items: center; font-family: "Newsreader", serif; font-style: italic; font-size: 15px; line-height: 1.35; color: #FFF6E6; padding: 14px; text-shadow: 0 1px 6px rgba(0,0,0,.35); }
+  .polar .nm { display: block; font-family: "Newsreader", serif; font-style: italic; font-size: 22px; margin-top: 10px; }
+  .polar .go { display: block; font-size: 12.5px; color: #6B5B3E; margin-top: 2px; }
+  .siapa-note { color: var(--muted); font-size: 14px; margin-top: 22px; text-align: center; }
+  @media (max-width: 760px) { .siapa-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; } .polar .scene { font-size: 14px; } }
+  @media (prefers-reduced-motion: reduce) { .hero-untuk .ketik { animation: none; } .polar { transform: none; } }
+
+  .hero-video { position: relative; margin: 26px 0 6px; max-width: 760px; border-radius: 18px; overflow: hidden; background: #0F2018; box-shadow: 0 18px 40px rgba(0,0,0,.45); border: 1px solid var(--line); }
+  .hero-video video { display: block; width: 100%; aspect-ratio: 1248 / 626; object-fit: cover; }
+  .hero-video figcaption { padding: 12px 16px 13px; background: #0F2018; border-top: 1px solid var(--line); font-family: "Newsreader", serif; font-style: italic; font-size: 16px; color: #F1E9D8; }
+  .hero-video figcaption small { display: block; font-family: "Familjen Grotesk", sans-serif; font-style: normal; font-size: 11px; letter-spacing: .08em; color: #A9B5AC; margin-top: 2px; }
 </style>
 </head>
 <body>
@@ -527,6 +566,11 @@
   <div class="wrap">
     <div class="eyebrow" id="heroEyebrow">Untuk yang sulit diucapkan</div>
     <h1 id="heroTitle">Ada kata-kata yang tak pernah sempat kamu ucapkan.</h1>
+    <p class="hero-untuk" aria-label="Lagu untuk orang tersayangmu">Jadikan lagu untuk <span class="ketik" id="heroNama">Ibu</span></p>
+    <figure class="hero-video">
+      <video src="hero-reaksi.mp4" poster="hero-reaksi.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Ilustrasi: seorang wanita terharu mendengar lagu dari pasangannya"></video>
+      <figcaption>&ldquo;Dia diam lama. Lalu tersenyum sambil menangis.&rdquo;<small>ILUSTRASI &middot; MOMEN SAAT LAGUNYA PERTAMA KALI DIPUTAR</small></figcaption>
+    </figure>
     <p class="lead" id="heroLead">Kado lagu personal dari ceritamu, dengan namanya di dalam lirik. Untuk ulang tahun, anniversary, Hari Ibu, atau sekadar bilang sayang.</p>
     <div class="hero-actions">
       <a class="btn-pill" href="#form">Buat lagunya</a>
@@ -578,6 +622,55 @@
     <div class="mk-row"><span class="mk-dot">&#9670;</span><span>Kamu jauh, tapi ingin hadir di hari pentingnya.</span></div>
     <div class="mk-row"><span class="mk-dot">&#9670;</span><span>Ingin memberi yang tidak habis dipakai, tapi diputar lagi bertahun-tahun.</span></div>
     <p class="mk-close">Lagu ini dibuat untuk itu.</p>
+  </div>
+</section>
+
+
+<!-- HADIAH BIASA VS LAGU -->
+<section id="banding">
+  <div class="wrap">
+    <div class="eyebrow">Kenapa lagu?</div>
+    <h2>Kado biasa cepat dilupakan. Lagu diputar lagi dan lagi.</h2>
+    <div class="banding-grid">
+      <div class="bd-card bd-biasa">
+        <h3>Kado biasa</h3>
+        <ul>
+          <li><span class="ic" aria-hidden="true">&#10005;</span>Bunga layu dalam seminggu.</li>
+          <li><span class="ic" aria-hidden="true">&#10005;</span>Kue habis dalam semalam.</li>
+          <li><span class="ic" aria-hidden="true">&#10005;</span>Barang lama-lama cuma jadi pajangan.</li>
+          <li><span class="ic" aria-hidden="true">&#10005;</span>Ucapan di chat tenggelam di riwayat.</li>
+        </ul>
+      </div>
+      <div class="bd-card bd-lagu">
+        <span class="bd-pita">TAK TERLUPAKAN</span>
+        <h3>Lagu dari ceritamu</h3>
+        <ul>
+          <li><span class="ic" aria-hidden="true">&#10003;</span><span><b>Ada namanya</b> di dalam lirik.</span></li>
+          <li><span class="ic" aria-hidden="true">&#10003;</span><span><b>Dari kenangan kalian</b>, jadi tidak ada yang sama.</span></li>
+          <li><span class="ic" aria-hidden="true">&#10003;</span><span><b>Bisa diputar lagi</b> bertahun-tahun kemudian.</span></li>
+          <li><span class="ic" aria-hidden="true">&#10003;</span><span><b>Gampang dikirim</b> lewat WhatsApp atau Instagram.</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- UNTUK SIAPA -->
+<section id="untuk-siapa">
+  <div class="wrap">
+    <div class="eyebrow">Untuk siapa lagumu?</div>
+    <h2>Pilih orangnya, kita mulai dari sana.</h2>
+    <div class="siapa-grid">
+      <button type="button" class="polar" data-hub="Ibu" style="--r:-3deg"><span class="scene" style="background:linear-gradient(160deg,#6B4426,#C08A52)">&ldquo;Terima kasih yang belum sempat terucap&rdquo;</span><span class="nm">Ibu</span><span class="go">Mulai &rarr;</span></button>
+      <button type="button" class="polar" data-hub="Ayah" style="--r:2deg"><span class="scene" style="background:linear-gradient(160deg,#1C2A36,#4C6272)">&ldquo;Untuk bahu yang tak pernah mengeluh&rdquo;</span><span class="nm">Ayah</span><span class="go">Mulai &rarr;</span></button>
+      <button type="button" class="polar" data-hub="Pasangan" style="--r:-2deg"><span class="scene" style="background:linear-gradient(160deg,#7A2E3A,#D9786A)">&ldquo;Sejak hari itu, tiap hari bersamamu&rdquo;</span><span class="nm">Pasangan</span><span class="go">Mulai &rarr;</span></button>
+      <button type="button" class="polar" data-hub="Sahabat" style="--r:3deg"><span class="scene" style="background:linear-gradient(160deg,#0E3B3E,#E0A94A)">&ldquo;Yang selalu ada, bahkan jam 2 pagi&rdquo;</span><span class="nm">Sahabat</span><span class="go">Mulai &rarr;</span></button>
+      <button type="button" class="polar" data-hub="Istri" style="--r:2deg"><span class="scene" style="background:linear-gradient(160deg,#3B2340,#B07A9E)">&ldquo;Rumah yang aku pulangi setiap hari&rdquo;</span><span class="nm">Istri</span><span class="go">Mulai &rarr;</span></button>
+      <button type="button" class="polar" data-hub="Suami" style="--r:-3deg"><span class="scene" style="background:linear-gradient(160deg,#2A1A0A,#B9822F)">&ldquo;Terima kasih sudah berjuang untuk kita&rdquo;</span><span class="nm">Suami</span><span class="go">Mulai &rarr;</span></button>
+      <button type="button" class="polar" data-hub="Anak" style="--r:2deg"><span class="scene" style="background:linear-gradient(160deg,#1F2640,#6C7FC0)">&ldquo;Lagu yang bisa ia dengar sampai dewasa&rdquo;</span><span class="nm">Anak</span><span class="go">Mulai &rarr;</span></button>
+      <button type="button" class="polar" data-hub="Diri sendiri" style="--r:-2deg"><span class="scene" style="background:linear-gradient(160deg,#16291F,#5E8A62)">&ldquo;Untuk kamu yang sudah bertahan sejauh ini&rdquo;</span><span class="nm">Diri sendiri</span><span class="go">Mulai &rarr;</span></button>
+    </div>
+    <p class="siapa-note">Ada juga Kakek/Nenek, Kakak/Adik, Guru, dan lainnya di form.</p>
   </div>
 </section>
 
@@ -874,6 +967,7 @@
             <span class="t-naik" id="totalNaik" hidden></span>
             <div class="t-was-row" id="totalWasRow" hidden><span class="t-was" id="totalWas"></span><span class="save-pill" id="totalSave"></span></div>
             <div class="t-amt kosong" id="totalHarga">Pilih durasi dulu</div>
+            <span class="t-tenggat" id="tTenggat" hidden></span>
           </div>
 
           <label class="field">
@@ -977,6 +1071,7 @@
     </div>
     <p id="confirmEmailP">Link pembayaran juga kami kirim ke <span class="email-hl" id="confirmEmail"></span>. Jika tidak ada di kotak masuk, cek folder Spam atau Junk.</p>
     <div class="gratis-note" id="gratisNote" hidden><b>Lagu ini gratis dari kode <span id="gratisKode"></span>.</b> Tidak ada pembayaran. Lagu langsung kami buat setelah Anda menekan tombol di bawah.</div>
+    <p class="pay-tenggat" id="payTenggat" hidden></p>
     <a class="btn" id="payNowBtn" href="#">Lanjut ke pembayaran</a>
     <p class="small" style="margin-top:14px;">Setelah lagu dibuat, perubahan hanya bisa dilakukan jika Anda menambahkan garansi revisi saat memesan.</p>
   </div>
@@ -1185,6 +1280,24 @@
   const NORMAL = [79000, 99000, 129000];
   const tahap = TAHAP_HARGA.filter((t) => Date.now() >= new Date(t.mulai + "T00:00:00+07:00").getTime()).pop();
   const HARGA = { "1 menit": tahap.h[0], "2 menit": tahap.h[1], "3 menit": tahap.h[2] };
+  // Urgency harga: di kotak total (langkah 6) dan di atas tombol bayar. Tanpa menyebut harga berikutnya.
+  (function () {
+    const akhir = new Date(tahap.sampai + "T23:59:59+07:00").getTime();
+    if (!tahap.sampai || Date.now() > akhir) return;
+    const nama = tahap.label.replace(/<[^>]+>/g, "").split(" sampai")[0].trim().toLowerCase();
+    const BLN = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"];
+    const tgl = Number(tahap.sampai.slice(8, 10)) + " " + BLN[Number(tahap.sampai.slice(5, 7)) - 1];
+    const hariIni = new Date(Date.now() + 7 * 3600e3).toISOString().slice(0, 10);
+    const sisa = Math.round((new Date(tahap.sampai + "T00:00:00Z") - new Date(hariIni + "T00:00:00Z")) / 864e5);
+    let t;
+    if (sisa <= 0) t = "\u23F3 Hari terakhir " + nama + "! Setelah malam ini harga naik.";
+    else if (sisa <= 7) t = "\u23F3 Tinggal " + sisa + " hari lagi di " + nama + ". Setelah " + tgl + " harga naik.";
+    else t = "\u23F3 " + nama.charAt(0).toUpperCase() + nama.slice(1) + " sampai " + tgl + ". Setelah itu harga naik.";
+    const a = document.getElementById("tTenggat");
+    if (a) { a.textContent = t; a.hidden = false; a.classList.toggle("mepet", sisa <= 7); }
+    const b = document.getElementById("payTenggat");
+    if (b) { b.textContent = "Bayar sebelum " + tgl + " pukul 23.59 supaya tetap dapat " + nama + "."; b.hidden = false; }
+  })();
   (function () {
     const rpTitik = (n) => "Rp" + Number(n).toLocaleString("id-ID");
     [0, 1, 2].forEach((i) => {
@@ -1535,6 +1648,29 @@
     sync();
   });
 
+
+  // Hero: nama diketik bergantian
+  (function () {
+    const el = document.getElementById("heroNama");
+    if (!el || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const daftar = ["Ibu", "Nadia", "Ayah", "sahabatku", "Dimas", "Mama", "Sayangku", "diriku sendiri"];
+    let i = 0, j = daftar[0].length, hapus = true;
+    (function jalan() {
+      const kata = daftar[i];
+      if (hapus) { j--; if (j <= 0) { hapus = false; i = (i + 1) % daftar.length; } }
+      else { j++; if (j >= daftar[i].length) { el.textContent = daftar[i]; hapus = true; return setTimeout(jalan, 1700); } }
+      el.textContent = daftar[i].slice(0, Math.max(0, j)) || "​";
+      setTimeout(jalan, hapus ? 45 : 85);
+    })();
+  })();
+  // "Untuk siapa?": isi hubungan lalu langsung ke form
+  document.querySelectorAll(".polar[data-hub]").forEach((b) => b.addEventListener("click", () => {
+    const sel = form.elements["hubungan"];
+    sel.value = b.dataset.hub;
+    sel.dispatchEvent(new Event("change", { bubbles: true }));
+    keLangkah(1);
+    setTimeout(() => form.elements["nama_penerima"].focus({ preventScroll: true }), 600);
+  }));
   // Gaya musik + tombol "Dengar" dari contoh lagu di halaman (15 detik pertama)
   const CONTOH_GAYA = { "Pop balada": "pop-balada", "Pop ceria": "pop-ceria", "Pop dangdut": "pop-dangdut", "Akustik": "akustik",
     "Indie": "indie", "R&B": "rnb", "Jazz slow": "jazz-slow", "Jazz ceria": "jazz-ceria", "Reggae": "reggae", "Band rock": "band-rock", "Lullaby": "lullaby" };
@@ -1753,6 +1889,8 @@
         payBtn.href = url;
         document.getElementById("confirmEmailP").hidden = gratis;
         document.getElementById("gratisNote").hidden = !gratis;
+        const pt = document.getElementById("payTenggat");
+        if (pt && pt.textContent) pt.hidden = gratis;
         if (gratis) {
           document.getElementById("gratisKode").textContent = data.kode_promo || "";
           payBtn.textContent = "Buat lagunya sekarang";
