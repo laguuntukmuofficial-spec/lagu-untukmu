@@ -83,6 +83,10 @@
   .u-info { color: var(--gold); font-size: 14px; margin-bottom: 14px; }
   footer { text-align: center; color: var(--muted); font-size: 14px; padding: 28px 24px; }
   @media (max-width: 560px) { .player { padding: 14px; gap: 12px; } }
+  .kado-box { margin-top: 18px; border: 1px solid rgba(201,168,92,.5); background: rgba(201,168,92,.08); border-radius: 14px; padding: 14px 16px; }
+  .kado-t { font-family: "Newsreader", serif; font-size: 20px; }
+  .kado-d { color: var(--muted); font-size: 14.5px; margin: 4px 0 12px; }
+  .kado-a { display: flex; gap: 10px; flex-wrap: wrap; }
   .versi-tab { display: flex; gap: 8px; margin-top: 22px; }
   .versi-tab button { flex: 1; background: transparent; border: 1px solid var(--line); color: var(--cream); border-radius: 999px; padding: 10px 12px; font: inherit; font-size: 15px; cursor: pointer; }
   .versi-tab button.on { background: var(--gold); border-color: var(--gold); color: var(--ink); font-weight: 600; }
@@ -138,6 +142,11 @@
           Unduh MP3 <span id="dlVersi"></span>
         </a>
         <button class="btn ghost" id="copyBtn" type="button">Salin lirik</button>
+      </div>
+      <div class="kado-box" id="kadoBox" hidden>
+        <div class="kado-t">&#127873; Halaman kado untuk <span id="kadoNama">dia</span></div>
+        <p class="kado-d">Kirim link ini ke <span id="kadoNama2">dia</span>. Saat dibuka, lagunya diputar dengan lirik berjalan dan pesan darimu. Berlaku 1 tahun.</p>
+        <div class="kado-a"><button class="btn" id="kadoSalin" type="button">Salin link kado</button><a class="btn ghost" id="kadoBuka" href="#" target="_blank" rel="noopener">Lihat</a></div>
       </div>
       <div class="lyrics" id="lyrics"></div>
       <p class="note" id="siapNote">Link ini berlaku 7 hari. File lagu juga sudah dikirim ke email Anda.</p>
@@ -327,6 +336,16 @@
       const ok = () => { el("copyBtn").textContent = "Lirik disalin"; setTimeout(() => { el("copyBtn").textContent = "Salin lirik"; }, 2000); };
       if (navigator.clipboard) navigator.clipboard.writeText(teks).then(ok, () => { el("copyBtn").textContent = "Gagal menyalin"; });
     };
+    if (r.link_kado) {
+      el("kadoBox").hidden = false;
+      el("kadoNama").textContent = penerima; el("kadoNama2").textContent = penerima;
+      el("kadoBuka").href = r.link_kado;
+      el("kadoSalin").onclick = () => {
+        const ok = () => { el("kadoSalin").textContent = "Link disalin ✓"; setTimeout(() => { el("kadoSalin").textContent = "Salin link kado"; }, 2000); };
+        if (navigator.clipboard) navigator.clipboard.writeText(r.link_kado).then(ok, () => { prompt("Salin link ini:", r.link_kado); });
+        else prompt("Salin link ini:", r.link_kado);
+      };
+    }
     if (!r.ada_audio) {
       el("pMeta").textContent = "File lagu ada di email Anda.";
       return;
