@@ -93,6 +93,31 @@
   .versi-note { font-size: 13.5px; color: var(--muted); margin-top: 8px; }
   .versi-tab + .versi-note + .player { margin-top: 12px; }
 </style>
+<script>
+// Token pesanan ada di alamat halaman ini. Simpan dulu lalu bersihkan alamat, supaya Meta Pixel tidak ikut menerima token.
+(function () {
+  try {
+    if (location.search) { sessionStorage.setItem("lu_q", location.search); history.replaceState(null, "", location.pathname + location.hash); }
+  } catch (e) {}
+})();
+</script>
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1655358052252483');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1655358052252483&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
 </head>
 <body>
 <header class="nav"><a class="brand" href="./">lagu untukmu.</a></header>
@@ -247,7 +272,8 @@
     wa.hidden = false;
   }
 
-  const q = new URLSearchParams(location.search);
+  let qs = location.search; try { qs = qs || sessionStorage.getItem("lu_q") || ""; } catch (e) {}
+  const q = new URLSearchParams(qs);
   // Midtrans menambahkan ?order_id=... di belakang link, jadi ambil bagian yang valid saja.
   const kode = (q.get("p") || "").replace(/[^0-9A-Za-z].*$/, ""), token = (q.get("t") || "").replace(/[^0-9a-f].*$/i, "");
   const el = (id) => document.getElementById(id);
@@ -280,6 +306,16 @@
         el("umumSteps").hidden = true;
       }
       return tampil("stUmum");
+    }
+    // Pembayaran baru terkonfirmasi (status proses): catat Purchase sekali saja per pesanan, bukan untuk kode gratis.
+    if (r && r.status === "proses" && Number(r.harga) > 0) {
+      try {
+        const kunci = "px_" + kode;
+        if (!localStorage.getItem(kunci)) {
+          localStorage.setItem(kunci, "1");
+          if (window.fbq) fbq("track", "Purchase", { value: Number(r.harga), currency: "IDR" });
+        }
+      } catch (e) {}
     }
     // proses, menunggu, atau koneksi sedang bermasalah: tetap menunggu
     if (r && r.penerima) el("prosesTitle").textContent = "Lagu untuk " + r.penerima + " sedang kami buat.";
