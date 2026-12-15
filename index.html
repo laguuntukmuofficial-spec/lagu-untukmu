@@ -1963,6 +1963,12 @@
         pulihkanTombol();
         return;
       }
+      if (result && result.status === "bayar_gangguan") {
+        msg.textContent = "Halaman pembayaran sedang gangguan sebentar dari penyedia pembayaran. Ceritamu masih ada di form, coba tekan tombolnya lagi dalam 1–2 menit ya.";
+        btn.disabled = false;
+        pulihkanTombol();
+        return;
+      }
       if (result && result.status === "error") throw new Error("server error");
 
       if (result && result.status === "penuh") {
