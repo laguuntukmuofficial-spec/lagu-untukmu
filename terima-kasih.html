@@ -145,10 +145,10 @@ src="https://www.facebook.com/tr?id=1655358052252483&ev=PageView&noscript=1"
       <h1 id="siapTitle">Lagumu sudah jadi.</h1>
       <p class="lead" id="siapLead" hidden></p>
       <div class="versi-tab" id="versiTab" hidden>
-        <button type="button" data-v="1" class="on">Versi 1</button>
-        <button type="button" data-v="2">Versi 2</button>
+        <button type="button" data-v="1" class="on">Lagu utama</button>
+        <button type="button" data-v="2">Versi bonus</button>
       </div>
-      <p class="versi-note" id="versiNote" hidden>Liriknya sama, melodinya berbeda. Pilih yang paling terasa &ldquo;dia banget&rdquo;, atau simpan dua-duanya.</p>
+      <p class="versi-note" id="versiNote" hidden>Versi bonus memakai lirik yang sama dengan melodi berbeda. Simpan juga kalau kamu suka.</p>
       <div class="player" id="siapPlayer">
         <button class="play-btn" id="playBtn" type="button" aria-label="Putar lagu" disabled>
           <svg id="playIcon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
@@ -405,7 +405,7 @@ src="https://www.facebook.com/tr?id=1655358052252483&ev=PageView&noscript=1"
         dl.href = cacheVersi[v].url;
         dl.download = cacheVersi[v].nama;
         dl.setAttribute("aria-disabled", "false");
-        el("pMeta").textContent = (r.jumlah_versi > 1 ? "Versi " + v + " · " : "") + (meta || "Siap diputar");
+        el("pMeta").textContent = (r.jumlah_versi > 1 ? (v === 1 ? "Lagu utama · " : "Versi bonus · ") : "") + (meta || "Siap diputar");
       } catch (e) {
         el("pMeta").textContent = "Lagu belum bisa dimuat di sini. File lagu ada di email Anda.";
       }
