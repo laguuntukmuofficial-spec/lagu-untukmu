@@ -83,6 +83,11 @@
   .u-info { color: var(--gold); font-size: 14px; margin-bottom: 14px; }
   footer { text-align: center; color: var(--muted); font-size: 14px; padding: 28px 24px; }
   @media (max-width: 560px) { .player { padding: 14px; gap: 12px; } }
+  .versi-tab { display: flex; gap: 8px; margin-top: 22px; }
+  .versi-tab button { flex: 1; background: transparent; border: 1px solid var(--line); color: var(--cream); border-radius: 999px; padding: 10px 12px; font: inherit; font-size: 15px; cursor: pointer; }
+  .versi-tab button.on { background: var(--gold); border-color: var(--gold); color: var(--ink); font-weight: 600; }
+  .versi-note { font-size: 13.5px; color: var(--muted); margin-top: 8px; }
+  .versi-tab + .versi-note + .player { margin-top: 12px; }
 </style>
 </head>
 <body>
@@ -110,6 +115,11 @@
       <div class="eye" id="siapEye">Lagumu sudah jadi</div>
       <h1 id="siapTitle">Lagumu sudah jadi.</h1>
       <p class="lead" id="siapLead" hidden></p>
+      <div class="versi-tab" id="versiTab" hidden>
+        <button type="button" data-v="1" class="on">Versi 1</button>
+        <button type="button" data-v="2">Versi 2</button>
+      </div>
+      <p class="versi-note" id="versiNote" hidden>Liriknya sama, melodinya berbeda. Pilih yang paling terasa &ldquo;dia banget&rdquo;, atau simpan dua-duanya.</p>
       <div class="player" id="siapPlayer">
         <button class="play-btn" id="playBtn" type="button" aria-label="Putar lagu" disabled>
           <svg id="playIcon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
@@ -125,7 +135,7 @@
       <div class="actions" id="siapActions">
         <a class="btn" id="dlBtn" href="#" download aria-disabled="true">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 4v11m0 0l-4-4m4 4l4-4M5 19h14"/></svg>
-          Unduh MP3
+          Unduh MP3 <span id="dlVersi"></span>
         </a>
         <button class="btn ghost" id="copyBtn" type="button">Salin lirik</button>
       </div>
@@ -321,23 +331,39 @@
       el("pMeta").textContent = "File lagu ada di email Anda.";
       return;
     }
-    try {
-      const res = await fetch(apiUrl("audio"));
-      const a = await res.json();
-      if (!a.audio) throw new Error("tanpa audio");
-      const bin = atob(a.audio);
-      const bytes = new Uint8Array(bin.length);
-      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-      const url = URL.createObjectURL(new Blob([bytes], { type: a.mime || "audio/mpeg" }));
-      siapkanPlayer(url);
+    const cacheVersi = {};
+    async function muatVersi(v) {
       const dl = el("dlBtn");
-      dl.href = url;
-      dl.download = a.nama || "Lagu Untukmu.mp3";
-      dl.setAttribute("aria-disabled", "false");
-      el("pMeta").textContent = meta || "Siap diputar";
-    } catch (e) {
-      el("pMeta").textContent = "Lagu belum bisa dimuat di sini. File lagu ada di email Anda.";
+      dl.setAttribute("aria-disabled", "true");
+      el("pMeta").textContent = "Memuat lagu...";
+      try {
+        if (!cacheVersi[v]) {
+          const res = await fetch(apiUrl("audio") + "&versi=" + v);
+          const a = await res.json();
+          if (!a.audio) throw new Error("tanpa audio");
+          const bin = atob(a.audio);
+          const bytes = new Uint8Array(bin.length);
+          for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+          cacheVersi[v] = { url: URL.createObjectURL(new Blob([bytes], { type: a.mime || "audio/mpeg" })), nama: a.nama || "Lagu Untukmu.mp3" };
+        }
+        siapkanPlayer(cacheVersi[v].url);
+        dl.href = cacheVersi[v].url;
+        dl.download = cacheVersi[v].nama;
+        dl.setAttribute("aria-disabled", "false");
+        el("pMeta").textContent = (r.jumlah_versi > 1 ? "Versi " + v + " · " : "") + (meta || "Siap diputar");
+      } catch (e) {
+        el("pMeta").textContent = "Lagu belum bisa dimuat di sini. File lagu ada di email Anda.";
+      }
     }
+    if (r.jumlah_versi > 1) {
+      el("versiTab").hidden = false;
+      el("versiNote").hidden = false;
+      el("versiTab").querySelectorAll("button").forEach((b) => b.addEventListener("click", () => {
+        el("versiTab").querySelectorAll("button").forEach((x) => x.classList.toggle("on", x === b));
+        muatVersi(Number(b.dataset.v));
+      }));
+    }
+    muatVersi(1);
   }
 
 
@@ -421,12 +447,18 @@
     });
   }
 
+  let playerSiap = false;
   function siapkanPlayer(url) {
     const a = el("audio"), btn = el("playBtn"), icon = el("playIcon");
     const PLAY = '<path d="M8 5v14l11-7z"/>', PAUSE = '<path d="M7 5h4v14H7zM13 5h4v14h-4z"/>';
     const fmt = (t) => Math.floor(t / 60) + ":" + String(Math.floor(t % 60)).padStart(2, "0");
+    const lanjut = !a.paused;
     a.src = url;
+    el("fill").style.width = "0%";
     btn.disabled = false;
+    if (lanjut) a.play().catch(() => {});
+    if (playerSiap) return;
+    playerSiap = true;
     btn.onclick = () => { if (a.paused) a.play().catch(() => {}); else a.pause(); };
     a.addEventListener("loadedmetadata", () => { if (isFinite(a.duration)) el("pTime").textContent = fmt(a.duration); });
     a.addEventListener("play", () => { icon.innerHTML = PAUSE; btn.setAttribute("aria-label", "Jeda lagu"); });
