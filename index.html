@@ -304,11 +304,13 @@
   .story-tip-sub { display: block; color: var(--muted); font-size: 14px; }
   .story-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
   .story-chips span { font-size: 13px; border: 1px solid #5E7466; border-radius: 999px; padding: 4px 12px; color: var(--cream); }
-  input[type="text"], input[type="email"], select, textarea {
+  input[type="text"], input[type="email"], input[type="tel"], select, textarea {
     background: var(--field); color: var(--cream); border: 1px solid var(--line);
     border-radius: 6px; padding: 12px 14px; font: inherit; font-size: 16px; width: 100%;
   }
   input::placeholder, textarea::placeholder { color: #6E7D74; }
+  .wa-row { display: flex; gap: 8px; }
+  .wa-kode { background: var(--field); border: 1px solid var(--line); border-radius: 6px; padding: 12px 12px; color: var(--muted); font-size: 16px; flex-shrink: 0; }
   select { appearance: none; background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%); background-position: calc(100% - 18px) 55%, calc(100% - 13px) 55%; background-size: 5px 5px; background-repeat: no-repeat; }
   textarea { min-height: 110px; resize: vertical; }
   input:focus, select:focus, textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
@@ -1053,6 +1055,11 @@ src="https://www.facebook.com/tr?id=1655358052252483&ev=PageView&noscript=1"
           <label class="field">
             <span class="label-text">Email kamu (lagu dikirim ke sini) *</span>
             <input type="email" name="email" placeholder="nama@email.com" required>
+          </label>
+          <label class="field">
+            <span class="label-text">Nomor WhatsApp</span>
+            <span class="wa-row"><span class="wa-kode" aria-hidden="true">+62</span><input type="tel" name="whatsapp" inputmode="tel" autocomplete="tel" placeholder="812 3456 7890" maxlength="20"></span>
+            <span class="hint">Untuk kabar pesananmu saja, misalnya saat liriknya sudah siap. Kami tidak mengirim promosi.</span>
           </label>
 
           <label class="check">
