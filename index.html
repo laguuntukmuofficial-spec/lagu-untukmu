@@ -310,6 +310,7 @@
   }
   input::placeholder, textarea::placeholder { color: #6E7D74; }
   .wa-row { display: flex; gap: 8px; }
+  .hint-salah { font-size: 13px; color: #F0997B; }
   .wa-kode { background: var(--field); border: 1px solid var(--line); border-radius: 6px; padding: 12px 12px; color: var(--muted); font-size: 16px; flex-shrink: 0; }
   select { appearance: none; background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%); background-position: calc(100% - 18px) 55%, calc(100% - 13px) 55%; background-size: 5px 5px; background-repeat: no-repeat; }
   textarea { min-height: 110px; resize: vertical; }
@@ -1050,11 +1051,12 @@ src="https://www.facebook.com/tr?id=1655358052252483&ev=PageView&noscript=1"
 
           <label class="field">
             <span class="label-text">Nama kamu (pengirim lagu) *</span>
-            <input type="text" name="nama_pemesan" placeholder="Nama kamu" required>
+            <input type="text" name="nama_pemesan" placeholder="Nama kamu" autocomplete="name" required>
+            <span class="hint-salah" id="namaSalah" hidden>Isi dengan namamu ya, bukan email atau nomor.</span>
           </label>
           <label class="field">
             <span class="label-text">Email kamu (lagu dikirim ke sini) *</span>
-            <input type="email" name="email" placeholder="nama@email.com" required>
+            <input type="email" name="email" placeholder="nama@email.com" autocomplete="email" required>
           </label>
           <label class="field">
             <span class="label-text">Nomor WhatsApp</span>
@@ -1876,9 +1878,36 @@ src="https://www.facebook.com/tr?id=1655358052252483&ev=PageView&noscript=1"
     }
   });
 
+  // Nama pemesan tidak boleh berisi email atau hanya angka (sering terjadi karena isi otomatis di HP).
+  const namaPemesan = form.elements["nama_pemesan"];
+  function cekNama() {
+    const v = (namaPemesan.value || "").trim();
+    const salah = v !== "" && (v.indexOf("@") !== -1 || /^[\d\s+()-]+$/.test(v));
+    namaPemesan.setCustomValidity(salah ? "Isi dengan namamu ya, bukan email atau nomor." : "");
+    document.getElementById("namaSalah").hidden = !salah;
+    return !salah;
+  }
+  namaPemesan.addEventListener("input", cekNama);
+  namaPemesan.addEventListener("blur", cekNama);
+
+  // Asal pengunjung dari link (?utm_source=tiktok / igstory / meta), disimpan selama sesi supaya tetap terbawa.
+  function sumberKunjungan() {
+    let src = "";
+    try {
+      const q = new URLSearchParams(location.search);
+      const bersih = (x) => String(x || "").toLowerCase().replace(/[^a-z0-9_-]/g, "").slice(0, 30);
+      const s0 = bersih(q.get("utm_source")), c0 = bersih(q.get("utm_campaign"));
+      if (s0) { src = s0 + (c0 ? "/" + c0 : ""); sessionStorage.setItem("lu_sumber", src); }
+      else src = sessionStorage.getItem("lu_sumber") || "";
+    } catch (e) {}
+    return src || "landing-page";
+  }
+  sumberKunjungan();
+
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
     msg.textContent = "";
+    if (!cekNama()) { namaPemesan.scrollIntoView({ behavior: "smooth", block: "center" }); namaPemesan.focus(); return; }
 
     // Validasi: pastikan semua field wajib terisi, termasuk dropdown dan pilihan radio.
     if (!semuaValid()) return;
@@ -1903,7 +1932,7 @@ src="https://www.facebook.com/tr?id=1655358052252483&ev=PageView&noscript=1"
     if (data.sapaan_lain) data.sapaan = data.sapaan_lain;
     delete data.hubungan_lain;
     delete data.sapaan_lain;
-    data.sumber = "landing-page";
+    data.sumber = sumberKunjungan();
     if (promo) data.kode_promo = promo.kode;
 
     if ((data.kenangan || "").trim().length < 40) {
