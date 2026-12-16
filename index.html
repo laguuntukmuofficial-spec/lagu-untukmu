@@ -2091,6 +2091,8 @@ src="https://www.facebook.com/tr?id=1655358052252483&ev=PageView&noscript=1"
       try { result = await res.json(); } catch (parseErr) { result = null; }
 
       // Minta lirik. Kalau lebih dari 50 detik, lanjut saja: lirik tetap dibuat dan dikirim bersama lagunya.
+      // Penyedia pembayaran gangguan: pesanan tetap tersimpan, link dikirim ke email begitu siap.
+      const tertunda = !!(result && result.status === "bayar_tertunda" && result.invoice_url);
       if (result && result.invoice_url && !result.lirik) {
         const henti = new AbortController();
         const batas = setTimeout(() => henti.abort(), 50000);
@@ -2158,6 +2160,16 @@ src="https://www.facebook.com/tr?id=1655358052252483&ev=PageView&noscript=1"
           ps.hidden = false;
         }
         if (gratis) document.getElementById("paySub").hidden = true;
+        if (tertunda) {
+          payBtn.removeAttribute("href");
+          payBtn.textContent = "Simpan lirik";
+          const ps = document.getElementById("paySub");
+          ps.textContent = "Sistem pembayaran sedang gangguan sebentar. Pesananmu sudah kami simpan, dan link pembayaran akan kami kirim ke " + data.email + " begitu siap.";
+          ps.hidden = false;
+          document.getElementById("confirmEmailP").hidden = true;
+          const pt2 = document.getElementById("payTenggat");
+          if (pt2) pt2.hidden = true;
+        }
         // Lirik dikirim Make dalam bentuk ter-encode (encodeURL) supaya JSON tetap valid.
         let lirik = "";
         if (result.lirik) {
@@ -2234,10 +2246,23 @@ src="https://www.facebook.com/tr?id=1655358052252483&ev=PageView&noscript=1"
           clearTimeout(timerUndo);
           cekPanjang();
         };
+        let klikTercatat = false;
         payBtn.onclick = async (ev) => {
+          // Catat "klik bayar" di Sheet (sekali per pesanan), tanpa menunda perpindahan ke halaman bayar.
+          if (!gratis && !tertunda && !klikTercatat) {
+            klikTercatat = true;
+            try { navigator.sendBeacon(WEBHOOK_URL, new Blob([JSON.stringify({ aksi: "klik_bayar", invoice_url: url })], { type: "text/plain;charset=utf-8" })); } catch (e) {}
+          }
           const baru = lyricBox.value.trim().replace(/["\u201C\u201D]/g, "'");
           const diubah = !!lirik.trim() && baru !== liriAwal.trim();
-          if (!diubah && !gratis) return; // tidak diubah: langsung ke halaman bayar
+          if (!diubah && !gratis) {
+            if (tertunda) {
+              ev.preventDefault();
+              lyricMsg.textContent = "Tersimpan. Link pembayaran akan kami kirim ke emailmu begitu sistem pembayaran pulih.";
+              payBtn.textContent = "Lirik tersimpan \u2713";
+            }
+            return; // tidak diubah: langsung ke halaman bayar
+          }
           ev.preventDefault();
           if (diubah) {
             const cekLirik = periksaLirik(liriAwal, baru);
@@ -2272,6 +2297,12 @@ src="https://www.facebook.com/tr?id=1655358052252483&ev=PageView&noscript=1"
               const e3 = new Error("gratis gagal");
               e3.pesan = rk && rk.pesan;
               throw e3;
+            }
+            if (tertunda) {
+              lyricMsg.textContent = "Tersimpan. Link pembayaran akan kami kirim ke emailmu begitu sistem pembayaran pulih.";
+              payBtn.textContent = "Lirik tersimpan \u2713";
+              payBtn.style.pointerEvents = "";
+              return;
             }
             window.location.href = url;
             // Kalau browser tidak pindah halaman sendiri, tombol jadi link biasa ke halaman bayar.
