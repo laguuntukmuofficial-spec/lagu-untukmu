@@ -339,7 +339,7 @@
   /* Layar proses dan konfirmasi */
   .overlay {
     position: fixed; inset: 0; background: rgba(10, 22, 16, 0.92);
-    display: flex; align-items: center; justify-content: center; padding: 24px; z-index: 50;
+    display: flex; align-items: center; justify-content: center; padding: 24px; z-index: 60;
   }
   .overlay-card {
     background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
@@ -375,6 +375,13 @@
   .genre-hint { display: block; margin-top: 6px; font-size: 13px; color: #E8C97A; }
   .lyric-note-box { text-align: left; background: #2A2A1A; border: 1px solid #8C7642; color: #D8CDB4; border-radius: 8px; padding: 10px 14px; font-size: 14px; line-height: 1.5; margin: 10px 0 0; }
   .lyric-note-box strong { color: #E8C97A; font-weight: 600; }
+  .lirik-cek { font-size: 13px; line-height: 1.5; color: #E8C97A; margin: -4px 0 6px; text-align: left; }
+  .lirik-cek div + div { margin-top: 4px; }
+  .lirik-cek small { display: block; color: var(--muted); font-size: 12px; margin-top: 2px; }
+  .lirik-banyak { border: 1px solid #8A7A3E; background: #2C2A1C; border-radius: 8px; padding: 10px 12px; font-size: 13px; line-height: 1.5; color: #E6DDC8; margin: 0 0 10px; text-align: left; }
+  .lb-btn { display: inline-block; margin-top: 8px; background: transparent; border: 1px solid #E8C97A; color: #E8C97A; border-radius: 999px; padding: 6px 14px; font: inherit; font-size: 13px; cursor: pointer; }
+  .lirik-undo { display: flex; justify-content: space-between; align-items: center; gap: 10px; border: 1px solid var(--line); border-radius: 8px; padding: 9px 12px; font-size: 13px; margin: 0 0 10px; }
+  .lirik-undo button { background: none; border: none; color: #E8C97A; text-decoration: underline; font: inherit; cursor: pointer; padding: 0; }
   .btn-reset { font-size: 14px; padding: 8px 14px; border-radius: 8px; cursor: pointer; margin: -6px 0 10px; }
   .lyric-preview { display: block; width: 100%; resize: vertical; text-align: left; white-space: pre-wrap; font-family: "Newsreader", serif; font-size: 17px; line-height: 1.6; color: var(--cream); background: #0E1D16; border: 1px solid var(--line); border-radius: 8px; padding: 16px 18px; max-height: 40vh; overflow-y: auto; margin: 10px 0 16px; }
   .overlay-card { max-height: 92vh; overflow-y: auto; }
@@ -1188,9 +1195,13 @@ src="https://www.facebook.com/tr?id=1655358052252483&ev=PageView&noscript=1"
     <h3>Lirik Anda sudah jadi</h3>
     <div id="lyricWrap" hidden>
       <p id="lyricIntro">Berikut lirik lagunya. Anda bisa <strong>mengubah lirik langsung di kotak ini</strong> sebelum membayar. Setelah pembayaran, lirik inilah yang kami jadikan lagu.</p>
-      <div class="lyric-note-box"><strong>Lirik akan dinyanyikan persis seperti yang Anda tulis.</strong> Periksa ejaan setiap kata, dan jangan hapus tanda [Bait], [Reff], dan [Penutup].</div>
+      <div class="lyric-note-box"><strong>Lirik akan dinyanyikan persis seperti yang Anda tulis.</strong> Periksa ejaan setiap kata, dan jangan hapus tanda [Bait], [Reff], dan [Penutup]. <strong>Usahakan panjang tiap baris mirip aslinya</strong> (sekitar 8&ndash;12 suku kata) supaya enak dinyanyikan.</div>
       <textarea class="lyric-preview" id="lyricPreview" rows="12" maxlength="2500" aria-label="Lirik lagu, bisa diubah"></textarea>
+      <div class="lirik-cek" id="lirikCek" hidden></div>
+      <div class="lirik-banyak" id="lirikBanyak" hidden><span id="lirikBanyakT"></span>
+        <button type="button" class="lb-btn" id="resetBesar">&#8635; Kembalikan lirik asli</button></div>
       <button type="button" class="btn-ghost btn-reset" id="resetLyric" hidden>Kembalikan lirik asli</button>
+      <div class="lirik-undo" id="lirikUndo" hidden><span>&#10003; Lirik dikembalikan ke aslinya.</span> <button type="button" id="undoLyric">Batalkan</button></div>
       <p class="form-msg" id="lyricMsg"></p>
     </div>
     <p id="confirmEmailP">Link untuk melanjutkan juga kami kirim ke <span class="email-hl" id="confirmEmail"></span>. Jika tidak ada di kotak masuk, cek folder Spam atau Junk.</p>
@@ -2108,11 +2119,69 @@ src="https://www.facebook.com/tr?id=1655358052252483&ev=PageView&noscript=1"
         const liriAwal = lyricBox.value;
         const lyricMsg = document.getElementById("lyricMsg");
         const resetBtn = document.getElementById("resetLyric");
+        // Perkiraan suku kata bahasa Indonesia: hitung bunyi vokal, diftong (ai, au, oi, ei) di akhir kata dihitung satu.
+        const sukuKata = (t) => String(t).toLowerCase().split(/[^a-z\u00e0-\u00ff']+/).reduce((n, w) => {
+          if (!w) return n;
+          const v = (w.match(/[aiueo]/g) || []).length - (/(ai|au|oi|ei)$/.test(w) ? 1 : 0) + (/[^aiueo]y$/.test(w) ? 1 : 0);
+          return n + Math.max(v, /[a-z]/.test(w) ? 1 : 0);
+        }, 0);
+        const barisLirik = (t) => String(t).split(/\r?\n/).map((x) => x.trim()).filter((x) => x && !/^\[.*\]$/.test(x));
+        const asliBaris = barisLirik(liriAwal);
+        const cekEl = document.getElementById("lirikCek"), banyakEl = document.getElementById("lirikBanyak");
+        const undoEl = document.getElementById("lirikUndo");
+        let simpananUndo = null, timerUndo = null;
+        function cekPanjang() {
+          const baruBaris = barisLirik(lyricBox.value);
+          const panjang = [];
+          let k = 0;
+          lyricBox.value.split(/\r?\n/).forEach((x, no) => {
+            const t = x.trim();
+            if (!t || /^\[.*\]$/.test(t)) return;
+            const sk = sukuKata(t), asli = asliBaris[k] !== undefined ? sukuKata(asliBaris[k]) : 0;
+            if (t !== asliBaris[k] && sk > 14 && (!asli || sk > asli * 1.4)) panjang.push({ no: no + 1, sk, asli });
+            k++;
+          });
+          cekEl.innerHTML = "";
+          const tulis = (teks, kecil) => { const d = document.createElement("div"); d.textContent = "\u26A0 " + teks; if (kecil) { const s2 = document.createElement("small"); s2.textContent = kecil; d.appendChild(s2); } cekEl.appendChild(d); };
+          if (panjang.length === 1) {
+            const p = panjang[0];
+            tulis("Baris " + p.no + " cukup panjang (" + p.sk + " suku kata" + (p.asli ? ", aslinya " + p.asli : "") + "). Mungkin terdengar terburu-buru saat dinyanyikan.", "Anda tetap bisa lanjut. Ini hanya pengingat.");
+          } else if (panjang.length > 1) {
+            tulis("Baris " + panjang.slice(0, 2).map((p) => p.no).join(" dan ") + (panjang.length > 2 ? " (dan " + (panjang.length - 2) + " lainnya)" : "") + " cukup panjang. Mungkin terdengar terburu-buru saat dinyanyikan.", "Anda tetap bisa lanjut. Ini hanya pengingat.");
+          }
+          if (asliBaris.length && baruBaris.length > asliBaris.length) tulis("Jumlah baris bertambah (" + baruBaris.length + ", aslinya " + asliBaris.length + "). Bagian tambahan mungkin tidak ikut dinyanyikan.");
+          cekEl.hidden = !cekEl.childNodes.length;
+          let beda = 0;
+          for (let i = 0; i < Math.max(asliBaris.length, baruBaris.length); i++) if (asliBaris[i] !== baruBaris[i]) beda++;
+          const banyak = asliBaris.length && beda >= Math.ceil(asliBaris.length / 3);
+          banyakEl.hidden = !banyak;
+          if (banyak) document.getElementById("lirikBanyakT").textContent = "\u24D8 Anda sudah mengubah " + beda + " dari " + asliBaris.length + " baris. Bingung? Kembalikan ke lirik buatan kami, lalu ubah sedikit saja.";
+          resetBtn.hidden = banyak || lyricBox.value.trim() === liriAwal.trim();
+        }
         lyricBox.addEventListener("input", () => {
-          resetBtn.hidden = lyricBox.value.trim() === liriAwal.trim();
           lyricMsg.textContent = "";
+          if (lyricBox.value.trim() !== liriAwal.trim()) undoEl.hidden = true;
+          cekPanjang();
         });
-        resetBtn.onclick = () => { lyricBox.value = liriAwal; resetBtn.hidden = true; lyricMsg.textContent = ""; };
+        function kembalikan() {
+          simpananUndo = lyricBox.value;
+          lyricBox.value = liriAwal;
+          lyricMsg.textContent = "";
+          cekPanjang();
+          undoEl.hidden = false;
+          clearTimeout(timerUndo);
+          timerUndo = setTimeout(() => { undoEl.hidden = true; simpananUndo = null; }, 10000);
+        }
+        resetBtn.onclick = kembalikan;
+        document.getElementById("resetBesar").onclick = kembalikan;
+        document.getElementById("undoLyric").onclick = () => {
+          if (simpananUndo === null) return;
+          lyricBox.value = simpananUndo;
+          simpananUndo = null;
+          undoEl.hidden = true;
+          clearTimeout(timerUndo);
+          cekPanjang();
+        };
         payBtn.onclick = async (ev) => {
           const baru = lyricBox.value.trim().replace(/["\u201C\u201D]/g, "'");
           const diubah = !!lirik.trim() && baru !== liriAwal.trim();
