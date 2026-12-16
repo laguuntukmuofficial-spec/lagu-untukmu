@@ -565,6 +565,32 @@
   .paket-pilih b { font-family: "Newsreader", serif; font-weight: 400; font-size: 22px; color: #E8C97A; }
   .addon.bump { border-style: dashed; margin-bottom: 12px; }
   .addon.bump.on { border-style: solid; border-color: #C9A85C; background: #33301C; }
+  /* Halaman kado ditonjolkan */
+  .kado-hero { background: #F1E9D8; border: 2px solid #C9A85C; border-radius: 14px; padding: 16px; color: #3A463E; }
+  .kado-hero:hover { border-color: #B08A3E; }
+  .kado-hero:has(input:checked) { background: #F7F0E0; border: 3px solid #B08A3E; }
+  .kado-hero input { accent-color: #0B1812; width: 22px; height: 22px; }
+  .kh-isi { display: flex; flex-direction: column; gap: 8px; flex: 1; min-width: 0; }
+  .kh-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .kh-badge { background: #0B1812; color: #F1E9D8; font-size: 12px; font-weight: 600; padding: 4px 12px; border-radius: 999px; }
+  .kh-hemat { font-size: 13px; color: #6B5A2A; font-weight: 600; }
+  .kado-hero .kh-judul { color: #0B1812; font-size: 18px; font-weight: 600; }
+  .kh-desc { font-size: 14px; line-height: 1.55; color: #3A463E; }
+  .kh-mini { display: flex; flex-direction: column; align-items: center; background: #0B1812; border-radius: 10px; padding: 14px 12px; text-align: center; }
+  .kh-untuk { font-size: 11px; letter-spacing: .12em; color: #C9A85C; margin-bottom: 6px; text-transform: uppercase; }
+  .kh-l1 { font-family: "Newsreader", serif; font-style: italic; color: #A9B5AC; font-size: 14px; }
+  .kh-l2 { font-family: "Newsreader", serif; font-style: italic; color: #F1E9D8; font-size: 16px; margin-top: 2px; }
+  .kh-btn { background: #D6E6B8; color: #0B1812; font-size: 13px; padding: 6px 16px; border-radius: 999px; margin-top: 10px; }
+  .kh-bawah { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+  .kado-hero .kh-bawah a { color: #0B1812 !important; font-size: 14px; white-space: nowrap; text-decoration: underline; }
+  .kado-hero .kh-bawah s { color: #8A7A50 !important; font-size: 14px; }
+  .kado-hero .kh-bawah > span { white-space: nowrap; }
+  .kh-bawah b { color: #0B1812; font-size: 18px; }
+  .tambahan-lain { display: block; font-size: 13px; color: var(--muted); margin: 6px 0 -4px; }
+  .addon-kecil { padding: 10px 14px; font-size: 13px; }
+  .addon-kecil strong { font-size: 14px; }
+  .addon-kecil .addon-badge { display: none; }
+  .addon-kecil .addon-badge + br { display: none; }
 
   /* Keuntungan (hero + sebelum form) */
   .hero-untung { margin-top: 22px; border: 1px solid rgba(201,168,92,.45); background: linear-gradient(180deg, rgba(201,168,92,.12), rgba(201,168,92,.03)); border-radius: 14px; padding: 14px 16px; max-width: 560px; }
@@ -642,7 +668,7 @@ src="https://www.facebook.com/tr?id=1655358052252483&ev=PageView&noscript=1"
     <div class="hero-untung">
       <div class="hu-harga"><span class="un-pill untung-promo">&#10022; <span class="untung-nama">Harga perdana</span></span> <s class="normal-2">Rp99.000</s> <b class="amt-2">Rp49.000</b></div>
       <ul class="hu-list">
-        <li><b>Bayar 1, dapat 2 versi</b></li>
+        <li><b>Bonus versi melodi kedua</b></li>
         <li><b>Lirik dicek dulu</b>, baru dibuat</li>
         <li>Jadi dalam <b>hitungan menit</b></li>
       </ul>
@@ -843,7 +869,7 @@ src="https://www.facebook.com/tr?id=1655358052252483&ev=PageView&noscript=1"
         <div class="un-head"><span class="un-pill untung-promo">&#10022; <span class="untung-nama">Harga perdana</span> &middot; hanya selama masa peluncuran</span>
           <div class="un-harga"><s class="normal-2">Rp99.000</s> <b class="amt-2">Rp49.000</b> <span class="un-sampai untung-promo">sampai <span class="untung-tgl">31 Des</span></span></div></div>
         <ul class="un-list">
-          <li><span class="un-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12v9H4v-9M2 7h20v5H2zM12 22V7M12 7H7.5a2.5 2.5 0 1 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 1 0 0-5C13 2 12 7 12 7z"/></svg></span><span><b>Bayar 1, dapat 2 versi lagu</b>Lirik sama, melodi berbeda. Pilih favoritmu atau simpan dua-duanya.</span></li>
+          <li><span class="un-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12v9H4v-9M2 7h20v5H2zM12 22V7M12 7H7.5a2.5 2.5 0 1 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 1 0 0-5C13 2 12 7 12 7z"/></svg></span><span><b>Bonus versi melodi kedua</b>Lirik sama, melodi berbeda. Simpan juga kalau kamu suka.</span></li>
           <li><span class="un-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></span><span><b>Lirik dicek dan diedit dulu</b>Lagu baru dibuat setelah kamu setuju dengan liriknya.</span></li>
           <li><span class="un-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg></span><span><b>Namanya ada di lagu</b>Dari kenangan kalian sendiri, bukan lagu umum.</span></li>
           <li><span class="un-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9z"/></svg></span><span><b>Jadi dalam hitungan menit</b>Langsung dikirim ke email, siap dibagikan.</span></li>
@@ -1009,23 +1035,34 @@ src="https://www.facebook.com/tr?id=1655358052252483&ev=PageView&noscript=1"
           <div class="paket-pilih">
             <span>Lagu utuh untuk <span class="wz-nama">dia</span> &middot; 2 menit &middot; 2 versi</span><b class="amt-2">Rp49.000</b>
           </div>
-          <label class="addon bump" id="bumpBox">
-            <input type="checkbox" id="bump3">
-            <span><span class="addon-badge">Opsional</span><br><strong>Tambah bait ketiga, jadi 3 menit (+<span class="amt-plus">Rp20.000</span>)</strong><br>
-            <span class="addon-desc">Lagu 2 menit sudah utuh. Pilih ini kalau ceritamu panjang dan ingin ada satu bait kenangan lagi.</span></span>
-          </label>
-
-          <label class="addon kado-addon" id="kadoBox">
+          <label class="addon kado-addon kado-hero" id="kadoBox">
             <input type="checkbox" id="kadoCek" name="kado" value="Ya">
-            <span><span class="addon-badge">Paling disukai penerima</span><br><strong>Tambah halaman kado dengan lirik berjalan (<s class="kado-coret">Rp59.000</s> +<span class="kado-harga">Rp29.000</span>)</strong><br>
-            <span class="addon-desc">Link pribadi untuk <span class="wz-nama">dia</span>: tombol &ldquo;Buka kadomu&rdquo;, lagu diputar dengan lirik yang menyala baris demi baris, plus pesan darimu. Berlaku 1 tahun. <a href="kado.html" target="_blank" rel="noopener">Lihat contohnya</a></span></span>
+            <span class="kh-isi">
+              <span class="kh-top"><span class="kh-badge">&#127873; Paling disukai penerima</span><span class="kh-hemat kado-coret">Hemat Rp30.000</span></span>
+              <strong class="kh-judul">Jadikan kado yang bisa dibuka</strong>
+              <span class="kh-desc"><span class="wz-nama">Dia</span> menerima link pribadi. Tekan &ldquo;Buka kadomu&rdquo;, lagunya diputar dengan lirik menyala baris demi baris, plus pesan darimu. Berlaku 1 tahun.</span>
+              <span class="kh-mini" aria-hidden="true">
+                <span class="kh-untuk">UNTUK <span class="wz-nama">DIA</span></span>
+                <span class="kh-l1">Ada lagu kecil untukmu</span>
+                <span class="kh-l2">liriknya menyala baris demi baris</span>
+                <span class="kh-btn">Buka kadomu</span>
+              </span>
+              <span class="kh-bawah"><a href="kado.html" target="_blank" rel="noopener">Lihat contohnya</a><span><s class="kado-coret">Rp59.000</s> <b>+<span class="kado-harga">Rp29.000</span></b></span></span>
+            </span>
           </label>
           <label class="field" id="wrapPesanKado" hidden>
             <span class="label-text">Pesan singkat untuk <span class="wz-nama">dia</span> di halaman kado <span class="promo-opt">(opsional)</span></span>
             <textarea name="pesan_kado" rows="3" maxlength="300" placeholder="Contoh: Selamat ulang tahun. Makasih udah selalu ada, bahkan di hari-hari paling capek." disabled></textarea>
             <span class="hint">Tampil di atas lirik saat kadonya dibuka. Maksimal 300 karakter.</span>
           </label>
-          <label class="addon">
+          <span class="tambahan-lain">Tambahan lain</span>
+          <label class="addon bump addon-kecil" id="bumpBox">
+            <input type="checkbox" id="bump3">
+            <span><span class="addon-badge">Opsional</span><br><strong>Tambah bait ketiga, jadi 3 menit (+<span class="amt-plus">Rp20.000</span>)</strong><br>
+            <span class="addon-desc">Lagu 2 menit sudah utuh. Pilih ini kalau ceritamu panjang dan ingin ada satu bait kenangan lagi.</span></span>
+          </label>
+
+          <label class="addon addon-kecil">
             <input type="checkbox" name="garansi" id="garansi" value="Ya">
             <span><span class="addon-badge">Opsional</span><br><strong>Tambah garansi revisi 1x (<span id="hargaGaransi">+Rp19.000</span>)</strong><br>
             <span class="addon-desc">Setelah lagu jadi, kamu bisa meminta 1x revisi dalam 3 hari, <strong>khusus untuk lirik dan gaya musik</strong>, dengan penerima dan momen yang sama. Tanpa garansi ini, lagu tidak bisa direvisi.</span></span>
