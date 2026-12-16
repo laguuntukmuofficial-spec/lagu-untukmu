@@ -375,6 +375,14 @@
   .genre-hint { display: block; margin-top: 6px; font-size: 13px; color: #E8C97A; }
   .lyric-note-box { text-align: left; background: #2A2A1A; border: 1px solid #8C7642; color: #D8CDB4; border-radius: 8px; padding: 10px 14px; font-size: 14px; line-height: 1.5; margin: 10px 0 0; }
   .lyric-note-box strong { color: #E8C97A; font-weight: 600; }
+  .cerita-ajak { border: 1px solid #8A7A3E; background: #2C2A1C; border-radius: 10px; padding: 12px 14px; margin: 2px 0 14px; }
+  .ca-judul { font-size: 14px; color: #E8C97A; font-weight: 600; margin-bottom: 4px; }
+  .ca-teks { font-size: 13.5px; line-height: 1.55; color: #E6DDC8; }
+  .ca-teks b { color: #E8C97A; font-weight: 600; }
+  .ca-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 8px; }
+  .ca-chips button { background: transparent; border: 1px solid #6B5A2A; color: #E6DDC8; border-radius: 999px; padding: 6px 12px; font: inherit; font-size: 12.5px; cursor: pointer; }
+  .ca-chips button:hover { border-color: #E8C97A; }
+  .ca-kecil { font-size: 12px; color: var(--muted); }
   .lirik-cek { font-size: 13px; line-height: 1.5; color: #E8C97A; margin: -4px 0 6px; text-align: left; }
   .lirik-cek div + div { margin-top: 4px; }
   .lirik-cek small { display: block; color: var(--muted); font-size: 12px; margin-top: 2px; }
@@ -967,6 +975,17 @@ src="https://www.facebook.com/tr?id=1655358052252483&ev=PageView&noscript=1"
             <span class="ken-bar" id="kenBar" aria-hidden="true"><i></i></span>
             <span class="hint" id="kenanganCount" aria-live="polite">Mulai dari satu momen kecil aja, misalnya di mana kalian pertama ketemu.</span>
           </label>
+          <div class="cerita-ajak" id="ajakKenangan" hidden>
+            <div class="ca-judul">&#10024; Ceritamu masih singkat</div>
+            <div class="ca-teks">Tambah satu hal kecil supaya lagunya terasa &ldquo;<span class="wz-nama">dia</span> banget&rdquo;. Ketuk salah satu untuk mulai menulis:</div>
+            <div class="ca-chips">
+              <button type="button" data-awal="Kebiasaannya di rumah: ">Kebiasaannya di rumah</button>
+              <button type="button" data-awal="Dia sering bilang: ">Kata yang sering dia ucapkan</button>
+              <button type="button" data-awal="Momen lucu kami: ">Momen lucu bersama</button>
+              <button type="button" data-awal="Aku bangga karena ">Hal yang membuatmu bangga</button>
+            </div>
+            <div class="ca-kecil">Tanggal dan umur cukup ditulis sekali. Lagu terasa lebih hidup dari cerita kecil daripada angka.</div>
+          </div>
           <button type="button" class="mic-btn" data-target="kenangan" hidden>&#127908; Ketuk untuk bicara</button>
           <p class="mic-tip">Malas ngetik? Ketuk ikon &#127908; di keyboard HP-mu, lalu cerita saja.</p>
           <p class="form-msg wz-msg"></p>
@@ -978,8 +997,11 @@ src="https://www.facebook.com/tr?id=1655358052252483&ev=PageView&noscript=1"
           <p class="wz-sub">Boleh dilewati. Tapi detail kecil bikin liriknya makin personal.</p>
           <label class="field">
             <span class="label-text">Kebiasaan atau ciri khasnya <span class="opt">(opsional)</span></span>
-            <textarea name="kebiasaan" id="kebiasaan" rows="3" placeholder="Contoh: selalu menggenggam tanganku setiap menyeberang jalan, dan bersenandung lagu lama saat memasak"></textarea>
+            <textarea name="kebiasaan" id="kebiasaan" rows="3" placeholder="Contoh: suka bernyanyi saat mandi, selalu telat bangun, hobi masak mi instan tengah malam"></textarea>
           </label>
+          <div class="cerita-ajak" id="ajakKebiasaan" hidden>
+            <div class="ca-teks">Kolom ini untuk <b>kebiasaan <span class="wz-nama">dia</span></b>, misalnya suka bernyanyi saat mandi, selalu telat bangun, atau hobi masak mi instan tengah malam. <b>Ucapan selamat cukup ditulis di pesan utama</b> di bawah.</div>
+          </div>
           <button type="button" class="mic-btn" data-target="kebiasaan" hidden>&#127908; Ketuk untuk bicara</button>
           <label class="field">
             <span class="label-text">Pesan utama dalam satu kalimat <span class="opt">(opsional)</span></span>
@@ -1927,6 +1949,36 @@ src="https://www.facebook.com/tr?id=1655358052252483&ev=PageView&noscript=1"
       updateGenreHint();
     }
   });
+
+  // Ajakan lembut saat cerita masih tipis, dan saat kolom kebiasaan diisi ucapan selamat. Tidak memblokir.
+  (function () {
+    const ken = document.getElementById("kenangan"), keb = document.getElementById("kebiasaan");
+    const ajakKen = document.getElementById("ajakKenangan"), ajakKeb = document.getElementById("ajakKebiasaan");
+    if (!ken || !ajakKen) return;
+    const BULAN = /^(januari|februari|maret|april|mei|juni|juli|agustus|september|oktober|november|desember|tahun|tanggal|usia|umur|genap)$/i;
+    function cekKen() {
+      const kata = (ken.value.trim().match(/[^\s.,!?;:]+/g) || []);
+      if (!kata.length) { ajakKen.hidden = true; return; }
+      const angka = kata.filter((w) => /\d/.test(w) || BULAN.test(w)).length;
+      const isi = kata.length - angka;          // kata yang bukan tanggal/angka
+      ajakKen.hidden = !(kata.length >= 6 && (isi < 20 || angka / kata.length > 0.3));
+    }
+    ken.addEventListener("input", cekKen);
+    ken.addEventListener("blur", cekKen);
+    ajakKen.querySelectorAll("button[data-awal]").forEach((b) => b.addEventListener("click", () => {
+      const v = ken.value.replace(/\s+$/, "");
+      ken.value = v + (v && !/[.!?]$/.test(v) ? ". " : (v ? " " : "")) + b.dataset.awal;
+      ken.focus();
+      ken.setSelectionRange(ken.value.length, ken.value.length);
+      ken.dispatchEvent(new Event("input", { bubbles: true }));
+    }));
+    if (keb && ajakKeb) {
+      const UCAPAN = /(selamat|panjang umur|semoga|sehat selalu|happy birthday|\bhbd\b|barakallah|met ultah|ulang tahun)/i;
+      const cekKeb = () => { ajakKeb.hidden = !UCAPAN.test(keb.value); };
+      keb.addEventListener("input", cekKeb);
+      keb.addEventListener("blur", cekKeb);
+    }
+  })();
 
   // Nama pemesan tidak boleh berisi email atau hanya angka (sering terjadi karena isi otomatis di HP).
   const namaPemesan = form.elements["nama_pemesan"];
