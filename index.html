@@ -466,6 +466,7 @@
   .hadiah-pilih small { display: block; color: var(--muted); font-size: 13px; }
   .t-tenggat { display: block; font-size: 14px; color: #E8C97A; margin-top: 8px; }
   .t-tenggat.mepet { font-weight: 600; }
+  .pay-sub { font-size: 13px; color: var(--muted); text-align: center; margin-top: 8px; }
   .pay-tenggat { font-size: 14px; color: #E8C97A; text-align: center; margin: 4px 0 12px; }
   .t-naik { display: inline-block; font-size: 12px; font-weight: 600; background: #C9A85C; color: var(--ink); padding: 3px 10px; border-radius: 20px; margin-bottom: 4px; }
   /* Tombol menempel di HP */
@@ -1192,10 +1193,11 @@ src="https://www.facebook.com/tr?id=1655358052252483&ev=PageView&noscript=1"
       <button type="button" class="btn-ghost btn-reset" id="resetLyric" hidden>Kembalikan lirik asli</button>
       <p class="form-msg" id="lyricMsg"></p>
     </div>
-    <p id="confirmEmailP">Link pembayaran juga kami kirim ke <span class="email-hl" id="confirmEmail"></span>. Jika tidak ada di kotak masuk, cek folder Spam atau Junk.</p>
+    <p id="confirmEmailP">Link untuk melanjutkan juga kami kirim ke <span class="email-hl" id="confirmEmail"></span>. Jika tidak ada di kotak masuk, cek folder Spam atau Junk.</p>
     <div class="gratis-note" id="gratisNote" hidden><b>Lagu ini gratis dari kode <span id="gratisKode"></span>.</b> Tidak ada pembayaran. Lagu langsung kami buat setelah Anda menekan tombol di bawah.</div>
     <p class="pay-tenggat" id="payTenggat" hidden></p>
     <a class="btn" id="payNowBtn" href="#">Lanjut ke pembayaran</a>
+    <p class="pay-sub" id="paySub" hidden></p>
     <p class="small" style="margin-top:14px;">Setelah lagu dibuat, perubahan hanya bisa dilakukan jika Anda menambahkan garansi revisi saat memesan.</p>
   </div>
 </div>
@@ -2085,8 +2087,14 @@ src="https://www.facebook.com/tr?id=1655358052252483&ev=PageView&noscript=1"
           payBtn.textContent = "Buat lagunya sekarang";
           document.getElementById("lyricIntro").innerHTML = "Berikut lirik lagunya. Anda bisa <strong>mengubah lirik langsung di kotak ini</strong>. Setelah tombol di bawah ditekan, lirik inilah yang kami jadikan lagu.";
         } else {
-          payBtn.textContent = "Lanjut ke pembayaran";
+          const namaLagu = String(data.nama_penerima || "").replace(/\(.*?\)/g, "").trim() || "dia";
+          const totalTeks = (document.getElementById("totalHarga").textContent || "").trim();
+          payBtn.textContent = "Jadikan lagu untuk " + namaLagu + " \u2192";
+          const ps = document.getElementById("paySub");
+          ps.textContent = "Langkah terakhir: bayar " + (/^Rp/.test(totalTeks) ? totalTeks : "sesuai total") + ", lalu lagunya langsung kami buat.";
+          ps.hidden = false;
         }
+        if (gratis) document.getElementById("paySub").hidden = true;
         // Lirik dikirim Make dalam bentuk ter-encode (encodeURL) supaya JSON tetap valid.
         let lirik = "";
         if (result.lirik) {
@@ -2148,7 +2156,7 @@ src="https://www.facebook.com/tr?id=1655358052252483&ev=PageView&noscript=1"
             // Kalau browser tidak pindah halaman sendiri, tombol jadi link biasa ke halaman bayar.
             setTimeout(() => {
               payBtn.onclick = null;
-              payBtn.textContent = "Lanjut ke pembayaran \u2192";
+              payBtn.textContent = teksAsal;
               payBtn.style.pointerEvents = "";
             }, 4000);
           } catch (saveErr) {
