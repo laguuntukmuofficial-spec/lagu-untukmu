@@ -258,7 +258,7 @@
       a.src = cache[v];
     }
     const jumlah = D.audio ? D.audio.length : D.jumlah;
-    if (jumlah > 1) el("versi").hidden = false;
+    // Penerima cukup mendengar satu lagu (versi pilihan pengirim, bawaan lagu utama): tombol versi tidak ditampilkan.
     el("versi").querySelectorAll("button").forEach((b) => b.addEventListener("click", async () => {
       el("versi").querySelectorAll("button").forEach((x) => x.classList.toggle("on", x === b));
       const main = !a.paused;

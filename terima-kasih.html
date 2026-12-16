@@ -87,6 +87,13 @@
   .kado-t { font-family: "Newsreader", serif; font-size: 20px; }
   .kado-d { color: var(--muted); font-size: 14.5px; margin: 4px 0 12px; }
   .kado-a { display: flex; gap: 10px; flex-wrap: wrap; }
+  .kado-versi { margin: 0 0 14px; }
+  .kv-t { font-size: 14px; margin-bottom: 8px; }
+  .kv-pil { display: flex; gap: 8px; }
+  .kv-pil button { flex: 1; background: transparent; border: 1px solid var(--line); color: var(--muted); border-radius: 999px; padding: 9px 10px; font: inherit; font-size: 14px; cursor: pointer; }
+  .kv-pil button.on { background: var(--cream); border-color: var(--cream); color: var(--ink); font-weight: 600; }
+  .kv-pil button.on::before { content: "\2713  "; }
+  .kv-n { font-size: 12.5px; color: var(--muted); margin-top: 6px; }
   .versi-tab { display: flex; gap: 8px; margin-top: 22px; }
   .versi-tab button { flex: 1; background: transparent; border: 1px solid var(--line); color: var(--cream); border-radius: 999px; padding: 10px 12px; font: inherit; font-size: 15px; cursor: pointer; }
   .versi-tab button.on { background: var(--gold); border-color: var(--gold); color: var(--ink); font-weight: 600; }
@@ -171,6 +178,11 @@ src="https://www.facebook.com/tr?id=1655358052252483&ev=PageView&noscript=1"
       <div class="kado-box" id="kadoBox" hidden>
         <div class="kado-t">&#127873; Halaman kado untuk <span id="kadoNama">dia</span></div>
         <p class="kado-d">Kirim link ini ke <span id="kadoNama2">dia</span>. Saat dibuka, lagunya diputar dengan lirik berjalan dan pesan darimu. Berlaku 1 tahun.</p>
+        <div class="kado-versi" id="kadoVersi" hidden>
+          <div class="kv-t">Lagu yang diputar di halaman kado</div>
+          <div class="kv-pil"><button type="button" data-v="1">Lagu utama</button><button type="button" data-v="2">Versi bonus</button></div>
+          <div class="kv-n" id="kvNote">Bisa diganti kapan saja, bahkan setelah link dikirim.</div>
+        </div>
         <div class="kado-a"><button class="btn" id="kadoSalin" type="button">Salin link kado</button><a class="btn ghost" id="kadoBuka" href="#" target="_blank" rel="noopener">Lihat</a></div>
       </div>
       <div class="lyrics" id="lyrics"></div>
@@ -376,6 +388,27 @@ src="https://www.facebook.com/tr?id=1655358052252483&ev=PageView&noscript=1"
       el("kadoBox").hidden = false;
       el("kadoNama").textContent = penerima; el("kadoNama2").textContent = penerima;
       el("kadoBuka").href = r.link_kado;
+      if (r.jumlah_versi > 1) {
+        const kv = el("kadoVersi");
+        kv.hidden = false;
+        const tandai = (v) => kv.querySelectorAll("button").forEach((b) => b.classList.toggle("on", Number(b.dataset.v) === v));
+        tandai(Number(r.versi_kado) || 1);
+        kv.querySelectorAll("button").forEach((b) => b.addEventListener("click", async () => {
+          const v = Number(b.dataset.v), lama = kv.querySelector("button.on");
+          tandai(v);
+          el("kvNote").textContent = "Menyimpan...";
+          try {
+            const res = await fetch(API_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" },
+              body: JSON.stringify({ aksi: "versi_kado", p: kode, t: token, versi: v }) });
+            const h = await res.json();
+            if (!h || h.status !== "ok") throw new Error("gagal");
+            el("kvNote").textContent = (v === 1 ? "Lagu utama" : "Versi bonus") + " sekarang diputar di halaman kado.";
+          } catch (e) {
+            if (lama) tandai(Number(lama.dataset.v));
+            el("kvNote").textContent = "Belum tersimpan. Coba lagi sebentar.";
+          }
+        }));
+      }
       el("kadoSalin").onclick = () => {
         const ok = () => { el("kadoSalin").textContent = "Link disalin ✓"; setTimeout(() => { el("kadoSalin").textContent = "Salin link kado"; }, 2000); };
         if (navigator.clipboard) navigator.clipboard.writeText(r.link_kado).then(ok, () => { prompt("Salin link ini:", r.link_kado); });
