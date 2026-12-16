@@ -216,7 +216,7 @@
       if (r.status === "belum_siap") { info("Hampir siap", "Lagu untuk " + (r.penerima || "kamu") + " sedang dibuat.", "Coba buka lagi link ini beberapa menit lagi.", false); return; }
       if (r.status === "kedaluwarsa") { info("Link sudah berakhir", "Kado ini sudah lewat 1 tahun.", "Lagunya tetap bisa didengar dari file yang dikirim ke pemberi kado.", true); return; }
       if (r.status !== "siap") { info("Ada kendala", "Kadonya belum bisa dimuat.", "Coba muat ulang beberapa saat lagi.", false); return; }
-      D = { penerima: r.penerima, pengirim: r.pengirim, pesan: r.pesan, durasi: r.durasi, lirik: r.lirik, jumlah: r.jumlah_versi || 1 };
+      D = { penerima: r.penerima, pengirim: r.pengirim, pesan: r.pesan, durasi: r.durasi, lirik: r.lirik, jumlah: r.jumlah_versi || 1, waktu: Array.isArray(r.waktu) && r.waktu.length ? r.waktu : null };
       el("info").hidden = true; el("sampul").hidden = false;
     }
     tampil(D);
@@ -290,6 +290,16 @@
     }
     a.addEventListener("timeupdate", sinkron);
     a.addEventListener("seeked", sinkron);
+    // Lagu selesai: semua baris ditandai sudah lewat, lirik berhenti di baris terakhir (tidak menggantung).
+    a.addEventListener("ended", () => {
+      if (!baris.length) return;
+      kini = -2;
+      baris.forEach((b) => { b.classList.remove("kini"); b.classList.add("lewat"); });
+      let k = baris.length - 1;
+      while (k > 0 && !baris[k].textContent) k--;
+      const target = baris[k];
+      isi.style.transform = "translateY(" + (el("lirik").clientHeight / 2 - target.offsetTop - target.offsetHeight / 2) + "px)";
+    });
 
     el("bukaBtn").addEventListener("click", async () => {
       const k = el("kilau");
