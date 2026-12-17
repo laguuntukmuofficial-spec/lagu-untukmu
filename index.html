@@ -489,6 +489,31 @@
   .urg-s, .urg-m { font-size: 13px; color: #C9BFA8; line-height: 1.5; }
   .paybar { position: sticky; bottom: -36px; z-index: 5; margin: 14px -32px -36px; padding: 12px 32px 16px; background: var(--panel); border-top: 1px solid var(--line); }
   .paybar .btn { margin-top: 0; }
+  .lirik-kunci { font-size: 13px; color: #C9BFA8; text-align: left; margin: 6px 0 0; }
+  .lirik-kunci button { background: none; border: 0; color: #E8C97A; font: inherit; font-size: 13px; text-decoration: underline; cursor: pointer; padding: 2px; }
+  .lyric-preview[readonly] { opacity: .75; }
+  .cup { text-align: left; border: 1px solid #5A4A26; background: #1A2418; border-radius: 12px; padding: 14px 16px; margin: 12px 0 4px; }
+  .cup-head { display: flex; gap: 12px; align-items: center; }
+  .cup-ic { font-size: 26px; }
+  .cup-head b, .cup-play b { display: block; color: var(--cream); font-weight: 500; font-size: 15px; }
+  .cup-head small, .cup small { display: block; color: #C9BFA8; font-size: 12.5px; line-height: 1.45; margin-top: 2px; }
+  .cup-btn { width: 100%; justify-content: center; margin-top: 12px; padding: 11px 16px; font: inherit; font-size: 15px; border-radius: 10px; cursor: pointer; border-color: #E8C97A; color: #E8C97A; }
+  #cupTunggu { text-align: center; }
+  .cup-eq { display: flex; gap: 4px; justify-content: center; align-items: flex-end; height: 30px; margin-bottom: 8px; }
+  .cup-eq i { width: 5px; height: 30%; background: #E8C97A; border-radius: 2px; animation: cupEq 1s ease-in-out infinite; }
+  .cup-eq i:nth-child(2n) { animation-delay: .2s; } .cup-eq i:nth-child(3n) { animation-delay: .45s; }
+  @keyframes cupEq { 0%, 100% { height: 25%; } 50% { height: 100%; } }
+  @media (prefers-reduced-motion: reduce) { .cup-eq i { animation: none; height: 60%; } }
+  .cup-t { color: var(--cream); font-size: 15px; margin: 0; }
+  .cup-bar, .cup-prog { height: 4px; background: #2E3A2C; border-radius: 2px; overflow: hidden; margin: 10px auto 6px; max-width: 240px; }
+  .cup-prog { max-width: none; margin: 8px 0 0; }
+  .cup-bar i, .cup-prog i { display: block; height: 100%; width: 0; background: #E8C97A; }
+  .cup-play { display: flex; gap: 12px; align-items: center; }
+  .cup-play button { width: 46px; height: 46px; border-radius: 50%; border: 0; background: #E8C97A; color: #14201A; font-size: 18px; cursor: pointer; flex-shrink: 0; }
+  .cup-lirik { font-family: "Newsreader", serif; font-style: italic; font-size: 17px; line-height: 1.55; margin: 12px 0 6px; }
+  .cup-lirik span { display: block; color: #7F8A78; transition: color .3s; }
+  .cup-lirik span.on { color: #F4E6C4; }
+  .cup-info { font-size: 13.5px; color: #D8CDB4; margin: 0; line-height: 1.5; }
   .selamat-card { padding: 34px 26px; }
   .sl-ic { font-size: 44px; line-height: 1; }
   .selamat-card h3 { font-size: 26px; margin: 12px 0 6px; color: #E8C97A; }
@@ -1273,7 +1298,28 @@ src="https://www.facebook.com/tr?id=1655358052252483&ev=PageView&noscript=1"
         <button type="button" class="lb-btn" id="resetBesar">&#8635; Kembalikan lirik asli</button></div>
       <button type="button" class="btn-ghost btn-reset" id="resetLyric" hidden>Kembalikan lirik asli</button>
       <div class="lirik-undo" id="lirikUndo" hidden><span>&#10003; Lirik dikembalikan ke aslinya.</span> <button type="button" id="undoLyric">Batalkan</button></div>
+      <div class="lirik-kunci" id="lirikKunci" hidden>&#128274; Lirik dikunci untuk lagumu. <button type="button" id="bukaKunci">Buka kunci dan ubah lirik</button></div>
       <p class="form-msg" id="lyricMsg"></p>
+      <div class="cup" id="cupCard" hidden>
+        <div id="cupAwal">
+          <div class="cup-head"><span class="cup-ic" aria-hidden="true">&#127911;</span><div><b id="cupJudul">Dengar sekilas lagumu</b><small>Lirik sudah pas? Kami nyanyikan reff-nya, sekitar 12 detik. Liriknya akan dikunci.</small></div></div>
+          <button type="button" class="btn-ghost cup-btn" id="cupMulai">Lirik sudah pas, dengar sekilas</button>
+        </div>
+        <div id="cupTunggu" hidden>
+          <div class="cup-eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <p class="cup-t" id="cupTungguT"></p>
+          <small id="cupTungguS">Menyusun melodi</small>
+          <div class="cup-bar"><i id="cupBar"></i></div>
+          <small class="cup-note">Sambil menunggu, kamu tetap bisa membaca lirik atau langsung bayar.</small>
+        </div>
+        <div id="cupPutar" hidden>
+          <div class="cup-play"><button type="button" id="cupPlay" aria-label="Putar cuplikan">&#9654;</button>
+            <div style="flex:1;min-width:0"><b id="cupLabel">Cuplikan reff</b><div class="cup-prog"><i id="cupProg"></i></div></div></div>
+          <div class="cup-lirik" id="cupLirik"></div>
+          <small class="cup-note">Suka? Lagu lengkap dan versi bonus langsung kami kirim setelah bayar.</small>
+        </div>
+        <p class="cup-info" id="cupInfo" hidden></p>
+      </div>
     </div>
     <p id="confirmEmailP">Link untuk melanjutkan juga kami kirim ke <span class="email-hl" id="confirmEmail"></span>. Jika tidak ada di kotak masuk, cek folder Spam atau Junk.</p>
     <div class="gratis-note" id="gratisNote" hidden><b>Lagu ini gratis dari kode <span id="gratisKode"></span>.</b> Tidak ada pembayaran. Lagu langsung kami buat setelah Anda menekan tombol di bawah.</div>
@@ -2321,6 +2367,7 @@ src="https://www.facebook.com/tr?id=1655358052252483&ev=PageView&noscript=1"
           });
           const jl = rl.ok ? await rl.json() : null;
           if (jl && jl.lirik) result.lirik = jl.lirik;
+          window.__luCup = !!(jl && jl.cuplikan === true);
         } catch (lirikErr) { /* lirik terlambat: lanjut tanpa pratinjau */ }
         clearTimeout(batas);
       }
@@ -2551,6 +2598,114 @@ src="https://www.facebook.com/tr?id=1655358052252483&ev=PageView&noscript=1"
             payBtn.style.pointerEvents = "";
           }
         };
+        // Dengar sekilas: kunci lirik, buat lagu, putar potongan reff. Hanya pesanan berbayar.
+        (function siapkanCuplikan() {
+          const card = document.getElementById("cupCard");
+          card.hidden = true;
+          if (gratis || tertunda || !lirik.trim() || !window.__luCup) return;
+          const nm = String(data.nama_penerima || "").replace(/\(.*?\)/g, "").trim() || "dia";
+          const el = (id) => document.getElementById(id);
+          const tampil = (k) => { ["cupAwal", "cupTunggu", "cupPutar", "cupInfo"].forEach((id) => { el(id).hidden = id !== k; }); };
+          const info = (t) => { el("cupInfo").textContent = t; tampil("cupInfo"); };
+          el("cupJudul").textContent = "Dengar sekilas lagumu untuk " + nm;
+          el("cupTungguT").textContent = "Lagu untuk " + nm + " sedang dinyanyikan\u2026";
+          el("cupLabel").textContent = "Cuplikan reff \u00b7 untuk " + nm;
+          tampil("cupAwal");
+          card.hidden = false;
+          const kunciEl = el("lirikKunci");
+          let sudahDibuat = false, ctx = null, buffer = null, src = null, gain = null, mulaiAt = 0, raf = 0;
+          const kunci = (ya) => { lyricBox.readOnly = ya; kunciEl.hidden = !ya; };
+          el("bukaKunci").onclick = () => {
+            kunci(false); berhenti();
+            info("Liriknya bisa kamu ubah lagi. Lagu lengkap akan dibuat dari lirik terbaru setelah bayar.");
+            lyricBox.focus();
+          };
+          function berhenti() {
+            try { if (src) src.stop(); } catch (e) {}
+            src = null; cancelAnimationFrame(raf); el("cupPlay").innerHTML = "&#9654;";
+          }
+          function putar() {
+            if (src) { berhenti(); return; }
+            if (!ctx || !buffer) return;
+            if (ctx.state === "suspended") ctx.resume();
+            src = ctx.createBufferSource(); src.buffer = buffer;
+            gain = ctx.createGain(); src.connect(gain).connect(ctx.destination);
+            const dur = buffer.duration, t0 = ctx.currentTime;
+            gain.gain.setValueAtTime(0, t0); gain.gain.linearRampToValueAtTime(1, t0 + 0.4);
+            gain.gain.setValueAtTime(1, t0 + Math.max(0.5, dur - 2)); gain.gain.linearRampToValueAtTime(0, t0 + dur);
+            src.start(); mulaiAt = t0; el("cupPlay").innerHTML = "&#10074;&#10074;";
+            src.onended = () => { if (src) berhenti(); el("cupProg").style.width = "100%"; };
+            const baris = el("cupLirik").children, waktu = [].map.call(baris, (b) => Number(b.dataset.t));
+            const jalan = () => {
+              const t = ctx.currentTime - mulaiAt;
+              el("cupProg").style.width = Math.min(100, t / dur * 100) + "%";
+              let aktif = -1; waktu.forEach((w, i) => { if (t >= w) aktif = i; });
+              [].forEach.call(baris, (b, i) => b.classList.toggle("on", i === aktif));
+              if (src) raf = requestAnimationFrame(jalan);
+            };
+            jalan();
+          }
+          el("cupPlay").onclick = putar;
+          async function siapkanAudio(j) {
+            const bin = atob(j.audio), arr = new Uint8Array(bin.length);
+            for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+            const AC = window.AudioContext || window.webkitAudioContext;
+            ctx = ctx || new AC();
+            buffer = await new Promise((ok, no) => ctx.decodeAudioData(arr.buffer, ok, no));
+            const box = el("cupLirik"); box.textContent = "";
+            (j.baris || []).forEach((b) => { const sp = document.createElement("span"); sp.textContent = b.teks; sp.dataset.t = b.t; box.appendChild(sp); });
+            tampil("cupPutar");
+          }
+          const PESAN = {
+            penuh: "Kuota dengar sekilas hari ini sudah penuh. Lagumu tetap kami buat lengkap setelah pembayaran, biasanya dalam hitungan menit.",
+            ramai: "Dengar sekilas sedang ramai. Lagumu tetap kami buat lengkap setelah pembayaran, biasanya dalam hitungan menit.",
+            gagal: "Cuplikan belum berhasil dibuat. Lagumu tetap kami buat lengkap setelah pembayaran, biasanya dalam hitungan menit.",
+            nonaktif: "Dengar sekilas sedang tidak tersedia. Lagumu tetap kami buat lengkap setelah pembayaran.",
+            sudah: "Cuplikan untuk pesanan ini sudah dipakai. Lagu lengkap dibuat dari lirik terbaru setelah bayar."
+          };
+          el("cupMulai").onclick = async () => {
+            if (sudahDibuat) return;
+            const baru = lyricBox.value.trim().replace(/["\u201C\u201D]/g, "'");
+            if (baru !== liriAwal.trim()) {
+              const cekL = periksaLirik(liriAwal, baru);
+              if (cekL) { lyricMsg.textContent = cekL; lyricBox.focus(); return; }
+            }
+            lyricMsg.textContent = "";
+            sudahDibuat = true;
+            // AudioContext dibuat saat ketukan supaya boleh berbunyi di iPhone.
+            try { const AC = window.AudioContext || window.webkitAudioContext; ctx = new AC(); ctx.resume(); } catch (e) {}
+            kunci(true);
+            tampil("cupTunggu");
+            const tahap = ["Menyusun melodi", "Merekam vokal", "Merapikan suara", "Hampir selesai"];
+            const t0 = Date.now();
+            const tm = setInterval(() => {
+              const d = (Date.now() - t0) / 1000;
+              el("cupBar").style.width = Math.min(95, d / 45 * 100) + "%";
+              el("cupTungguS").textContent = tahap[Math.min(3, Math.floor(d / 11))] + (d < 40 ? " \u00b7 sekitar " + Math.max(5, Math.round(45 - d)) + " detik lagi" : "");
+            }, 500);
+            const minta = async () => {
+              const henti = new AbortController(); const bt = setTimeout(() => henti.abort(), 150000);
+              try {
+                const r = await fetch(WEBHOOK_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" },
+                  body: JSON.stringify({ aksi: "cuplikan", invoice_url: url, lirik: baru }), signal: henti.signal });
+                return r.ok ? await r.json() : null;
+              } finally { clearTimeout(bt); }
+            };
+            let j = null;
+            try {
+              for (let coba = 0; coba < 12; coba++) {
+                j = await minta();
+                if (!j || j.status !== "proses") break;
+                await new Promise((ok) => setTimeout(ok, 10000));
+              }
+            } catch (e) { j = null; }
+            clearInterval(tm);
+            if (j && j.status === "ok" && j.audio) {
+              try { await siapkanAudio(j); return; } catch (e) { j = { status: "gagal" }; }
+            }
+            info(PESAN[(j && j.status) || "gagal"] || PESAN.gagal);
+          };
+        })();
         document.getElementById("confirmOverlay").hidden = false;
         return;
       }
