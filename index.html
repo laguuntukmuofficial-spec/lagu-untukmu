@@ -238,6 +238,17 @@
   .jejak { text-decoration: none; border-bottom: 1.5px solid #C9A85C; padding-bottom: 1px; }
   .story-lyric-line .jejak { border-bottom-width: 1.5px; }
   .jejak-note { color: #8FA398; font-size: 13px; margin-top: 10px; }
+  #esensi { text-align: center; }
+  #esensi .eyebrow { color: #C9A85C; letter-spacing: 0.14em; }
+  #esensi .es-h { font-family: "Newsreader", serif; font-weight: 400; font-style: italic; font-size: clamp(28px, 4vw, 42px); line-height: 1.3; max-width: 760px; margin: 0 auto 18px; }
+  #esensi .es-h em { color: #E8C97A; }
+  #esensi .es-p { color: var(--muted); font-size: 17px; line-height: 1.7; max-width: 560px; margin: 0 auto 34px; }
+  .es-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; max-width: 900px; margin: 0 auto; text-align: left; }
+  .es-card { border: 1px solid var(--line); border-radius: 14px; padding: 18px 16px; }
+  .es-card span { display: block; font-size: 24px; margin-bottom: 8px; }
+  .es-card b { display: block; font-weight: 500; font-size: 15px; }
+  .es-card small { display: block; color: var(--muted); font-size: 13.5px; line-height: 1.5; margin-top: 4px; }
+  @media (max-width: 760px) { .es-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } .es-card { padding: 14px; } }
   #mungkin .mk-row { display: flex; gap: 14px; align-items: baseline; padding: 14px 0; border-bottom: 1px solid var(--line); font-family: "Newsreader", serif; font-size: clamp(19px, 2.2vw, 23px); line-height: 1.45; max-width: 680px; }
   #mungkin .mk-row:last-of-type { border-bottom: none; }
   #mungkin .mk-dot { color: #C9A85C; font-size: 14px; flex-shrink: 0; transform: translateY(-2px); }
@@ -762,6 +773,21 @@ src="https://www.facebook.com/tr?id=1655358052252483&ev=PageView&noscript=1"
       </ul>
     </div>
     <p class="hero-rating" id="heroRating" hidden></p>
+  </div>
+</section>
+
+<!-- KENAPA LAGU (esensi Lagu Untukmu) -->
+<section id="esensi">
+  <div class="wrap">
+    <div class="eyebrow">Kenapa lagu</div>
+    <h2 class="es-h">Ada hal yang tak pernah sempat terucap.<br><em>Lagu menyampaikannya, langsung ke hati.</em></h2>
+    <p class="es-p">Lagu adalah bahasa semua orang. Yang tersimpan di hatimu, terima kasih, maaf, rindu, sayang, sampai ke hati yang mendengarkan, tanpa perlu kamu ucapkan sendiri.</p>
+    <div class="es-grid">
+      <div class="es-card"><span aria-hidden="true">&#127873;</span><b>Spesial dan personal</b><small>Dibuat dari ceritamu tentang dia.</small></div>
+      <div class="es-card"><span aria-hidden="true">&#10024;</span><b>Unik, tak ada yang sama</b><small>Tiap lagu berbeda, seperti tiap orang.</small></div>
+      <div class="es-card"><span aria-hidden="true">&#129293;</span><b>Menyentuh hati</b><small>Berharga bagi yang mendengarnya.</small></div>
+      <div class="es-card"><span aria-hidden="true">&#128274;</span><b>Tak bisa dibeli di mana pun</b><small>Hanya ada satu, untuk dia.</small></div>
+    </div>
   </div>
 </section>
 
