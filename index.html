@@ -487,6 +487,16 @@
   .urg-l { font-size: 13px; color: #E8C97A; }
   .urg-cd { font-family: "Newsreader", serif; font-size: 24px; color: var(--cream); margin: 2px 0 4px; }
   .urg-s, .urg-m { font-size: 13px; color: #C9BFA8; line-height: 1.5; }
+  .paybar { position: sticky; bottom: -36px; z-index: 5; margin: 14px -32px -36px; padding: 12px 32px 16px; background: var(--panel); border-top: 1px solid var(--line); }
+  .paybar .btn { margin-top: 0; }
+  .paybar .pay-sub { margin: 0 0 8px; }
+  .alasan-link { display: block; margin: 14px auto 0; background: none; border: 0; color: #9A917D; font: inherit; font-size: 13px; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; padding: 6px; }
+  .alasan-sub { font-size: 14px; }
+  .alasan-opsi { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
+  .alasan-opsi .btn-ghost, #alasanBalas .btn-ghost { justify-content: center; width: 100%; padding: 12px 16px; font: inherit; font-size: 15px; border-radius: 10px; cursor: pointer; }
+  .alasan-lewati { margin-top: 14px; background: none; border: 0; color: #9A917D; font: inherit; font-size: 13px; text-decoration: underline; cursor: pointer; padding: 6px; }
+  #alasanBalas .btn { width: 100%; margin-top: 10px; }
+  #alasanBalas textarea { width: 100%; min-height: 90px; border-radius: 10px; border: 1px solid var(--line); background: transparent; color: var(--cream); font: inherit; padding: 10px 12px; margin: 6px 0 4px; }
   .simpan-kecil { font-size: 12px; color: #9A917D; text-align: center; margin: 8px 0 0; }
   .urg-s.utama { font-size: 15px; color: #E8C97A; }
   .urg-m { border-top: 1px solid #5A4A1A; margin-top: 6px; padding-top: 6px; }
@@ -1270,13 +1280,34 @@ src="https://www.facebook.com/tr?id=1655358052252483&ev=PageView&noscript=1"
       <div class="urg-m" id="urgMomen" hidden></div>
     </div>
     <p class="bayangkan" id="bayangkan" hidden></p>
-    <a class="btn" id="payNowBtn" href="#">Lanjut ke pembayaran</a>
-    <p class="simpan-kecil" id="simpanKecil" hidden></p>
-    <p class="pay-sub" id="paySub" hidden></p>
+    <div class="paybar" id="paybar">
+      <p class="pay-sub" id="paySub" hidden></p>
+      <a class="btn" id="payNowBtn" href="#">Lanjut ke pembayaran</a>
+      <p class="simpan-kecil" id="simpanKecil" hidden></p>
+    </div>
+    <button type="button" class="alasan-link" id="alasanLink" hidden>Belum siap? Beri tahu kami alasannya</button>
     <button type="button" class="ctoh" id="ctohPopup" hidden><span class="ctoh-ic" id="ctohIc" aria-hidden="true">&#9654;</span><span><span class="ctoh-t" id="ctohT">Dengar contoh gaya ini</span><span class="ctoh-s">15 detik &middot; begini kira-kira liriknya dinyanyikan</span></span></button>
     <p class="yakin" id="payYakin" hidden>Jadi dalam hitungan menit &middot; 2 versi melodi &middot; simpan selamanya</p>
     <div class="ulasan-mini" id="ulasanMini" hidden></div>
     <p class="small" style="margin-top:14px;">Setelah lagu dibuat, perubahan hanya bisa dilakukan jika Anda menambahkan garansi revisi saat memesan.</p>
+  </div>
+</div>
+
+<div class="overlay" id="alasanOverlay" hidden role="dialog" aria-modal="true" aria-labelledby="alasanJudul">
+  <div class="overlay-card alasan-card">
+    <div id="alasanTanya">
+      <h3 id="alasanJudul" style="font-size:24px;margin-top:0;">Boleh tahu, apa yang bikin belum lanjut?</h3>
+      <p class="alasan-sub">Satu ketukan saja. Jawabanmu membantu kami memperbaiki layanan.</p>
+      <div class="alasan-opsi">
+        <button type="button" class="btn-ghost" data-al="harga">Harganya terasa mahal</button>
+        <button type="button" class="btn-ghost" data-al="ubah">Mau ubah liriknya dulu</button>
+        <button type="button" class="btn-ghost" data-al="ragu">Masih ragu hasilnya</button>
+        <button type="button" class="btn-ghost" data-al="nanti">Mau bayar nanti</button>
+        <button type="button" class="btn-ghost" data-al="lain">Lainnya, tulis sendiri</button>
+      </div>
+      <button type="button" class="alasan-lewati" id="alasanLewati">Lewati</button>
+    </div>
+    <div id="alasanBalas" hidden></div>
   </div>
 </div>
 
@@ -2322,6 +2353,7 @@ src="https://www.facebook.com/tr?id=1655358052252483&ev=PageView&noscript=1"
           ps.textContent = "Langkah terakhir: bayar " + (/^Rp/.test(totalTeks) ? totalTeks : "sesuai total") + ", lalu lagunya langsung kami buat.";
           ps.hidden = false;
           isiYakinPopup(data, namaLagu);
+          if (window.luAlasanSiap) window.luAlasanSiap(url);
         }
         if (gratis) document.getElementById("paySub").hidden = true;
         if (tertunda) {
@@ -2334,6 +2366,7 @@ src="https://www.facebook.com/tr?id=1655358052252483&ev=PageView&noscript=1"
           const pt2 = document.getElementById("payTenggat");
           if (pt2) pt2.hidden = true;
           ["urgSimpan", "urgMomen", "bayangkan", "kadoPrev", "simpanKecil"].forEach((id) => { document.getElementById(id).hidden = true; });
+          if (window.luAlasanSembunyi) window.luAlasanSembunyi();
         }
         // Lirik dikirim Make dalam bentuk ter-encode (encodeURL) supaya JSON tetap valid.
         let lirik = "";
@@ -2413,6 +2446,8 @@ src="https://www.facebook.com/tr?id=1655358052252483&ev=PageView&noscript=1"
         };
         let klikTercatat = false;
         payBtn.onclick = async (ev) => {
+          // Untuk pertanyaan "kenapa belum lanjut" bila pembeli kembali dari halaman bayar.
+          if (!gratis && !tertunda) { try { sessionStorage.setItem("lu_pay_url", url); sessionStorage.setItem("lu_pay_t", String(Date.now())); sessionStorage.removeItem("lu_pay_asked"); } catch (e) {} }
           // Catat "klik bayar" di Sheet (sekali per pesanan), tanpa menunda perpindahan ke halaman bayar.
           if (!gratis && !tertunda && !klikTercatat) {
             klikTercatat = true;
@@ -2497,6 +2532,71 @@ src="https://www.facebook.com/tr?id=1655358052252483&ev=PageView&noscript=1"
       pulihkanTombol();
     }
   });
+</script>
+<script>
+// Pertanyaan "apa yang bikin belum lanjut": muncul lewat tautan kecil, atau sekali saat pembeli kembali dari halaman bayar.
+(function () {
+  const ov = document.getElementById("alasanOverlay"), lnk = document.getElementById("alasanLink");
+  const tanya = document.getElementById("alasanTanya"), balas = document.getElementById("alasanBalas");
+  let urlPesanan = "";
+  const el = (tag, cls, teks) => { const e = document.createElement(tag); if (cls) e.className = cls; if (teks) e.textContent = teks; return e; };
+  const kirim = (kode, teks) => {
+    try { navigator.sendBeacon(WEBHOOK_URL, new Blob([JSON.stringify({ aksi: "alasan", invoice_url: urlPesanan, alasan: kode, teks: teks || "" })], { type: "text/plain;charset=utf-8" })); } catch (e) {}
+  };
+  const tutup = () => { ov.hidden = true; };
+  const tandai = () => { try { sessionStorage.setItem("lu_pay_asked", urlPesanan); } catch (e) {} };
+  function buka() { tanya.hidden = false; balas.hidden = true; balas.textContent = ""; ov.hidden = false; }
+  function tombol(teks, fn, ghost) { const b = el("button", ghost ? "btn-ghost" : "btn", teks); b.type = "button"; b.onclick = fn; return b; }
+  function dengarContoh() {
+    tutup();
+    const c = document.getElementById("ctohPopup");
+    if (c && !c.hidden) { c.scrollIntoView({ block: "center" }); c.click(); }
+  }
+  function tampilBalas(kode) {
+    tanya.hidden = true; balas.hidden = false; balas.textContent = "";
+    const p = (t) => balas.appendChild(el("p", "", t));
+    const contoh = () => { const c = document.getElementById("ctohPopup"); if (c && !c.hidden) balas.appendChild(tombol("Dengar contoh lagu", dengarContoh, true)); };
+    const kembali = () => balas.appendChild(tombol("Kembali ke pembayaran", tutup, false));
+    if (kode === "harga") {
+      p("Terima kasih sudah memberi tahu. Lagu ini dibuat khusus dari nama dan ceritamu, bukan lagu template. Kamu bisa mendengar contoh lagunya dulu, lalu kembali untuk membayar.");
+      contoh(); kembali();
+    } else if (kode === "ubah") {
+      p("Lirik bisa kamu ubah langsung di kotak lirik. Ubah bagian yang kurang pas, lalu lanjut ke pembayaran.");
+      balas.appendChild(tombol("Ubah liriknya", () => { tutup(); const t = document.getElementById("lyricPreview"); if (t) { t.scrollIntoView({ block: "center" }); t.focus(); } }, false));
+    } else if (kode === "ragu") {
+      p("Wajar kalau ingin yakin dulu. Dengarkan contoh lagunya di bawah, ya. Lagu untukmu dibuat dari ceritamu sendiri.");
+      contoh(); kembali();
+    } else if (kode === "nanti") {
+      const sk = (document.getElementById("simpanKecil").textContent || "").trim();
+      p("Tidak apa-apa. " + (sk ? sk + ". " : "") + "Link pembayarannya juga sudah kami kirim ke emailmu.");
+      kembali();
+    } else {
+      p("Ceritakan singkat, apa yang membuatmu belum lanjut?");
+      const ta = el("textarea"); ta.maxLength = 200; ta.setAttribute("aria-label", "Alasan belum lanjut"); balas.appendChild(ta);
+      balas.appendChild(tombol("Kirim", () => {
+        kirim("lain", ta.value);
+        balas.textContent = "";
+        const t = el("p", "", "Terima kasih, masukanmu sangat membantu."); balas.appendChild(t);
+        balas.appendChild(tombol("Kembali ke pembayaran", tutup, false));
+      }, false));
+    }
+  }
+  ov.querySelectorAll("[data-al]").forEach((b) => { b.onclick = () => { const k = b.getAttribute("data-al"); if (k !== "lain") kirim(k); tampilBalas(k); }; });
+  document.getElementById("alasanLewati").onclick = tutup;
+  lnk.onclick = buka;
+  window.luAlasanSiap = (url) => { urlPesanan = url; lnk.hidden = false; };
+  window.luAlasanSembunyi = () => { lnk.hidden = true; };
+  // Kembali dari halaman bayar lewat tombol back: tanya sekali (maksimal 30 menit setelah klik bayar).
+  window.addEventListener("pageshow", (e) => {
+    if (!e.persisted) return;
+    let u = "", t = 0, a = "";
+    try { u = sessionStorage.getItem("lu_pay_url") || ""; t = Number(sessionStorage.getItem("lu_pay_t") || 0); a = sessionStorage.getItem("lu_pay_asked") || ""; } catch (x) {}
+    if (!u || a === u || !t || Date.now() - t > 30 * 60e3) return;
+    if (document.getElementById("confirmOverlay").hidden) return;
+    urlPesanan = u; tandai();
+    setTimeout(buka, 700);
+  });
+})();
 </script>
 </body>
 </html>
