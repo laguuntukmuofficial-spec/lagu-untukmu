@@ -487,6 +487,8 @@
   .urg-l { font-size: 13px; color: #E8C97A; }
   .urg-cd { font-family: "Newsreader", serif; font-size: 24px; color: var(--cream); margin: 2px 0 4px; }
   .urg-s, .urg-m { font-size: 13px; color: #C9BFA8; line-height: 1.5; }
+  .simpan-kecil { font-size: 12px; color: #9A917D; text-align: center; margin: 8px 0 0; }
+  .urg-s.utama { font-size: 15px; color: #E8C97A; }
   .urg-m { border-top: 1px solid #5A4A1A; margin-top: 6px; padding-top: 6px; }
   .ctoh { display: flex; align-items: center; gap: 12px; width: 100%; background: #0F2018; border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; margin-top: 14px; text-align: left; color: var(--cream); font: inherit; cursor: pointer; }
   .ctoh .ctoh-ic { width: 38px; height: 38px; border-radius: 50%; background: #C9A85C; color: var(--ink); display: flex; align-items: center; justify-content: center; flex: none; font-size: 14px; }
@@ -1269,6 +1271,7 @@ src="https://www.facebook.com/tr?id=1655358052252483&ev=PageView&noscript=1"
     </div>
     <p class="bayangkan" id="bayangkan" hidden></p>
     <a class="btn" id="payNowBtn" href="#">Lanjut ke pembayaran</a>
+    <p class="simpan-kecil" id="simpanKecil" hidden></p>
     <p class="pay-sub" id="paySub" hidden></p>
     <button type="button" class="ctoh" id="ctohPopup" hidden><span class="ctoh-ic" id="ctohIc" aria-hidden="true">&#9654;</span><span><span class="ctoh-t" id="ctohT">Dengar contoh gaya ini</span><span class="ctoh-s">15 detik &middot; begini kira-kira liriknya dinyanyikan</span></span></button>
     <p class="yakin" id="payYakin" hidden>Jadi dalam hitungan menit &middot; 2 versi melodi &middot; simpan selamanya</p>
@@ -1490,18 +1493,28 @@ src="https://www.facebook.com/tr?id=1655358052252483&ev=PageView&noscript=1"
     const tgl = Number(tahap.sampai.slice(8, 10)) + " " + BLN[Number(tahap.sampai.slice(5, 7)) - 1];
     const hariIni = new Date(Date.now() + 7 * 3600e3).toISOString().slice(0, 10);
     const sisa = Math.round((new Date(tahap.sampai + "T00:00:00Z") - new Date(hariIni + "T00:00:00Z")) / 864e5);
-    let t;
-    if (sisa <= 0) t = "\u23F3 Hari terakhir " + nama + "! Setelah malam ini harga naik.";
-    else if (sisa <= 7) t = "\u23F3 Tinggal " + sisa + " hari lagi di " + nama + ". Setelah " + tgl + " harga naik.";
-    else t = "\u23F3 " + nama.charAt(0).toUpperCase() + nama.slice(1) + " sampai " + tgl + ". Setelah itu harga naik.";
-    const a = document.getElementById("tTenggat");
-    if (a) { a.textContent = t; a.hidden = false; a.classList.toggle("mepet", sisa <= 7); }
+    // Teks di kotak total: "hemat" selama masih lama, tenggat hanya di 3 hari terakhir (tenggat jauh membuat orang menunda).
+    window.setTenggat = function (dur) {
+      const a = document.getElementById("tTenggat");
+      if (!a) return;
+      const i = { "1 menit": 0, "2 menit": 1, "3 menit": 2 }[dur] ?? 1;
+      let t;
+      if (sisa <= 0) t = "\u23F3 Hari terakhir " + nama + "! Setelah malam ini harga naik.";
+      else if (sisa <= 2) t = "\u23F3 Tinggal " + sisa + " hari lagi di " + nama + ". Setelah " + tgl + " harga naik.";
+      else if (NORMAL[i] > tahap.h[i]) t = "\uD83C\uDFF7\uFE0F Hemat Rp" + (NORMAL[i] - tahap.h[i]).toLocaleString("id-ID") + " dari harga normal Rp" + NORMAL[i].toLocaleString("id-ID") + ".";
+      else { a.hidden = true; return; }
+      a.textContent = t; a.hidden = false; a.classList.toggle("mepet", sisa <= 2);
+    };
+    window.setTenggat("2 menit");
     const b = document.getElementById("payTenggat");
     if (b) {
       document.getElementById("urgL").textContent = "\u23F3 " + nama.charAt(0).toUpperCase() + nama.slice(1) + " berakhir dalam";
       const cd = document.getElementById("urgCd");
       const jalan = () => {
         const d = akhir - Date.now();
+        // Hitung mundur hanya tampil di 3 hari terakhir. "14 hari lagi" justru membuat orang menunda.
+        if (d > 3 * 864e5) { document.getElementById("urgL").hidden = true; cd.hidden = true; cd.textContent = ""; return; }
+        document.getElementById("urgL").hidden = false; cd.hidden = false;
         if (d <= 0) { document.getElementById("urgL").hidden = true; cd.hidden = true; cd.textContent = ""; clearInterval(tm); return; }
         const j = Math.floor(d / 36e5), m = Math.floor(d / 6e4) % 60;
         cd.textContent = (j >= 24 ? Math.floor(j / 24) + " hari " : "") + (j % 24) + " jam " + String(m).padStart(2, "0") + " menit";
@@ -1585,6 +1598,7 @@ src="https://www.facebook.com/tr?id=1655358052252483&ev=PageView&noscript=1"
   }
   function updateTotal() {
     const d = durasiDipilih();
+    if (window.setTenggat) window.setTenggat(d);
     const el = document.getElementById("totalHarga");
     const wasRow = document.getElementById("totalWasRow");
     const naik = document.getElementById("totalNaik");
@@ -1673,6 +1687,9 @@ src="https://www.facebook.com/tr?id=1655358052252483&ev=PageView&noscript=1"
     document.getElementById("bumpBox").classList.toggle("on", bump3.checked);
     updateTotal();
   });
+  // Durasi 2 menit sudah terpilih sejak awal: langsung tampilkan totalnya (juga setelah browser memulihkan isian form).
+  updateTotal();
+  window.addEventListener("pageshow", updateTotal);
 
   // Link dengan kode otomatis, misalnya laguuntukmu.com/?kode=TEMANBARU
   (function () {
@@ -1938,8 +1955,11 @@ src="https://www.facebook.com/tr?id=1655358052252483&ev=PageView&noscript=1"
     // Link bayar berlaku 24 jam sejak pesanan dibuat.
     const s = wib(Date.now() + 24 * 3600e3 - 60e3);
     const us = document.getElementById("urgSimpan");
-    us.textContent = "Lirik dan harga ini kami simpan sampai " + HARI[s.getUTCDay()] + ", " + s.getUTCDate() + " " + BLN[s.getUTCMonth()] +
-      " pukul " + String(s.getUTCHours()).padStart(2, "0") + "." + String(s.getUTCMinutes()).padStart(2, "0") + ".";
+    us.textContent = "\uD83D\uDC9B Lirik untuk " + namaLagu + " sudah jadi. Kalau ditinggal lebih dari 24 jam, ceritanya harus diisi dari awal lagi.";
+    const sk = document.getElementById("simpanKecil");
+    sk.textContent = "Disimpan sampai " + HARI[s.getUTCDay()] + ", " + s.getUTCDate() + " " + BLN[s.getUTCMonth()] + " pukul " + String(s.getUTCHours()).padStart(2, "0") + "." + String(s.getUTCMinutes()).padStart(2, "0");
+    sk.hidden = false;
+    us.classList.toggle("utama", !document.getElementById("urgCd").textContent);
     us.hidden = false;
     const pt = document.getElementById("payTenggat");
     if (!document.getElementById("urgCd").textContent) { document.getElementById("urgL").hidden = true; document.getElementById("urgCd").hidden = true; }
@@ -2313,7 +2333,7 @@ src="https://www.facebook.com/tr?id=1655358052252483&ev=PageView&noscript=1"
           document.getElementById("confirmEmailP").hidden = true;
           const pt2 = document.getElementById("payTenggat");
           if (pt2) pt2.hidden = true;
-          ["urgSimpan", "urgMomen", "bayangkan", "kadoPrev"].forEach((id) => { document.getElementById(id).hidden = true; });
+          ["urgSimpan", "urgMomen", "bayangkan", "kadoPrev", "simpanKecil"].forEach((id) => { document.getElementById(id).hidden = true; });
         }
         // Lirik dikirim Make dalam bentuk ter-encode (encodeURL) supaya JSON tetap valid.
         let lirik = "";
