@@ -1045,7 +1045,7 @@ src="https://www.facebook.com/tr?id=1655358052252483&ev=PageView&noscript=1"
             <option value=""></option>
             <option selected>Pop balada</option><option>Pop ceria</option><option>Pop dangdut</option><option>Akustik</option>
             <option>Indie</option><option value="R&amp;B">R&amp;B</option><option>Jazz slow</option><option>Jazz ceria</option>
-            <option>Reggae</option><option>Band rock</option><option>Lullaby</option>
+            <option>Reggae</option><option>Koplo reggae</option><option>Band rock</option><option>Lullaby</option>
           </select>
           <div class="gen-list" id="genList"></div>
           <fieldset class="choice">
@@ -1433,11 +1433,11 @@ src="https://www.facebook.com/tr?id=1655358052252483&ev=PageView&noscript=1"
   const REKOMENDASI = {
     "Hangat": "Pop balada, Akustik, Indie, R&B",
     "Haru": "Pop balada, Akustik, Jazz slow",
-    "Ceria": "Pop ceria, Pop dangdut, Reggae, Jazz ceria",
+    "Ceria": "Pop ceria, Pop dangdut, Koplo reggae, Reggae, Jazz ceria",
     "Tenang": "Akustik, Lullaby, Jazz slow, Indie",
     "Semangat": "Band rock, Pop ceria, Pop dangdut",
     "Galau / Rindu": "Pop balada, Indie, Akustik",
-    "Lucu": "Pop dangdut, Reggae, Pop ceria, Jazz ceria"
+    "Lucu": "Koplo reggae, Pop dangdut, Reggae, Pop ceria, Jazz ceria"
   };
   function updateGenreHint() {
     const hint = document.getElementById("genreHint");
@@ -1896,7 +1896,7 @@ src="https://www.facebook.com/tr?id=1655358052252483&ev=PageView&noscript=1"
   }));
   // Gaya musik + tombol "Dengar" dari contoh lagu di halaman (15 detik pertama)
   const CONTOH_GAYA = { "Pop balada": "pop-balada", "Pop ceria": "pop-ceria", "Pop dangdut": "pop-dangdut", "Akustik": "akustik",
-    "Indie": "indie", "R&B": "rnb", "Jazz slow": "jazz-slow", "Jazz ceria": "jazz-ceria", "Reggae": "reggae", "Band rock": "band-rock", "Lullaby": "lullaby" };
+    "Indie": "indie", "R&B": "rnb", "Jazz slow": "jazz-slow", "Jazz ceria": "jazz-ceria", "Reggae": "reggae", "Koplo reggae": "koplo-reggae", "Band rock": "band-rock", "Lullaby": "lullaby" };
   const contoh = new Audio(); contoh.preload = "none";
   let contohTimer = null, contohBtn = null;
   function hentikanContoh() {
@@ -2159,8 +2159,8 @@ src="https://www.facebook.com/tr?id=1655358052252483&ev=PageView&noscript=1"
     if (data.momen === "Minta maaf" && (data.suasana === "Ceria" || data.suasana === "Semangat" || data.suasana === "Lucu")) {
       warnings.push("Momen Minta maaf biasanya lebih tulus dengan suasana Hangat, Haru, atau Galau / Rindu daripada " + data.suasana + ".");
     }
-    if (data.gaya === "Reggae" && (data.momen === "Mengenang yang telah tiada" || data.suasana === "Haru" || data.suasana === "Galau / Rindu")) {
-      warnings.push("Gaya Reggae bernuansa santai dan ceria, jadi kurang cocok untuk lagu yang sangat haru atau sedih. Pop balada, Akustik, atau Indie biasanya lebih pas.");
+    if ((data.gaya === "Reggae" || data.gaya === "Koplo reggae") && (data.momen === "Mengenang yang telah tiada" || data.suasana === "Haru" || data.suasana === "Galau / Rindu")) {
+      warnings.push("Gaya " + data.gaya + " bernuansa santai dan ceria, jadi kurang cocok untuk lagu yang sangat haru atau sedih. Pop balada, Akustik, atau Indie biasanya lebih pas.");
     }
     if (data.gaya === "Lullaby" && data.suasana === "Semangat") {
       warnings.push("Gaya Lullaby (lagu nina bobo) kurang cocok dengan suasana Semangat.");
