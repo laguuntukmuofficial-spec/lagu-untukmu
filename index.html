@@ -500,6 +500,20 @@
   .urg-s, .urg-m { font-size: 13px; color: #C9BFA8; line-height: 1.5; }
   .paybar { position: sticky; bottom: -36px; z-index: 5; margin: 14px -32px -36px; padding: 12px 32px 16px; background: var(--panel); border-top: 1px solid var(--line); }
   .paybar .btn { margin-top: 0; }
+  #confirmOverlay.ringkas .check-icon, #confirmOverlay.ringkas .lyric-note-box, #confirmOverlay.ringkas #confirmEmailP,
+  #confirmOverlay.ringkas #pesanMu, #confirmOverlay.ringkas #kadoPrev, #confirmOverlay.ringkas #payTenggat,
+  #confirmOverlay.ringkas #ctohPopup, #confirmOverlay.ringkas #payYakin, #confirmOverlay.ringkas #ulasanMini,
+  #confirmOverlay.ringkas #simpanKecil, #confirmOverlay.ringkas .small { display: none !important; }
+  #confirmOverlay.ringkas .bayangkan { font-size: 20px; text-align: center; margin: 22px 6px 6px; }
+  .kh-qr { display: block; margin: 10px 0 2px; font-size: 13.5px; line-height: 1.45; color: #6B4E12; }
+  .kh-qr b { font-weight: 600; letter-spacing: .03em; }
+  .kirim-box { border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; margin: 10px 0 6px; }
+  .kirim-box.on { border-color: #E8C97A; }
+  .kirim-cek { display: flex; gap: 12px; align-items: flex-start; cursor: pointer; }
+  .kirim-cek input { margin-top: 4px; accent-color: #E8C97A; }
+  .kirim-harga { color: #E8C97A; font-weight: 500; white-space: nowrap; }
+  .kirim-isi { margin-top: 12px; display: grid; gap: 10px; }
+  .kirim-isi input[type="datetime-local"] { width: 100%; background: transparent; color: var(--cream); border: 1px solid var(--line); border-radius: 12px; padding: 13px 14px; font: inherit; font-size: 16px; color-scheme: dark; }
   .lirik-kunci { font-size: 13px; color: #C9BFA8; text-align: left; margin: 6px 0 0; }
   .lirik-kunci button { background: none; border: 0; color: #E8C97A; font: inherit; font-size: 13px; text-decoration: underline; cursor: pointer; padding: 2px; }
   .lyric-preview[readonly] { opacity: .75; }
@@ -536,7 +550,7 @@
   .sl-bar { height: 4px; background: var(--line); border-radius: 2px; overflow: hidden; max-width: 200px; margin: 12px auto 6px; }
   .sl-bar i { display: block; height: 100%; width: 0; background: #E8C97A; transition: width 3s linear; }
   .paybar .pay-sub { margin: 0 0 8px; }
-  .alasan-link { display: block; margin: 14px auto 0; background: none; border: 0; color: #9A917D; font: inherit; font-size: 13px; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; padding: 6px; }
+  .alasan-link { display: block; margin: 8px auto 0; background: none; border: 0; color: #9A917D; font: inherit; font-size: 13px; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; padding: 6px; }
   .alasan-sub { font-size: 14px; }
   .alasan-opsi { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
   .alasan-opsi .btn-ghost, #alasanBalas .btn-ghost { justify-content: center; width: 100%; padding: 12px 16px; font: inherit; font-size: 15px; border-radius: 10px; cursor: pointer; }
@@ -779,7 +793,7 @@ src="https://www.facebook.com/tr?id=1655358052252483&ev=PageView&noscript=1"
 <!-- KENAPA LAGU (esensi Lagu Untukmu) -->
 <section id="esensi">
   <div class="wrap">
-    <div class="eyebrow">Kenapa lagu</div>
+    <div class="eyebrow">Arti sebuah lagu</div>
     <h2 class="es-h">Ada hal yang tak pernah sempat terucap.<br><em>Lagu menyampaikannya, langsung ke hati.</em></h2>
     <p class="es-p">Lagu adalah bahasa semua orang. Yang tersimpan di hatimu, terima kasih, maaf, rindu, sayang, sampai ke hati yang mendengarkan, tanpa perlu kamu ucapkan sendiri.</p>
     <div class="es-grid">
@@ -1177,6 +1191,7 @@ src="https://www.facebook.com/tr?id=1655358052252483&ev=PageView&noscript=1"
                 <span class="kh-l2">liriknya menyala baris demi baris</span>
                 <span class="kh-btn">Buka kadomu</span>
               </span>
+              <span class="kh-qr">&#127873; <b>GRATIS:</b> kartu ucapan QR siap cetak. Selipkan di bunga atau kado, <span class="wz-nama">dia</span> tinggal memindai untuk mendengar lagunya.</span>
               <span class="kh-bawah"><a href="kado.html" target="_blank" rel="noopener">Lihat contohnya</a><span><s class="kado-coret">Rp59.000</s> <b>+<span class="kado-harga">Rp29.000</span></b></span></span>
             </span>
           </label>
@@ -1185,6 +1200,18 @@ src="https://www.facebook.com/tr?id=1655358052252483&ev=PageView&noscript=1"
             <textarea name="pesan_kado" rows="3" maxlength="300" placeholder="Contoh: Selamat ulang tahun. Makasih udah selalu ada, bahkan di hari-hari paling capek." disabled></textarea>
             <span class="hint">Tampil di atas lirik saat kadonya dibuka. Maksimal 300 karakter.</span>
           </label>
+          <div class="kirim-box" id="kirimBox" hidden>
+            <label class="kirim-cek"><input type="checkbox" id="kirimCek" name="kirim" value="Ya">
+              <span><strong>&#9200; Kirim ke <span class="wz-nama">dia</span> tepat waktu</strong> <b class="kirim-harga">+Rp15.000</b><br>
+              <span class="addon-desc">Kadonya kami kirim langsung ke email <span class="wz-nama">dia</span> di tanggal dan jam pilihanmu, misalnya tepat pukul 00.00 di hari ulang tahunnya. Kamu tetap menerima lagunya lebih dulu.</span></span></label>
+            <div class="kirim-isi" id="kirimIsi" hidden>
+              <label class="field"><span class="label-text">Tanggal dan jam kirim (WIB)</span>
+                <input type="datetime-local" name="kirim_waktu" id="kirimWaktu" disabled></label>
+              <label class="field"><span class="label-text">Email <span class="wz-nama">dia</span></span>
+                <input type="email" name="kirim_email" id="kirimEmail" placeholder="nama@email.com" autocomplete="off" disabled></label>
+              <p class="form-msg" id="kirimMsg"></p>
+            </div>
+          </div>
           <span class="tambahan-lain">Tambahan lain</span>
           <label class="addon bump addon-kecil" id="bumpBox">
             <input type="checkbox" id="bump3">
@@ -1328,7 +1355,7 @@ src="https://www.facebook.com/tr?id=1655358052252483&ev=PageView&noscript=1"
       <p class="form-msg" id="lyricMsg"></p>
       <div class="cup" id="cupCard" hidden>
         <div id="cupAwal">
-          <div class="cup-head"><span class="cup-ic" aria-hidden="true">&#127911;</span><div><b id="cupJudul">Dengar sekilas lagumu</b><small>Lirik sudah pas? Kami nyanyikan reff-nya, sekitar 12 detik. Liriknya akan dikunci.</small></div></div>
+          <div class="cup-head"><span class="cup-ic" aria-hidden="true">&#127911;</span><div><b id="cupJudul">Dengar sekilas lagumu</b></div></div>
           <button type="button" class="btn-ghost cup-btn" id="cupMulai">Lirik sudah pas, dengar sekilas</button>
         </div>
         <div id="cupTunggu" hidden>
@@ -1366,8 +1393,8 @@ src="https://www.facebook.com/tr?id=1655358052252483&ev=PageView&noscript=1"
       <p class="pay-sub" id="paySub" hidden></p>
       <a class="btn" id="payNowBtn" href="#">Lanjut ke pembayaran</a>
       <p class="simpan-kecil" id="simpanKecil" hidden></p>
+      <button type="button" class="alasan-link" id="alasanLink" hidden>Belum siap bayar sekarang?</button>
     </div>
-    <button type="button" class="alasan-link" id="alasanLink" hidden>Belum siap? Beri tahu kami alasannya</button>
     <button type="button" class="ctoh" id="ctohPopup" hidden><span class="ctoh-ic" id="ctohIc" aria-hidden="true">&#9654;</span><span><span class="ctoh-t" id="ctohT">Dengar contoh gaya ini</span><span class="ctoh-s">15 detik &middot; begini kira-kira liriknya dinyanyikan</span></span></button>
     <p class="yakin" id="payYakin" hidden>Jadi dalam hitungan menit &middot; 2 versi melodi &middot; simpan selamanya</p>
     <div class="ulasan-mini" id="ulasanMini" hidden></div>
@@ -1674,7 +1701,9 @@ src="https://www.facebook.com/tr?id=1655358052252483&ev=PageView&noscript=1"
   const HARGA_KADO = TAHAP_KADO.filter((t) => Date.now() >= new Date(t.mulai + "T00:00:00+07:00").getTime()).pop().h;
   document.querySelectorAll(".kado-harga").forEach((el) => { el.textContent = "Rp" + HARGA_KADO.toLocaleString("id-ID"); });
   document.querySelectorAll(".kado-coret").forEach((el) => { el.hidden = HARGA_KADO >= NORMAL_KADO; });
-  const kadoAktif = () => form.elements["kado"] && form.elements["kado"].checked;  // rata Rp19.000 (harus sama dengan HARGA_GARANSI di Code.gs)
+  const kadoAktif = () => form.elements["kado"] && form.elements["kado"].checked;
+  const HARGA_KIRIM = 15000;   // harus sama dengan HARGA_KIRIM di Code.gs
+  const kirimAktif = () => kadoAktif() && document.getElementById("kirimCek").checked;  // rata Rp19.000 (harus sama dengan HARGA_GARANSI di Code.gs)
   // Kode promo, kode teman (referal), dan kode hadiah: dicek ke Apps Script.
   // Potongan di sini hanya tampilan, harga final dihitung ulang di server.
   let promo = null;
@@ -1707,7 +1736,7 @@ src="https://www.facebook.com/tr?id=1655358052252483&ev=PageView&noscript=1"
     const bisaNaik = n !== 3;
     let pilih = pilihanHadiah();
     if (!bisaNaik) pilih = "diskon";
-    const sub = d ? HARGA[d] + (form.elements["garansi"].checked ? GARANSI[d] : 0) + (kadoAktif() ? HARGA_KADO : 0) : 0;
+    const sub = d ? HARGA[d] + (form.elements["garansi"].checked ? GARANSI[d] : 0) + (kadoAktif() ? HARGA_KADO : 0) + (kirimAktif() ? HARGA_KIRIM : 0) : 0;
     const hematDiskon = sub ? Math.max(0, Math.min(Math.round(sub * promo.nilai / 100), sub - (promo.minimal || 10000))) : 0;
     let html = "";
     if (bisaNaik) {
@@ -1730,7 +1759,7 @@ src="https://www.facebook.com/tr?id=1655358052252483&ev=PageView&noscript=1"
     if (promo && promo.tipe === "hadiah" && !hadiahBox.contains(document.activeElement)) renderHadiah();
     if (!d) { el.textContent = "Pilih durasi dulu"; el.classList.add("kosong"); wasRow.hidden = true; naik.hidden = true; return; }
     document.getElementById("hargaGaransi").textContent = "+Rp" + GARANSI[d].toLocaleString("id-ID");
-    const sub = HARGA[d] + (form.elements["garansi"].checked ? GARANSI[d] : 0) + (kadoAktif() ? HARGA_KADO : 0);
+    const sub = HARGA[d] + (form.elements["garansi"].checked ? GARANSI[d] : 0) + (kadoAktif() ? HARGA_KADO : 0) + (kirimAktif() ? HARGA_KIRIM : 0);
     const pot = hitungPotongan(sub, d);
     el.classList.remove("kosong");
     el.textContent = sub - pot === 0 ? "Gratis" : rp(sub - pot);
@@ -1768,7 +1797,7 @@ src="https://www.facebook.com/tr?id=1655358052252483&ev=PageView&noscript=1"
       const res = await fetch(WEBHOOK_URL, {
         method: "POST",
         headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify({ aksi: "cek_promo", kode: kode, durasi: d, garansi: form.elements["garansi"].checked ? "Ya" : "Tidak", kado: kadoAktif() ? "Ya" : "Tidak", email: (form.elements["email"].value || "").trim() })
+        body: JSON.stringify({ aksi: "cek_promo", kode: kode, durasi: d, garansi: form.elements["garansi"].checked ? "Ya" : "Tidak", kado: kadoAktif() ? "Ya" : "Tidak", kirim: kirimAktif() ? "Ya" : "Tidak", email: (form.elements["email"].value || "").trim() })
       });
       const r = await res.json();
       if (r && r.status === "ok") {
@@ -1802,8 +1831,33 @@ src="https://www.facebook.com/tr?id=1655358052252483&ev=PageView&noscript=1"
     document.getElementById("wrapPesanKado").hidden = !on;
     form.elements["pesan_kado"].disabled = !on;
     document.getElementById("kadoBox").classList.toggle("on", on);
+    document.getElementById("kirimBox").hidden = !on;
+    aturKirim();
     updateTotal();
   });
+  // Kirim ke penerima tepat waktu (hanya kalau halaman kado dipilih)
+  const kirimCek = document.getElementById("kirimCek");
+  function aturKirim() {
+    const on = kirimAktif();
+    document.getElementById("kirimIsi").hidden = !on;
+    document.getElementById("kirimBox").classList.toggle("on", on);
+    ["kirimWaktu", "kirimEmail"].forEach((id) => { const i = document.getElementById(id); i.disabled = !on; i.required = on; });
+    const w = document.getElementById("kirimWaktu");
+    const iso = (t) => { const d = new Date(t + 7 * 3600e3); return d.toISOString().slice(0, 16); };   // waktu WIB untuk input
+    w.min = iso(Date.now() + 30 * 60e3); w.max = iso(Date.now() + 60 * 864e5);
+  }
+  kirimCek.addEventListener("change", () => { aturKirim(); updateTotal(); });
+  window.cekKirim = () => {
+    if (!kirimAktif()) return "";
+    const w = document.getElementById("kirimWaktu").value, em = document.getElementById("kirimEmail").value.trim();
+    if (!w) return "Pilih tanggal dan jam kirim untuk kadonya.";
+    const t = new Date(w + ":00+07:00").getTime();
+    if (!(t >= Date.now() + 25 * 60e3)) return "Waktu kirim minimal 30 menit dari sekarang.";
+    if (t > Date.now() + 60 * 864e5) return "Waktu kirim maksimal 60 hari dari sekarang.";
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)) return "Email penerima belum benar.";
+    if (em.toLowerCase() === String(form.elements["email"].value || "").trim().toLowerCase()) return "Email penerima sama dengan emailmu. Isi email orang yang akan menerima kadonya.";
+    return "";
+  };
   // Tambahan bait ketiga (3 menit)
   const bump3 = document.getElementById("bump3");
   bump3.addEventListener("change", () => {
@@ -2301,6 +2355,9 @@ src="https://www.facebook.com/tr?id=1655358052252483&ev=PageView&noscript=1"
 
     // Validasi: pastikan semua field wajib terisi, termasuk dropdown dan pilihan radio.
     if (!semuaValid()) return;
+    const salahKirim = window.cekKirim ? window.cekKirim() : "";
+    document.getElementById("kirimMsg").textContent = salahKirim;
+    if (salahKirim) { document.getElementById("kirimBox").scrollIntoView({ behavior: "smooth", block: "center" }); msg.textContent = salahKirim; return; }
     if (!form.checkValidity()) {
       form.reportValidity();
       msg.textContent = "Mohon lengkapi kolom yang bertanda *.";
@@ -2443,11 +2500,16 @@ src="https://www.facebook.com/tr?id=1655358052252483&ev=PageView&noscript=1"
         } else {
           const namaLagu = String(data.nama_penerima || "").replace(/\(.*?\)/g, "").trim() || "dia";
           const totalTeks = (document.getElementById("totalHarga").textContent || "").trim();
-          payBtn.textContent = "Jadikan lagu untuk " + namaLagu + " \u2192";
-          const ps = document.getElementById("paySub");
-          ps.textContent = "Langkah terakhir: bayar " + (/^Rp/.test(totalTeks) ? totalTeks : "sesuai total") + ", lalu lagunya langsung kami buat.";
-          ps.hidden = false;
+          payBtn.textContent = "Jadikan lagu untuk " + namaLagu + " \u2192" + (/^Rp/.test(totalTeks) ? " " + totalTeks.replace(/\s+/g, "") : "");
+          document.getElementById("paySub").hidden = true;
           isiYakinPopup(data, namaLagu);
+          // Popup ringkas: judul, ajakan baca lirik, dan satu kalimat yang menyentuh.
+          document.querySelector("#confirmOverlay h3").textContent = "Lirik untuk " + namaLagu + " sudah jadi";
+          document.getElementById("lyricIntro").textContent = "Baca dulu. Kalau ada yang kurang pas, ubah langsung di sini.";
+          const byg = document.getElementById("bayangkan");
+          byg.textContent = "Bayangkan wajah " + namaLagu + " saat lagu ini diputar untuk pertama kali.";
+          byg.hidden = false;
+          document.getElementById("confirmOverlay").classList.add("ringkas");
           if (window.luAlasanSiap) window.luAlasanSiap(url);
         }
         if (gratis) document.getElementById("paySub").hidden = true;
@@ -2635,7 +2697,7 @@ src="https://www.facebook.com/tr?id=1655358052252483&ev=PageView&noscript=1"
           const info = (t) => { el("cupInfo").textContent = t; tampil("cupInfo"); };
           el("cupJudul").textContent = "Dengar sekilas lagumu untuk " + nm;
           el("cupTungguT").textContent = "Lagu untuk " + nm + " sedang dinyanyikan\u2026";
-          el("cupLabel").textContent = "Cuplikan reff \u00b7 untuk " + nm;
+          el("cupLabel").textContent = "Dengar sekilas \u00b7 untuk " + nm;
           tampil("cupAwal");
           card.hidden = false;
           const kunciEl = el("lirikKunci");
@@ -2767,31 +2829,46 @@ src="https://www.facebook.com/tr?id=1655358052252483&ev=PageView&noscript=1"
     const c = document.getElementById("ctohPopup");
     if (c && !c.hidden) { c.scrollIntoView({ block: "center" }); c.click(); }
   }
+  function dengarSekilas() {
+    tutup();
+    const card = document.getElementById("cupCard");
+    if (!card || card.hidden) return;
+    card.scrollIntoView({ block: "center" });
+    if (!document.getElementById("cupAwal").hidden) document.getElementById("cupMulai").click();
+    else if (!document.getElementById("cupPutar").hidden) document.getElementById("cupPlay").click();
+  }
   function tampilBalas(kode) {
     tanya.hidden = true; balas.hidden = false; balas.textContent = "";
     const p = (t) => balas.appendChild(el("p", "", t));
-    const contoh = () => { const c = document.getElementById("ctohPopup"); if (c && !c.hidden) balas.appendChild(tombol("Dengar contoh lagu", dengarContoh, true)); };
+    // Info simpan lirik baru diberi tahu di sini (setelah memilih alasan), supaya tidak memancing penundaan di popup.
+    const simpan = () => {
+      const sk = (document.getElementById("simpanKecil").textContent || "").trim();
+      p("\uD83D\uDC9B " + (sk ? "Liriknya " + sk.charAt(0).toLowerCase() + sk.slice(1) + ". " : "Liriknya kami simpan sampai besok. ") + "Link pembayarannya juga sudah kami kirim ke emailmu.");
+    };
+    const adaCup = () => { const c = document.getElementById("cupCard"); return c && !c.hidden; };
+    const sekilas = () => { if (adaCup()) balas.appendChild(tombol("Dengar sekilas lagumu", dengarSekilas, true)); };
     const kembali = () => balas.appendChild(tombol("Kembali ke pembayaran", tutup, false));
     if (kode === "harga") {
-      p("Terima kasih sudah memberi tahu. Lagu ini dibuat khusus dari nama dan ceritamu, bukan lagu template. Kamu bisa mendengar contoh lagunya dulu, lalu kembali untuk membayar.");
-      contoh(); kembali();
+      p("Terima kasih sudah memberi tahu. Lagu ini dibuat khusus dari nama dan ceritamu, bukan lagu template." + (adaCup() ? " Kamu bisa dengar sekilas lagumu dulu, lalu kembali untuk membayar." : ""));
+      simpan(); sekilas(); kembali();
     } else if (kode === "ubah") {
       p("Lirik bisa kamu ubah langsung di kotak lirik. Ubah bagian yang kurang pas, lalu lanjut ke pembayaran.");
-      balas.appendChild(tombol("Ubah liriknya", () => { tutup(); const t = document.getElementById("lyricPreview"); if (t) { t.scrollIntoView({ block: "center" }); t.focus(); } }, false));
+      simpan();
+      balas.appendChild(tombol("Ubah liriknya", () => { tutup(); const t = document.getElementById("lyricPreview"); if (t) { if (t.readOnly) document.getElementById("bukaKunci").click(); t.scrollIntoView({ block: "center" }); t.focus(); } }, false));
     } else if (kode === "ragu") {
-      p("Wajar kalau ingin yakin dulu. Dengarkan contoh lagunya di bawah, ya. Lagu untukmu dibuat dari ceritamu sendiri.");
-      contoh(); kembali();
+      p("Wajar kalau ingin yakin dulu." + (adaCup() ? " Dengar sekilas lagumu, dinyanyikan dari ceritamu sendiri." : " Lagu untukmu dibuat dari ceritamu sendiri."));
+      simpan(); sekilas(); kembali();
     } else if (kode === "nanti") {
-      const sk = (document.getElementById("simpanKecil").textContent || "").trim();
-      p("Tidak apa-apa. " + (sk ? sk + ". " : "") + "Link pembayarannya juga sudah kami kirim ke emailmu.");
-      kembali();
+      p("Tidak apa-apa.");
+      simpan(); kembali();
     } else {
       p("Ceritakan singkat, apa yang membuatmu belum lanjut?");
       const ta = el("textarea"); ta.maxLength = 200; ta.setAttribute("aria-label", "Alasan belum lanjut"); balas.appendChild(ta);
       balas.appendChild(tombol("Kirim", () => {
         kirim("lain", ta.value);
         balas.textContent = "";
-        const t = el("p", "", "Terima kasih, masukanmu sangat membantu."); balas.appendChild(t);
+        p("Terima kasih, masukanmu sangat membantu.");
+        simpan();
         balas.appendChild(tombol("Kembali ke pembayaran", tutup, false));
       }, false));
     }
