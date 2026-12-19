@@ -538,6 +538,10 @@
   .cup-lirik { font-family: "Newsreader", serif; font-style: italic; font-size: 17px; line-height: 1.55; margin: 12px 0 6px; }
   .cup-lirik span { display: block; color: #7F8A78; transition: color .3s; }
   .cup-lirik span.on { color: #F4E6C4; }
+  .cup-kata { font-family: "Newsreader", serif; font-style: italic; font-size: 17px; line-height: 1.5; color: #F4E6C4; margin: 14px 0 2px; transition: opacity .5s; }
+  .cup-kata.ganti { opacity: 0; }
+  @keyframes payDenyut { 0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(232,201,122,.55); } 50% { transform: scale(1.035); box-shadow: 0 0 0 10px rgba(232,201,122,0); } }
+  .pay-denyut { animation: payDenyut 1.3s ease-in-out 2; }
   .cup-info { font-size: 13.5px; color: #D8CDB4; margin: 0; line-height: 1.5; }
   .selamat-card { padding: 34px 26px; }
   .sl-ic { font-size: 44px; line-height: 1; }
@@ -1369,8 +1373,7 @@ src="https://www.facebook.com/tr?id=1655358052252483&ev=PageView&noscript=1"
         <div id="cupPutar" hidden>
           <div class="cup-play"><button type="button" id="cupPlay" aria-label="Putar cuplikan">&#9654;</button>
             <div style="flex:1;min-width:0"><b id="cupLabel">Cuplikan reff</b><div class="cup-prog"><i id="cupProg"></i></div></div></div>
-          <div class="cup-lirik" id="cupLirik"></div>
-          <small class="cup-note">Suka? Lagu ini dan versi bonusnya langsung kami kirim setelah bayar.</small>
+          <p class="cup-kata" id="cupKata"></p>
         </div>
         <p class="cup-info" id="cupInfo" hidden></p>
       </div>
@@ -2709,18 +2712,28 @@ src="https://www.facebook.com/tr?id=1655358052252483&ev=PageView&noscript=1"
             try { if (aud && audJalan) { aud.pause(); aud.currentTime = 0; } } catch (e) {}
             src = null; audJalan = false; cancelAnimationFrame(raf); el("cupPlay").innerHTML = "&#9654;";
           }
+          // Kalimat di kartu cuplikan: satu saat diputar, satu lagi begitu cuplikan selesai (tombol bayar berdenyut pelan).
+          const KATA_PUTAR = "Yang selama ini sulit kamu ucapkan, sekarang dinyanyikan untuk " + nm + ".";
+          const KATA_SELESAI = "Itu baru sebagian. Lagu lengkapnya siap untuk " + nm + ", tinggal satu langkah lagi.";
+          function gantiKata(t) {
+            const k = el("cupKata"); if (k.textContent === t) return;
+            k.classList.add("ganti");
+            setTimeout(() => { k.textContent = t; k.classList.remove("ganti"); }, 350);
+          }
+          function selesaiDengar() {
+            gantiKata(KATA_SELESAI);
+            const b = document.getElementById("payNowBtn");
+            if (b) { b.classList.remove("pay-denyut"); void b.offsetWidth; b.classList.add("pay-denyut"); }
+          }
           function putarBiasa() {
             if (audJalan) { berhenti(); return; }
             audJalan = true; aud.currentTime = 0; aud.volume = 1;
             const p = aud.play(); if (p && p.catch) p.catch(() => berhenti());
             el("cupPlay").innerHTML = "&#10074;&#10074;";
-            aud.onended = () => { berhenti(); el("cupProg").style.width = "100%"; };
-            const baris = el("cupLirik").children, waktu = [].map.call(baris, (b) => Number(b.dataset.t));
+            aud.onended = () => { berhenti(); el("cupProg").style.width = "100%"; selesaiDengar(); };
             const jalan = () => {
               const dur = isFinite(aud.duration) && aud.duration > 0 ? aud.duration : 12, t = aud.currentTime;
               el("cupProg").style.width = Math.min(100, t / dur * 100) + "%";
-              let aktif = -1; waktu.forEach((w, i) => { if (t >= w) aktif = i; });
-              [].forEach.call(baris, (b, i) => b.classList.toggle("on", i === aktif));
               if (audJalan) raf = requestAnimationFrame(jalan);
             };
             jalan();
@@ -2736,13 +2749,10 @@ src="https://www.facebook.com/tr?id=1655358052252483&ev=PageView&noscript=1"
             gain.gain.setValueAtTime(0, t0); gain.gain.linearRampToValueAtTime(1, t0 + 0.4);
             gain.gain.setValueAtTime(1, t0 + Math.max(0.5, dur - 2)); gain.gain.linearRampToValueAtTime(0, t0 + dur);
             src.start(); mulaiAt = t0; el("cupPlay").innerHTML = "&#10074;&#10074;";
-            src.onended = () => { if (src) berhenti(); el("cupProg").style.width = "100%"; };
-            const baris = el("cupLirik").children, waktu = [].map.call(baris, (b) => Number(b.dataset.t));
+            src.onended = () => { const habis = !!src; if (src) berhenti(); el("cupProg").style.width = "100%"; if (habis) selesaiDengar(); };
             const jalan = () => {
               const t = ctx.currentTime - mulaiAt;
               el("cupProg").style.width = Math.min(100, t / dur * 100) + "%";
-              let aktif = -1; waktu.forEach((w, i) => { if (t >= w) aktif = i; });
-              [].forEach.call(baris, (b, i) => b.classList.toggle("on", i === aktif));
               if (src) raf = requestAnimationFrame(jalan);
             };
             jalan();
@@ -2765,8 +2775,7 @@ src="https://www.facebook.com/tr?id=1655358052252483&ev=PageView&noscript=1"
               aud = new Audio(URL.createObjectURL(new Blob([arr], { type: j.mime || "audio/mpeg" })));
               aud.preload = "auto";
             }
-            const box = el("cupLirik"); box.textContent = "";
-            (j.baris || []).forEach((b) => { const sp = document.createElement("span"); sp.textContent = b.teks; sp.dataset.t = b.t; box.appendChild(sp); });
+            el("cupKata").textContent = KATA_PUTAR;
             tampil("cupPutar");
           }
           const PESAN = {
