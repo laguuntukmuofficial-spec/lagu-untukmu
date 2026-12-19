@@ -1363,7 +1363,7 @@ src="https://www.facebook.com/tr?id=1655358052252483&ev=PageView&noscript=1"
           <p class="cup-t" id="cupTungguT"></p>
           <small id="cupTungguS">Menyusun melodi</small>
           <div class="cup-bar"><i id="cupBar"></i></div>
-          <small class="cup-note">Sambil menunggu, kamu tetap bisa membaca lirik atau langsung bayar.</small>
+          <small class="cup-note">Biasanya 2&ndash;3 menit. Biarkan halaman ini tetap terbuka; sambil menunggu, kamu tetap bisa membaca lirik atau langsung bayar.</small>
         </div>
         <div id="cupPutar" hidden>
           <div class="cup-play"><button type="button" id="cupPlay" aria-label="Putar cuplikan">&#9654;</button>
@@ -2701,7 +2701,7 @@ src="https://www.facebook.com/tr?id=1655358052252483&ev=PageView&noscript=1"
           tampil("cupAwal");
           card.hidden = false;
           const kunciEl = el("lirikKunci");
-          let sudahDibuat = false, ctx = null, buffer = null, src = null, gain = null, mulaiAt = 0, raf = 0;
+          let sudahDibuat = false, ctx = null, buffer = null, src = null, gain = null, mulaiAt = 0, raf = 0, aud = null, audJalan = false;
           const kunci = (ya) => { lyricBox.readOnly = ya; kunciEl.hidden = !ya; };
           el("bukaKunci").onclick = () => {
             kunci(false); berhenti();
@@ -2710,9 +2710,27 @@ src="https://www.facebook.com/tr?id=1655358052252483&ev=PageView&noscript=1"
           };
           function berhenti() {
             try { if (src) src.stop(); } catch (e) {}
-            src = null; cancelAnimationFrame(raf); el("cupPlay").innerHTML = "&#9654;";
+            try { if (aud && audJalan) { aud.pause(); aud.currentTime = 0; } } catch (e) {}
+            src = null; audJalan = false; cancelAnimationFrame(raf); el("cupPlay").innerHTML = "&#9654;";
+          }
+          function putarBiasa() {
+            if (audJalan) { berhenti(); return; }
+            audJalan = true; aud.currentTime = 0; aud.volume = 1;
+            const p = aud.play(); if (p && p.catch) p.catch(() => berhenti());
+            el("cupPlay").innerHTML = "&#10074;&#10074;";
+            aud.onended = () => { berhenti(); el("cupProg").style.width = "100%"; };
+            const baris = el("cupLirik").children, waktu = [].map.call(baris, (b) => Number(b.dataset.t));
+            const jalan = () => {
+              const dur = isFinite(aud.duration) && aud.duration > 0 ? aud.duration : 12, t = aud.currentTime;
+              el("cupProg").style.width = Math.min(100, t / dur * 100) + "%";
+              let aktif = -1; waktu.forEach((w, i) => { if (t >= w) aktif = i; });
+              [].forEach.call(baris, (b, i) => b.classList.toggle("on", i === aktif));
+              if (audJalan) raf = requestAnimationFrame(jalan);
+            };
+            jalan();
           }
           function putar() {
+            if (aud && !buffer) { putarBiasa(); return; }
             if (src) { berhenti(); return; }
             if (!ctx || !buffer) return;
             if (ctx.state === "suspended") ctx.resume();
@@ -2739,7 +2757,18 @@ src="https://www.facebook.com/tr?id=1655358052252483&ev=PageView&noscript=1"
             for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
             const AC = window.AudioContext || window.webkitAudioContext;
             ctx = ctx || new AC();
-            buffer = await new Promise((ok, no) => ctx.decodeAudioData(arr.buffer, ok, no));
+            try {
+              if (!ctx) throw new Error("tanpa AudioContext");
+              buffer = await new Promise((ok, no) => {
+                const pr = ctx.decodeAudioData(arr.buffer.slice(0), ok, no);
+                if (pr && pr.catch) pr.catch(no);
+              });
+            } catch (e) {
+              // Cadangan untuk HP yang menolak Web Audio: pemutar audio biasa.
+              buffer = null;
+              aud = new Audio(URL.createObjectURL(new Blob([arr], { type: j.mime || "audio/mpeg" })));
+              aud.preload = "auto";
+            }
             const box = el("cupLirik"); box.textContent = "";
             (j.baris || []).forEach((b) => { const sp = document.createElement("span"); sp.textContent = b.teks; sp.dataset.t = b.t; box.appendChild(sp); });
             tampil("cupPutar");
@@ -2768,25 +2797,28 @@ src="https://www.facebook.com/tr?id=1655358052252483&ev=PageView&noscript=1"
             const t0 = Date.now();
             const tm = setInterval(() => {
               const d = (Date.now() - t0) / 1000;
-              el("cupBar").style.width = Math.min(95, d / 45 * 100) + "%";
-              el("cupTungguS").textContent = tahap[Math.min(3, Math.floor(d / 11))] + (d < 40 ? " \u00b7 sekitar " + Math.max(5, Math.round(45 - d)) + " detik lagi" : "");
+              el("cupBar").style.width = Math.min(96, d / 170 * 100) + "%";
+              const sisa = Math.round(170 - d);
+              el("cupTungguS").textContent = tahap[Math.min(3, Math.floor(d / 42))] +
+                (sisa > 60 ? " \u00b7 sekitar " + Math.ceil(sisa / 60) + " menit lagi" : sisa > 10 ? " \u00b7 kurang dari 1 menit lagi" : " \u00b7 sebentar lagi");
             }, 500);
             const minta = async () => {
-              const henti = new AbortController(); const bt = setTimeout(() => henti.abort(), 150000);
+              const henti = new AbortController(); const bt = setTimeout(() => henti.abort(), 330000);
               try {
                 const r = await fetch(WEBHOOK_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" },
                   body: JSON.stringify({ aksi: "cuplikan", invoice_url: url, lirik: baru }), signal: henti.signal });
                 return r.ok ? await r.json() : null;
               } finally { clearTimeout(bt); }
             };
+            // Lagu dibuat sekitar 2-3 menit. Kalau koneksi terputus atau masih diproses, tanya ulang (sampai 8 menit).
             let j = null;
-            try {
-              for (let coba = 0; coba < 12; coba++) {
-                j = await minta();
-                if (!j || j.status !== "proses") break;
-                await new Promise((ok) => setTimeout(ok, 10000));
-              }
-            } catch (e) { j = null; }
+            while (Date.now() - t0 < 480000) {
+              try { j = await minta(); } catch (e) { j = { status: "proses" }; }
+              if (!j) j = { status: "proses" };
+              if (j.status !== "proses") break;
+              await new Promise((ok) => setTimeout(ok, 8000));
+            }
+            if (j && j.status === "proses") j = { status: "gagal" };
             clearInterval(tm);
             if (j && j.status === "ok" && j.audio) {
               try { await siapkanAudio(j); return; } catch (e) { j = { status: "gagal" }; }
