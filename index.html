@@ -1351,12 +1351,13 @@ src="https://www.facebook.com/tr?id=1655358052252483&ev=PageView&noscript=1"
         <button type="button" class="lb-btn" id="resetBesar">&#8635; Kembalikan lirik asli</button></div>
       <button type="button" class="btn-ghost btn-reset" id="resetLyric" hidden>Kembalikan lirik asli</button>
       <div class="lirik-undo" id="lirikUndo" hidden><span>&#10003; Lirik dikembalikan ke aslinya.</span> <button type="button" id="undoLyric">Batalkan</button></div>
-      <div class="lirik-kunci" id="lirikKunci" hidden>&#128274; Lirik dikunci untuk lagumu. <button type="button" id="bukaKunci">Buka kunci dan ubah lirik</button></div>
+      <div class="lirik-kunci" id="lirikKunci" hidden>&#128274; Lirik terkunci, lagumu dibuat dari lirik ini.</div>
       <p class="form-msg" id="lyricMsg"></p>
       <div class="cup" id="cupCard" hidden>
         <div id="cupAwal">
           <div class="cup-head"><span class="cup-ic" aria-hidden="true">&#127911;</span><div><b id="cupJudul">Dengar sekilas lagumu</b></div></div>
           <button type="button" class="btn-ghost cup-btn" id="cupMulai">Lirik sudah pas, dengar sekilas</button>
+          <small class="cup-note">Pastikan nama dan liriknya sudah benar. Setelah ini lirik dikunci, dan lagu yang kamu terima sama dengan yang kamu dengar.</small>
         </div>
         <div id="cupTunggu" hidden>
           <div class="cup-eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
@@ -1369,7 +1370,7 @@ src="https://www.facebook.com/tr?id=1655358052252483&ev=PageView&noscript=1"
           <div class="cup-play"><button type="button" id="cupPlay" aria-label="Putar cuplikan">&#9654;</button>
             <div style="flex:1;min-width:0"><b id="cupLabel">Cuplikan reff</b><div class="cup-prog"><i id="cupProg"></i></div></div></div>
           <div class="cup-lirik" id="cupLirik"></div>
-          <small class="cup-note">Suka? Lagu lengkap dan versi bonus langsung kami kirim setelah bayar.</small>
+          <small class="cup-note">Suka? Lagu ini dan versi bonusnya langsung kami kirim setelah bayar.</small>
         </div>
         <p class="cup-info" id="cupInfo" hidden></p>
       </div>
@@ -2656,7 +2657,7 @@ src="https://www.facebook.com/tr?id=1655358052252483&ev=PageView&noscript=1"
           try {
             if (diubah) {
               const rj = await kirim({ aksi: "update_lirik", invoice_url: url, lirik: baru });
-              if (rj && rj.status === "error") throw new Error("server error");
+              if (rj && rj.status === "error") { const eS = new Error("server error"); eS.pesan = rj.pesan; throw eS; }
             }
             if (gratis) {
               const rk = await kirim({ aksi: "konfirmasi_gratis", invoice_url: url });
@@ -2703,11 +2704,6 @@ src="https://www.facebook.com/tr?id=1655358052252483&ev=PageView&noscript=1"
           const kunciEl = el("lirikKunci");
           let sudahDibuat = false, ctx = null, buffer = null, src = null, gain = null, mulaiAt = 0, raf = 0, aud = null, audJalan = false;
           const kunci = (ya) => { lyricBox.readOnly = ya; kunciEl.hidden = !ya; };
-          el("bukaKunci").onclick = () => {
-            kunci(false); berhenti();
-            info("Liriknya bisa kamu ubah lagi. Lagu lengkap akan dibuat dari lirik terbaru setelah bayar.");
-            lyricBox.focus();
-          };
           function berhenti() {
             try { if (src) src.stop(); } catch (e) {}
             try { if (aud && audJalan) { aud.pause(); aud.currentTime = 0; } } catch (e) {}
@@ -2883,10 +2879,13 @@ src="https://www.facebook.com/tr?id=1655358052252483&ev=PageView&noscript=1"
     if (kode === "harga") {
       p("Terima kasih sudah memberi tahu. Lagu ini dibuat khusus dari nama dan ceritamu, bukan lagu template." + (adaCup() ? " Kamu bisa dengar sekilas lagumu dulu, lalu kembali untuk membayar." : ""));
       simpan(); sekilas(); kembali();
+    } else if (kode === "ubah" && (document.getElementById("lyricPreview") || {}).readOnly) {
+      p("Liriknya sudah dikunci karena kamu sudah mendengar cuplikannya, supaya lagu yang kamu terima sama persis dengan yang kamu dengar.");
+      simpan(); kembali();
     } else if (kode === "ubah") {
       p("Lirik bisa kamu ubah langsung di kotak lirik. Ubah bagian yang kurang pas, lalu lanjut ke pembayaran.");
       simpan();
-      balas.appendChild(tombol("Ubah liriknya", () => { tutup(); const t = document.getElementById("lyricPreview"); if (t) { if (t.readOnly) document.getElementById("bukaKunci").click(); t.scrollIntoView({ block: "center" }); t.focus(); } }, false));
+      balas.appendChild(tombol("Ubah liriknya", () => { tutup(); const t = document.getElementById("lyricPreview"); if (t) { t.scrollIntoView({ block: "center" }); if (!t.readOnly) t.focus(); } }, false));
     } else if (kode === "ragu") {
       p("Wajar kalau ingin yakin dulu." + (adaCup() ? " Dengar sekilas lagumu, dinyanyikan dari ceritamu sendiri." : " Lagu untukmu dibuat dari ceritamu sendiri."));
       simpan(); sekilas(); kembali();
