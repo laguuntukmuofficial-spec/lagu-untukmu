@@ -1379,6 +1379,7 @@ src="https://www.facebook.com/tr?id=1655358052252483&ev=PageView&noscript=1"
         </div>
         <p class="cup-info" id="cupInfo" hidden></p>
       </div>
+      <button type="button" class="ctoh" id="ctohPopup" hidden><span class="ctoh-ic" id="ctohIc" aria-hidden="true">&#9654;</span><span><span class="ctoh-t" id="ctohT">Dengar contoh gaya ini</span><span class="ctoh-s">20 detik &middot; contoh lagu kami dengan gaya yang sama, bukan lagumu</span></span></button>
     </div>
     <p id="confirmEmailP">Link untuk melanjutkan juga kami kirim ke <span class="email-hl" id="confirmEmail"></span>. Jika tidak ada di kotak masuk, cek folder Spam atau Junk.</p>
     <div class="gratis-note" id="gratisNote" hidden><b>Lagu ini gratis dari kode <span id="gratisKode"></span>.</b> Tidak ada pembayaran. Lagu langsung kami buat setelah Anda menekan tombol di bawah.</div>
@@ -1395,15 +1396,14 @@ src="https://www.facebook.com/tr?id=1655358052252483&ev=PageView&noscript=1"
       <div class="urg-m" id="urgMomen" hidden></div>
     </div>
     <p class="bayangkan" id="bayangkan" hidden></p>
+    <div class="ulasan-mini" id="ulasanMini" hidden></div>
     <div class="paybar" id="paybar">
       <p class="pay-sub" id="paySub" hidden></p>
       <a class="btn" id="payNowBtn" href="#">Lanjut ke pembayaran</a>
       <p class="simpan-kecil" id="simpanKecil" hidden></p>
       <button type="button" class="alasan-link" id="alasanLink" hidden>Belum siap bayar sekarang?</button>
     </div>
-    <button type="button" class="ctoh" id="ctohPopup" hidden><span class="ctoh-ic" id="ctohIc" aria-hidden="true">&#9654;</span><span><span class="ctoh-t" id="ctohT">Dengar contoh gaya ini</span><span class="ctoh-s">15 detik &middot; begini kira-kira liriknya dinyanyikan</span></span></button>
     <p class="yakin" id="payYakin" hidden>Jadi dalam hitungan menit &middot; 2 versi melodi &middot; simpan selamanya</p>
-    <div class="ulasan-mini" id="ulasanMini" hidden></div>
     <p class="small" style="margin-top:14px;">Setelah lagu dibuat, perubahan hanya bisa dilakukan jika Anda menambahkan garansi revisi saat memesan.</p>
   </div>
 </div>
@@ -2121,6 +2121,18 @@ src="https://www.facebook.com/tr?id=1655358052252483&ev=PageView&noscript=1"
   // Gaya musik + tombol "Dengar" dari contoh lagu di halaman (15 detik pertama)
   const CONTOH_GAYA = { "Pop balada": "pop-balada", "Pop ceria": "pop-ceria", "Pop dangdut": "pop-dangdut", "Akustik": "akustik",
     "Indie": "indie", "R&B": "rnb", "Jazz slow": "jazz-slow", "Jazz ceria": "jazz-ceria", "Reggae": "reggae", "Koplo reggae": "koplo-reggae", "Band rock": "band-rock", "Lullaby": "lullaby" };
+  // Detik mulai contoh (bagian vokal/reff, bukan intro). Ubah angkanya kalau terdengar kurang pas.
+  const CONTOH_MULAI = { "pop-balada": 31, "pop-ceria": 7, "pop-dangdut": 8, "akustik": 31, "indie": 12, "rnb": 17,
+    "jazz-slow": 14, "jazz-ceria": 8, "reggae": 2, "koplo-reggae": 0, "band-rock": 27, "lullaby": 11 };
+  const CONTOH_DETIK = 20;
+  function putarContoh(gaya) {
+    const f = CONTOH_GAYA[gaya], m = CONTOH_MULAI[f] || 0;
+    contoh.src = "samples/" + f + ".mp3#t=" + m;
+    const mulai = () => { try { if (Math.abs(contoh.currentTime - m) > 1) contoh.currentTime = Math.min(m, Math.max(0, (contoh.duration || m) - CONTOH_DETIK)); } catch (e) {} };
+    contoh.addEventListener("loadedmetadata", mulai, { once: true });
+    contoh.play().catch(() => {});
+    contohTimer = setTimeout(hentikanContoh, CONTOH_DETIK * 1000);
+  }
   const contoh = new Audio(); contoh.preload = "none";
   let contohTimer = null, contohBtn = null;
   function hentikanContoh() {
@@ -2199,14 +2211,21 @@ src="https://www.facebook.com/tr?id=1655358052252483&ev=PageView&noscript=1"
         cb.addEventListener("click", () => {
           if (contohBtn === cb) { hentikanContoh(); return; }
           hentikanContoh();
-          contoh.src = "samples/" + CONTOH_GAYA[cb.dataset.gaya] + ".mp3";
-          contoh.play().catch(() => {});
+          putarContoh(cb.dataset.gaya);
           contohBtn = cb; document.getElementById("ctohIc").innerHTML = "&#9632;";
-          contohTimer = setTimeout(hentikanContoh, 15000);
         });
       }
       cb.dataset.gaya = data.gaya;
-    } else cb.hidden = true;
+      // Tampil hanya kalau dengar sekilas tidak tersedia (kuota penuh, nonaktif, atau kartu hanya berisi info).
+      const kartu = document.getElementById("cupCard"), info = document.getElementById("cupInfo");
+      const sinkron = () => { cb.hidden = !kartu.hidden && info.hidden; };
+      if (!cb.dataset.amati) {
+        cb.dataset.amati = "1";
+        const mo = new MutationObserver(() => { if (cb.dataset.gaya) sinkron(); });
+        mo.observe(kartu, { attributes: true, attributeFilter: ["hidden"], subtree: true });
+      }
+      sinkron();
+    } else { cb.hidden = true; delete cb.dataset.gaya; }
     document.getElementById("payYakin").hidden = false;
     // Satu ulasan asli (bintang 4-5, diizinkan tampil). Tidak ada ulasan = tidak ditampilkan.
     const u = window.__ulasanPilihan, um2 = document.getElementById("ulasanMini");
@@ -2236,10 +2255,8 @@ src="https://www.facebook.com/tr?id=1655358052252483&ev=PageView&noscript=1"
           if (contohBtn === d) { hentikanContoh(); return; }
           hentikanContoh();
           const cerita = document.getElementById("storyAudio"); if (cerita) cerita.pause();
-          contoh.src = "samples/" + CONTOH_GAYA[o.value] + ".mp3";
-          contoh.play().catch(() => {});
+          putarContoh(o.value);
           contohBtn = d; d.textContent = "■ Berhenti"; d.classList.add("main");
-          contohTimer = setTimeout(hentikanContoh, 15000);
         });
         row.appendChild(d);
       }
@@ -2624,6 +2641,11 @@ src="https://www.facebook.com/tr?id=1655358052252483&ev=PageView&noscript=1"
           if (!gratis && !tertunda && !klikTercatat) {
             klikTercatat = true;
             try { navigator.sendBeacon(WEBHOOK_URL, new Blob([JSON.stringify({ aksi: "klik_bayar", invoice_url: url })], { type: "text/plain;charset=utf-8" })); } catch (e) {}
+            // Sinyal untuk Meta: orang ini berniat bayar (dipakai untuk optimasi iklan ke pembeli, bukan pengisi form).
+            try {
+              const nilai = Number(String(document.getElementById("totalHarga").textContent || "").replace(/\D/g, "")) || HARGA[durasiDipilih()] || 0;
+              if (window.fbq) fbq("track", "InitiateCheckout", { value: nilai, currency: "IDR", content_name: "lagu personal" });
+            } catch (e) {}
           }
           const baru = lyricBox.value.trim().replace(/["\u201C\u201D]/g, "'");
           const diubah = !!lirik.trim() && baru !== liriAwal.trim();
