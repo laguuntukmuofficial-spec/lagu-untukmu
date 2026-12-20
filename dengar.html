@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Dengar sekilas | Lagu Untukmu</title>
+<link rel="icon" href="favicon-48.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#0B1812; --panel:#16291F; --line:#24382C; --cream:#F1E9D8; --muted:#A9B5AC; --gold:#E8C97A; --ink:#0B1812; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  [hidden] { display: none !important; }
+  body { background: radial-gradient(ellipse at 50% 0%, #16291F 0%, #0B1812 65%); color: var(--cream); font-family: "Familjen Grotesk", system-ui, sans-serif; font-size: 16px; line-height: 1.6; min-height: 100vh; display: flex; flex-direction: column; }
+  .nav { max-width: 620px; width: 100%; margin: 0 auto; padding: 22px 24px; }
+  .brand { font-family: "Newsreader", serif; font-size: 22px; text-decoration: none; color: inherit; }
+  main { flex: 1; display: flex; justify-content: center; padding: 20px 24px 48px; }
+  .box { max-width: 520px; width: 100%; }
+  .eye { font-size: 13px; letter-spacing: .16em; text-transform: uppercase; color: var(--gold); margin-bottom: 12px; }
+  h1 { font-family: "Newsreader", serif; font-weight: 400; font-style: italic; font-size: clamp(32px, 7vw, 44px); line-height: 1.12; margin-bottom: 22px; }
+  .card { background: #13231A; border: 1px solid #3A3A22; border-radius: 18px; padding: 20px; }
+  .row { display: flex; align-items: center; gap: 16px; }
+  .play { flex: none; width: 60px; height: 60px; border-radius: 50%; border: none; background: var(--gold); color: var(--ink); font-size: 22px; cursor: pointer; display: grid; place-items: center; }
+  .play:disabled { opacity: .5; cursor: default; }
+  .ttl { font-weight: 500; font-size: 15px; }
+  .bar { height: 4px; background: #2A3A2F; border-radius: 4px; margin-top: 10px; overflow: hidden; }
+  .bar i { display: block; height: 100%; width: 0; background: var(--gold); }
+  .kata { font-family: "Newsreader", serif; font-style: italic; font-size: 19px; line-height: 1.5; color: #F4E6C4; margin-top: 18px; transition: opacity .5s; }
+  .kata.ganti { opacity: 0; }
+  .btn { display: block; text-align: center; margin-top: 22px; background: #D6E6B8; color: var(--ink); text-decoration: none; font-weight: 600; padding: 15px 20px; border-radius: 999px; font-size: 16px; }
+  @keyframes denyut { 0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(232,201,122,.55); } 50% { transform: scale(1.03); box-shadow: 0 0 0 10px rgba(232,201,122,0); } }
+  .btn.denyut { animation: denyut 1.3s ease-in-out 2; }
+  .muted { color: var(--muted); font-size: 14px; margin-top: 14px; }
+  .kecil { color: #7F8A78; font-size: 12px; margin-top: 26px; text-align: center; }
+  .tunggu { color: var(--muted); }
+  .putar { display: inline-block; width: 18px; height: 18px; border: 2px solid var(--gold); border-top-color: transparent; border-radius: 50%; animation: p 0.9s linear infinite; vertical-align: -3px; margin-right: 8px; }
+  @keyframes p { to { transform: rotate(360deg); } }
+</style>
+</head>
+<body>
+<header class="nav"><a class="brand" href="/">lagu untukmu.</a></header>
+<main><div class="box">
+
+  <div id="muat" class="tunggu"><span class="putar"></span>Menyiapkan cuplikan lagumu…</div>
+
+  <div id="siap" hidden>
+    <div class="eye">Dengar sekilas</div>
+    <h1 id="judul">Lagu untukmu</h1>
+    <div class="card">
+      <div class="row">
+        <button class="play" id="play" type="button" aria-label="Putar cuplikan">&#9654;</button>
+        <div style="flex:1">
+          <div class="ttl" id="ttl">Cuplikan lagu</div>
+          <div class="bar"><i id="prog"></i></div>
+        </div>
+      </div>
+      <p class="kata" id="kata"></p>
+    </div>
+    <a class="btn" id="bayar" href="#" hidden></a>
+    <p class="muted" id="info" hidden></p>
+    <p class="kecil">Cuplikan diambil dari lagu yang sama persis dengan yang akan kamu terima. Lagu dibuat dengan bantuan AI.</p>
+  </div>
+
+  <div id="gagal" hidden>
+    <div class="eye">Dengar sekilas</div>
+    <h1>Cuplikan belum bisa diputar</h1>
+    <p class="tunggu" id="gagalTeks">Link ini tidak lagi berlaku atau cuplikannya tidak tersedia. Cek email terbaru dari kami untuk melanjutkan pesananmu.</p>
+    <a class="btn" href="/">Ke laguuntukmu.com</a>
+  </div>
+
+</div></main>
+<script>
+(function () {
+  const API_URL = "https://script.google.com/macros/s/AKfycbwQP2Nji3wODz5-_YWfiMENyzDY1eACbbAhAM49WBjFGrNgYCcwOqAR9ZEiBiKMAORMdA/exec";
+  const el = (id) => document.getElementById(id);
+  const q = new URLSearchParams(location.search);
+  const p = q.get("p"), t = q.get("t");
+  const gagal = (teks) => { el("muat").hidden = true; el("siap").hidden = true; el("gagal").hidden = false; if (teks) el("gagalTeks").textContent = teks; };
+  if (!p || !t) { gagal(); return; }
+
+  let aud = null, jalan = false, raf = 0, nm = "";
+  const rupiah = (n) => "Rp" + Number(n).toLocaleString("id-ID");
+  function gantiKata(teks) {
+    const k = el("kata"); if (k.textContent === teks) return;
+    k.classList.add("ganti"); setTimeout(() => { k.textContent = teks; k.classList.remove("ganti"); }, 350);
+  }
+  function berhenti() {
+    jalan = false; cancelAnimationFrame(raf);
+    try { aud.pause(); aud.currentTime = 0; } catch (e) {}
+    el("play").innerHTML = "&#9654;";
+  }
+  function selesai() {
+    berhenti(); el("prog").style.width = "100%";
+    gantiKata("Lagumu sudah selesai. Ambil versi lengkapnya dan kejutkan " + nm + ". \uD83C\uDF81");
+    const b = el("bayar"); if (!b.hidden) { b.classList.remove("denyut"); void b.offsetWidth; b.classList.add("denyut"); }
+  }
+  function putar() {
+    if (!aud) return;
+    if (jalan) { berhenti(); return; }
+    jalan = true; aud.currentTime = 0; aud.volume = 0;
+    const pr = aud.play(); if (pr && pr.catch) pr.catch(() => berhenti());
+    el("play").innerHTML = "&#10074;&#10074;";
+    const tik = () => {
+      const dur = isFinite(aud.duration) && aud.duration > 0 ? aud.duration : 12, s = aud.currentTime;
+      el("prog").style.width = Math.min(100, s / dur * 100) + "%";
+      // fade in 0,4 detik, fade out 2 detik terakhir (diabaikan di iPhone, tidak masalah)
+      try { aud.volume = Math.max(0, Math.min(1, s / 0.4, (dur - s) / 2)); } catch (e) {}
+      if (jalan) raf = requestAnimationFrame(tik);
+    };
+    tik();
+  }
+  el("play").onclick = putar;
+
+  fetch(API_URL + "?dengar=1&p=" + encodeURIComponent(p) + "&t=" + encodeURIComponent(t))
+    .then((r) => r.json())
+    .then((j) => {
+      if (!j || j.status === "tidak_ditemukan" || j.status === "tidak_ada") { gagal(); return; }
+      if (j.status === "sibuk") { gagal("Cuplikan sudah diputar berkali-kali. Coba lagi sekitar satu jam lagi."); return; }
+      if (j.status !== "ok") { gagal("Cuplikan sedang tidak bisa disiapkan. Coba buka lagi link ini beberapa menit lagi."); return; }
+      nm = j.penerima || "dia";
+      el("judul").textContent = "Lagu untuk " + nm;
+      el("ttl").textContent = "Dengar sekilas \u00b7 untuk " + nm;
+      el("kata").textContent = "Yang selama ini sulit kamu ucapkan, sekarang dinyanyikan untuk " + nm + ".";
+      const bin = atob(j.audio), arr = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+      aud = new Audio(URL.createObjectURL(new Blob([arr], { type: j.mime || "audio/mpeg" })));
+      aud.preload = "auto";
+      aud.onended = selesai;
+      const b = el("bayar");
+      if (j.bayar) {
+        b.href = j.bayar; b.hidden = false;
+        b.textContent = "Jadikan lagu untuk " + nm + " \u2192" + (j.harga ? " " + rupiah(j.harga) : "");
+      } else if (j.dibayar) {
+        el("info").hidden = false;
+        el("info").textContent = "Pesanan ini sudah dibayar. Lagu lengkapnya dikirim ke emailmu.";
+        if (j.hasil) { b.href = j.hasil; b.hidden = false; b.textContent = "Lihat lagu lengkapnya"; }
+      } else {
+        el("info").hidden = false;
+        el("info").textContent = "Link pembayaran pesanan ini sudah berakhir. Kamu bisa memesan lagi di laguuntukmu.com.";
+      }
+      el("muat").hidden = true; el("siap").hidden = false;
+    })
+    .catch(() => gagal("Koneksi terputus. Coba buka lagi link ini."));
+})();
+</script>
+</body>
+</html>

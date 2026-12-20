@@ -105,6 +105,10 @@
   footer { text-align: center; color: var(--muted); font-size: 14px; padding: 28px 24px; }
   @media (max-width: 560px) { .player { padding: 14px; gap: 12px; } }
   .kado-box { margin-top: 18px; border: 1px solid rgba(201,168,92,.5); background: rgba(201,168,92,.08); border-radius: 14px; padding: 14px 16px; }
+  .aman-box { margin-top: 18px; border: 1px dashed rgba(201,168,92,.55); border-radius: 14px; padding: 14px 16px; }
+  .aman-t { font-family: "Newsreader", serif; font-size: 19px; }
+  .aman-d { color: var(--muted); font-size: 14.5px; margin: 4px 0 12px; }
+  .aman-a { display: flex; gap: 10px; flex-wrap: wrap; }
   .kado-t { font-family: "Newsreader", serif; font-size: 20px; }
   .kado-d { color: var(--muted); font-size: 14.5px; margin: 4px 0 12px; }
   .kado-a { display: flex; gap: 10px; flex-wrap: wrap; }
@@ -219,6 +223,11 @@ src="https://www.facebook.com/tr?id=1655358052252483&ev=PageView&noscript=1"
         <div class="kado-a"><button class="btn" id="kadoSalin" type="button">Salin link kado</button><a class="btn ghost" id="kadoBuka" href="#" target="_blank" rel="noopener">Lihat</a></div>
       </div>
       <div class="lyrics" id="lyrics"></div>
+      <div class="aman-box" id="amanBox">
+        <div class="aman-t">&#128274; Simpan lagumu sekarang</div>
+        <p class="aman-d">Unduh MP3-nya ke ponselmu supaya aman, terutama kalau emailmu hampir penuh dan email dari kami tidak masuk. Link halaman ini juga bisa kamu simpan sendiri.</p>
+        <div class="aman-a"><button class="btn ghost" id="amanSalin" type="button">Salin link halaman ini</button><a class="btn ghost" id="amanWa" href="#" target="_blank" rel="noopener">Kirim link ke WhatsApp</a></div>
+      </div>
       <p class="note" id="siapNote">Link ini berlaku 7 hari. File lagu juga sudah dikirim ke email Anda.</p>
 
       <!-- Revisi: hanya untuk pesanan dengan garansi revisi, maksimal 3 hari -->
@@ -428,8 +437,20 @@ src="https://www.facebook.com/tr?id=1655358052252483&ev=PageView&noscript=1"
     siapkanUlasan(r);
   }
 
+  // Salin / kirim link halaman ini (alamat di bar sudah dibersihkan dari token, jadi dirakit ulang).
+  function siapkanSimpanLink() {
+    const link = location.origin + location.pathname + "?p=" + encodeURIComponent(kode) + "&t=" + encodeURIComponent(token);
+    el("amanBox").hidden = !(kode && token);
+    el("amanWa").href = "https://wa.me/?text=" + encodeURIComponent("Lagu dari Lagu Untukmu, simpan ya: " + link);
+    el("amanSalin").onclick = () => {
+      const ok = () => { el("amanSalin").textContent = "Link disalin \u2713"; setTimeout(() => { el("amanSalin").textContent = "Salin link halaman ini"; }, 2000); };
+      if (navigator.clipboard) navigator.clipboard.writeText(link).then(ok, () => { prompt("Salin link ini:", link); });
+      else prompt("Salin link ini:", link);
+    };
+  }
   async function tampilSiap(r) {
     tampil("stSiap");
+    siapkanSimpanLink();
     const penerima = r.penerima || "orang tersayang";
     el("siapTitle").textContent = "Untuk " + penerima + ".";
     el("pTitle").textContent = "Lagu untuk " + penerima;

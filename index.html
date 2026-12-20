@@ -516,7 +516,8 @@
   .kirim-isi input[type="datetime-local"] { width: 100%; background: transparent; color: var(--cream); border: 1px solid var(--line); border-radius: 12px; padding: 13px 14px; font: inherit; font-size: 16px; color-scheme: dark; }
   .lirik-kunci { font-size: 13px; color: #C9BFA8; text-align: left; margin: 6px 0 0; }
   .lirik-kunci button { background: none; border: 0; color: #E8C97A; font: inherit; font-size: 13px; text-decoration: underline; cursor: pointer; padding: 2px; }
-  .lyric-preview[readonly] { opacity: .75; }
+  .lyric-preview[readonly] { opacity: .75; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+  .lyric-preview { -webkit-touch-callout: none; }
   .cup { text-align: left; border: 1px solid #5A4A26; background: #1A2418; border-radius: 12px; padding: 14px 16px; margin: 12px 0 4px; }
   .cup-head { display: flex; gap: 12px; align-items: center; }
   .cup-ic { font-size: 26px; }
@@ -1255,6 +1256,7 @@ src="https://www.facebook.com/tr?id=1655358052252483&ev=PageView&noscript=1"
           <label class="field">
             <span class="label-text">Email kamu (lagu dikirim ke sini) *</span>
             <input type="email" name="email" placeholder="nama@email.com" autocomplete="email" required>
+            <span class="hint">Pastikan emailmu aktif dan ruang penyimpanannya tidak penuh. Link bayar dan lagu dikirim ke sini.</span>
           </label>
           <label class="field">
             <span class="label-text">Nomor WhatsApp</span>
@@ -1430,7 +1432,7 @@ src="https://www.facebook.com/tr?id=1655358052252483&ev=PageView&noscript=1"
     <h3 id="slJudul"></h3>
     <p class="sl-sub" id="slSub"></p>
     <div class="sl-bayar"><span>Cukup bayar</span><b id="slTotal"></b></div>
-    <p class="sl-info">Sebentar lagi kamu diarahkan ke halaman pembayaran aman Mayar.</p>
+    <p class="sl-info">&#128274; Pembayaran aman lewat Mayar.</p>
     <div class="sl-bar"><i id="slBar"></i></div>
     <button type="button" class="alasan-lewati" id="slLanjut">Lanjut sekarang</button>
   </div>
@@ -2714,7 +2716,7 @@ src="https://www.facebook.com/tr?id=1655358052252483&ev=PageView&noscript=1"
           }
           // Kalimat di kartu cuplikan: satu saat diputar, satu lagi begitu cuplikan selesai (tombol bayar berdenyut pelan).
           const KATA_PUTAR = "Yang selama ini sulit kamu ucapkan, sekarang dinyanyikan untuk " + nm + ".";
-          const KATA_SELESAI = "Itu baru sebagian. Lagu lengkapnya siap untuk " + nm + ", tinggal satu langkah lagi.";
+          const KATA_SELESAI = "Lagumu sudah selesai. Ambil versi lengkapnya dan kejutkan " + nm + ". \uD83C\uDF81";
           function gantiKata(t) {
             const k = el("cupKata"); if (k.textContent === t) return;
             k.classList.add("ganti");
@@ -2944,6 +2946,14 @@ src="https://www.facebook.com/tr?id=1655358052252483&ev=PageView&noscript=1"
     urlPesanan = u; tandai();
     setTimeout(buka, 700);
   });
+})();
+</script>
+<script>
+// Lirik tidak bisa disalin atau diseret keluar dari kotak (menempel tetap boleh, supaya lirik bisa diedit).
+(function () {
+  const t = document.getElementById("lyricPreview");
+  if (!t) return;
+  ["copy", "cut", "dragstart", "contextmenu"].forEach((ev) => t.addEventListener(ev, (e) => e.preventDefault()));
 })();
 </script>
 </body>
