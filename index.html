@@ -395,6 +395,19 @@
   .ca-chips button:hover { border-color: #E8C97A; }
   .ca-kecil { font-size: 12px; color: var(--muted); }
   .lirik-cek { font-size: 13px; line-height: 1.5; color: #E8C97A; margin: -4px 0 6px; text-align: left; }
+  .lirik-cek .bahaya { color: #F0A493; }
+  .lirik-cek .bantu-btn, .bantu .bantu-btn, .cup-info .bantu-btn { display: inline-block; margin-top: 8px; background: #E8C97A; color: #0B1812; border: 0; border-radius: 999px; padding: 7px 14px; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
+  .lirik-aturan { font-size: 12px; line-height: 1.5; color: var(--muted); margin: -2px 0 8px; text-align: left; }
+  .lirik-aturan b { color: #E6DDC8; font-weight: 600; }
+  .hint-aturan { display: block; margin-top: 6px; }
+  .bantu { border: 1px solid #8A7A3E; background: #2C2A1C; border-radius: 10px; padding: 10px 12px; font-size: 13px; line-height: 1.5; color: #E6DDC8; margin: 0 0 10px; text-align: left; }
+  .bantu .bt-judul { font-weight: 600; color: #E8C97A; margin-bottom: 6px; }
+  .bantu .bt-item { padding: 6px 0; border-top: 1px solid rgba(232,201,122,.18); }
+  .bantu .bt-item:first-of-type { border-top: 0; }
+  .bantu .bt-lama { color: #B9A99A; text-decoration: line-through; }
+  .bantu .bt-baru { color: #F1E9D8; }
+  .bantu .bt-aksi { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+  .bantu .bt-lain { background: transparent; border: 1px solid #E8C97A; color: #E8C97A; border-radius: 999px; padding: 7px 14px; font: inherit; font-size: 13px; cursor: pointer; }
   .lirik-cek div + div { margin-top: 4px; }
   .lirik-cek small { display: block; color: var(--muted); font-size: 12px; margin-top: 2px; }
   .lirik-banyak { border: 1px solid #8A7A3E; background: #2C2A1C; border-radius: 8px; padding: 10px 12px; font-size: 13px; line-height: 1.5; color: #E6DDC8; margin: 0 0 10px; text-align: left; }
@@ -1093,6 +1106,7 @@ src="https://www.facebook.com/tr?id=1655358052252483&ev=PageView&noscript=1"
             <textarea name="kenangan" id="kenangan" placeholder="Contoh: Pertama ketemu di halte dekat kampus waktu hujan deras, Desember 2016. Dia meminjamkan payung birunya, lalu kami jalan bareng sampai warung bakso. Sampai sekarang payung itu masih dia simpan." required minlength="40" rows="6"></textarea>
             <span class="ken-bar" id="kenBar" aria-hidden="true"><i></i></span>
             <span class="hint" id="kenanganCount" aria-live="polite">Mulai dari satu momen kecil aja, misalnya di mana kalian pertama ketemu.</span>
+            <span class="hint hint-aturan">&#9888;&#65039; Hindari unsur <b>SARA, seksual, kekerasan, romansa dengan keluarga</b>, atau nama penyanyi dan lirik lagu lain. <b>Lagu akan gagal dibuat oleh sistem</b> kalau ada unsur tersebut.</span>
           </label>
           <div class="cerita-ajak" id="ajakKenangan" hidden>
             <div class="ca-judul">&#10024; Ceritamu masih singkat</div>
@@ -1352,7 +1366,9 @@ src="https://www.facebook.com/tr?id=1655358052252483&ev=PageView&noscript=1"
       <p id="lyricIntro">Berikut lirik lagunya. Anda bisa <strong>mengubah lirik langsung di kotak ini</strong> sebelum membayar. Setelah pembayaran, lirik inilah yang kami jadikan lagu.</p>
       <div class="lyric-note-box"><strong>Lirik akan dinyanyikan persis seperti yang Anda tulis.</strong> Periksa ejaan setiap kata, dan jangan hapus tanda [Bait], [Reff], dan [Penutup]. <strong>Usahakan panjang tiap baris mirip aslinya</strong> (sekitar 8&ndash;12 suku kata) supaya enak dinyanyikan.</div>
       <textarea class="lyric-preview" id="lyricPreview" rows="12" maxlength="2500" aria-label="Lirik lagu, bisa diubah"></textarea>
+      <p class="lirik-aturan">Lirik boleh diubah sesukamu. Tapi kalau ada unsur SARA, seksual, kekerasan, romansa dengan keluarga, atau lirik lagu lain, <b>lagu akan gagal dibuat oleh sistem</b>.</p>
       <div class="lirik-cek" id="lirikCek" hidden></div>
+      <div class="bantu" id="bantuBox" hidden></div>
       <div class="lirik-banyak" id="lirikBanyak" hidden><span id="lirikBanyakT"></span>
         <button type="button" class="lb-btn" id="resetBesar">&#8635; Kembalikan lirik asli</button></div>
       <button type="button" class="btn-ghost btn-reset" id="resetLyric" hidden>Kembalikan lirik asli</button>
@@ -2591,18 +2607,20 @@ src="https://www.facebook.com/tr?id=1655358052252483&ev=PageView&noscript=1"
           } else if (panjang.length > 1) {
             tulis("Baris " + panjang.slice(0, 2).map((p) => p.no).join(" dan ") + (panjang.length > 2 ? " (dan " + (panjang.length - 2) + " lainnya)" : "") + " cukup panjang. Mungkin terdengar terburu-buru saat dinyanyikan.", "Anda tetap bisa lanjut. Ini hanya pengingat.");
           }
-          // Kata yang membuat sistem musik menolak lagu (sama dengan cekLirikBerisiko di Code.gs). Diperiksa sebelum bayar.
-          const RE_ROM = /\b(pacar\w*|pacaran|kekasih\w*|menikah\w*|nikah\w*|kencan|ciuman|cium\w*|cinta\s+monyet|jatuh\s+cinta|mantan)\b/i;
-          const RE_ANK = /\b(sd|sekolah\s+dasar|tk|paud|smp|kelas\s*[1-9]|bocah|masa\s+kecil|waktu\s+kecil|anak\s+kecil|(?:usia|umur)\s*(?:[1-9]|1[0-7])\s*(?:tahun|thn))\b/i;
-          const RE_KSR = /\b(narkoba|sabu|ganja|bunuh\w*|darah|senjata|pistol|seks\w*|bercinta|telanjang|bugil)\b/i;
-          lyricBox.value.split(/\r?\n/).forEach((x, no) => {
-            const t = x.trim();
-            if (!t || /^\[.*\]$/.test(t)) return;
-            const rom = t.match(RE_ROM), ank = t.match(RE_ANK), ksr = t.match(RE_KSR);
-            if ((rom && ank && !/teman\s+kecil/i.test(t)) || /pacar\w*\s+kecil/i.test(t))
-              tulis("Baris " + (no + 1) + " perlu diubah: kata \u201C" + (rom ? rom[0] : "pacar") + "\u201D bersama masa kecil/sekolah membuat lagu gagal dibuat oleh sistem musik kami.", "Ganti, misalnya, menjadi \u201Cteman kecilku\u201D atau \u201Ccinta pertamaku sejak dulu\u201D.");
-            else if (ksr) tulis("Baris " + (no + 1) + " perlu diubah: kata \u201C" + ksr[0] + "\u201D bisa membuat lagu gagal dibuat.", "Ganti dengan kata yang lebih lembut.");
+          // Kata yang membuat sistem musik menolak lagu (SAMA dengan cekLirikBerisiko di Code.gs). Diperiksa sebelum dengar sekilas/bayar.
+          const risiko = window.luRisikoLirik(lyricBox.value);
+          risiko.forEach((r) => {
+            const d = document.createElement("div"); d.className = "bahaya";
+            d.textContent = "\u26A0 Baris " + r.no + " akan membuat lagu gagal dibuat oleh sistem: \u201C" + r.baris + "\u201D (" + r.pesan + ").";
+            const s2 = document.createElement("small"); s2.textContent = "Ubah baris ini dulu, misalnya dengan " + r.saran + "."; d.appendChild(s2);
+            cekEl.appendChild(d);
           });
+          if (risiko.length) {
+            const bb = document.createElement("button"); bb.type = "button"; bb.className = "bantu-btn";
+            bb.textContent = "\u2728 Bantu ubahkan " + (risiko.length > 1 ? risiko.length + " baris ini" : "baris ini");
+            bb.onclick = () => window.luBantuLirik(risiko.map((r) => r.no));
+            cekEl.appendChild(bb);
+          }
           if (asliBaris.length && baruBaris.length > asliBaris.length) tulis("Jumlah baris bertambah (" + baruBaris.length + ", aslinya " + asliBaris.length + "). Bagian tambahan mungkin tidak ikut dinyanyikan.");
           cekEl.hidden = !cekEl.childNodes.length;
           let beda = 0;
@@ -2617,6 +2635,7 @@ src="https://www.facebook.com/tr?id=1655358052252483&ev=PageView&noscript=1"
           if (lyricBox.value.trim() !== liriAwal.trim()) undoEl.hidden = true;
           cekPanjang();
         });
+        cekPanjang();   // langsung periksa lirik awal juga (misalnya cerita pembeli memuat kata yang tidak diizinkan)
         function kembalikan() {
           simpananUndo = lyricBox.value;
           lyricBox.value = liriAwal;
@@ -2646,7 +2665,15 @@ src="https://www.facebook.com/tr?id=1655358052252483&ev=PageView&noscript=1"
           const total = (document.getElementById("totalHarga").textContent || "").trim();
           if (window.luSelamat) window.luSelamat(nm, hemat, /^Rp/.test(total) ? total : "", lanjut); else lanjut();
         };
+        window.luInvoiceUrl = url;
         payBtn.onclick = async (ev) => {
+          // Baris yang pasti membuat lagu gagal dibuat: minta pembeli mengubahnya dulu.
+          if (!document.getElementById("lyricPreview").readOnly && window.luRisikoLirik(document.getElementById("lyricPreview").value).length &&
+              !confirm("Lirikmu masih memuat baris yang akan membuat lagu gagal dibuat oleh sistem (lihat tanda \u26A0 di bawah lirik).\n\nTekan Batal untuk mengubahnya dulu, atau OK untuk tetap lanjut.")) {
+            document.getElementById("lirikCek").scrollIntoView({ behavior: "smooth", block: "center" });
+            if (ev && ev.preventDefault) ev.preventDefault();
+            return;
+          }
           // Untuk pertanyaan "kenapa belum lanjut" bila pembeli kembali dari halaman bayar.
           if (!gratis && !tertunda) { try { sessionStorage.setItem("lu_pay_url", url); sessionStorage.setItem("lu_pay_t", String(Date.now())); sessionStorage.removeItem("lu_pay_asked"); } catch (e) {} }
           // Catat "klik bayar" di Sheet (sekali per pesanan), tanpa menunda perpindahan ke halaman bayar.
@@ -2819,14 +2846,23 @@ src="https://www.facebook.com/tr?id=1655358052252483&ev=PageView&noscript=1"
             ramai: "Dengar sekilas sedang ramai. Lagumu tetap kami buat lengkap setelah pembayaran, biasanya dalam hitungan menit.",
             gagal: "Cuplikan belum berhasil dibuat. Lagumu tetap kami buat lengkap setelah pembayaran, biasanya dalam hitungan menit.",
             nonaktif: "Dengar sekilas sedang tidak tersedia. Lagumu tetap kami buat lengkap setelah pembayaran.",
-            sudah: "Cuplikan untuk pesanan ini sudah dipakai. Lagu lengkap dibuat dari lirik terbaru setelah bayar."
+            sudah: "Cuplikan untuk pesanan ini sudah dipakai. Lagu lengkap dibuat dari lirik terbaru setelah bayar.",
+            ditolak: "Lagu gagal dibuat oleh sistem karena liriknya memuat kata yang tidak diizinkan (misalnya unsur dewasa, kekerasan, atau romansa dengan keluarga). Ubah liriknya lalu coba lagi. Kuota dengar sekilasmu tidak terpakai."
           };
+          // Setelah pembeli memakai saran "Bantu ubahkan", tombol dengar sekilas bisa dicoba lagi.
+          window.luSetelahBantu = () => { if (!sudahDibuat) tampil("cupAwal"); };
           el("cupMulai").onclick = async () => {
             if (sudahDibuat) return;
             const baru = lyricBox.value.trim().replace(/["\u201C\u201D]/g, "'");
             if (baru !== liriAwal.trim()) {
               const cekL = periksaLirik(liriAwal, baru);
               if (cekL) { lyricMsg.textContent = cekL; lyricBox.focus(); return; }
+            }
+            const risikoCup = window.luRisikoLirik(baru);
+            if (risikoCup.length) {
+              lyricMsg.textContent = "Baris " + risikoCup.map((r) => r.no).join(", ") + " akan membuat lagu gagal dibuat oleh sistem. Ubah dulu, atau tekan \u201CBantu ubahkan\u201D di bawah lirik.";
+              document.getElementById("lirikCek").scrollIntoView({ behavior: "smooth", block: "center" });
+              return;
             }
             lyricMsg.textContent = "";
             sudahDibuat = true;
@@ -2863,6 +2899,18 @@ src="https://www.facebook.com/tr?id=1655358052252483&ev=PageView&noscript=1"
             clearInterval(tm);
             if (j && j.status === "ok" && j.audio) {
               try { await siapkanAudio(j); return; } catch (e) { j = { status: "gagal" }; }
+            }
+            if (j && j.status === "ditolak") {
+              // Lirik tidak dikunci: pembeli mengubah baris yang bermasalah lalu mencoba lagi.
+              sudahDibuat = false; kunci(false);
+              info(PESAN.ditolak);
+              const nomor = (j.baris && j.baris.length ? j.baris : window.luRisikoLirik(lyricBox.value).map((r) => r.no));
+              const bb = document.createElement("button"); bb.type = "button"; bb.className = "bantu-btn"; bb.style.marginTop = "8px";
+              bb.textContent = "\u2728 Bantu ubahkan liriknya";
+              bb.onclick = () => window.luBantuLirik(nomor);
+              el("cupInfo").appendChild(document.createElement("br")); el("cupInfo").appendChild(bb);
+              lyricBox.dispatchEvent(new Event("input", { bubbles: true }));
+              return;
             }
             info(PESAN[(j && j.status) || "gagal"] || PESAN.gagal);
           };
@@ -2980,6 +3028,68 @@ src="https://www.facebook.com/tr?id=1655358052252483&ev=PageView&noscript=1"
     urlPesanan = u; tandai();
     setTimeout(buka, 700);
   });
+})();
+</script>
+<script>
+// Aturan kata berisiko (SAMA dengan cekLirikBerisiko di Code.gs).
+(function () {
+  const RE_ROM = /\b(pacar\w*|pacaran|kekasih\w*|menikah\w*|nikah\w*|kencan|ciuman|cium\w*|cinta\s+monyet|jatuh\s+cinta|mantan)\b/i;
+  const RE_ANK = /\b(sd|sekolah\s+dasar|tk|paud|smp|kelas\s*[1-9]|bocah|masa\s+kecil|waktu\s+kecil|anak\s+kecil|(?:usia|umur)\s*(?:[1-9]|1[0-7])\s*(?:tahun|thn))\b/i;
+  const RE_DWS = /(celana\s*dalam|pakaian\s*dalam|\bkancut\b|\bbeha\b|\bbh\b|\bkondom\w*|\bseks\w*|\bbercinta\b|\btelanjang\b|\bbugil\b|\bdesah\w*|\bpayudara\b|\bkelamin\b|\bperkosa\w*|\bmesum\b|\bcabul\b|\branjang\s+panas)/i;
+  const RE_KSR = /\b(narkoba|sabu|ganja|bunuh\w*|senjata|pistol|teroris\w*|mabuk)\b/i;
+  const RE_KEL = /\b(papi|papa|ayah|bapak|pak\s*de|pakdhe|pakde|bu\s*de|buk\s*dhe|budhe|bude|om|tante|paman|bibi)\b/i;
+  const RE_ASM = /\b(pacar\w*|pacaran|kekasih\w*|menikah\w*|nikah\w*|kencan|cium\w*|cemburu|selingkuh\w*|mesra\w*|bercinta)\b/i;
+  window.luRisikoLirik = function (lirik) {
+    const semua = String(lirik || "").split(/\r?\n/), hasil = [];
+    const asmara = semua.some((b) => RE_ASM.test(b));
+    semua.forEach((x, no) => {
+      const t = x.trim();
+      if (!t || /^\[.*\]$/.test(t)) return;
+      const rom = t.match(RE_ROM), ank = t.match(RE_ANK), dws = t.match(RE_DWS), ksr = t.match(RE_KSR), kel = t.match(RE_KEL);
+      if ((rom && ank && !/teman\s+kecil/i.test(t)) || /pacar\w*\s+kecil/i.test(t)) hasil.push({ no: no + 1, baris: t, pesan: "\u201C" + (rom ? rom[0] : "pacar") + "\u201D bersama masa kecil/sekolah", saran: "\u201Cteman kecilku\u201D atau \u201Ccinta pertamaku sejak dulu\u201D" });
+      else if (dws) hasil.push({ no: no + 1, baris: t, pesan: "unsur dewasa", saran: "hal lucu atau manis yang lain" });
+      else if (ksr) hasil.push({ no: no + 1, baris: t, pesan: "kata \u201C" + ksr[0] + "\u201D", saran: "kata yang lebih lembut" });
+    });
+    return hasil;
+  };
+  // "Bantu ubahkan": minta saran pengganti baris ke server, tampilkan lama -> baru, pembeli memilih sendiri.
+  window.luBantuLirik = async function (nomor) {
+    const box = document.getElementById("bantuBox"), ta = document.getElementById("lyricPreview");
+    const url = window.luInvoiceUrl || "";
+    if (!box || !ta || ta.readOnly) return;
+    box.hidden = false; box.innerHTML = '<div class="bt-judul">\u2728 Sedang mencarikan kata pengganti\u2026</div>';
+    let j = null;
+    try {
+      const r = await fetch(WEBHOOK_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({ aksi: "bantu_lirik", invoice_url: url, lirik: ta.value, baris: nomor || [] }) });
+      j = r.ok ? await r.json() : null;
+    } catch (e) { j = null; }
+    if (!j || j.status !== "ok") {
+      box.innerHTML = ""; const d = document.createElement("div"); d.className = "bt-judul";
+      d.textContent = (j && j.pesan) || "Saran belum bisa dibuat. Coba lagi, atau ubah barisnya sendiri."; box.appendChild(d); return;
+    }
+    box.innerHTML = '<div class="bt-judul">Saran pengganti (baris lain tidak berubah):</div>';
+    j.ganti.forEach((g) => {
+      const it = document.createElement("div"); it.className = "bt-item";
+      const l = document.createElement("div"); l.className = "bt-lama"; l.textContent = "Baris " + g.no + ": " + g.lama;
+      const b = document.createElement("div"); b.className = "bt-baru"; b.textContent = "\u2192 " + g.baru;
+      it.appendChild(l); it.appendChild(b); box.appendChild(it);
+    });
+    const aksi = document.createElement("div"); aksi.className = "bt-aksi";
+    const pakai = document.createElement("button"); pakai.type = "button"; pakai.className = "bantu-btn"; pakai.textContent = "Pakai saran ini";
+    const sendiri = document.createElement("button"); sendiri.type = "button"; sendiri.className = "bt-lain"; sendiri.textContent = "Ubah sendiri";
+    pakai.onclick = () => {
+      const baris = ta.value.split(/\r?\n/);
+      // Ganti setiap baris yang sama persis dengan baris lama (reff yang diulang ikut berubah semuanya).
+      j.ganti.forEach((g) => { const lama = String(g.lama).trim(); baris.forEach((x, i) => { if (x.trim() === lama) baris[i] = g.baru; }); });
+      ta.value = baris.join("\n");
+      ta.dispatchEvent(new Event("input", { bubbles: true }));
+      box.innerHTML = '<div class="bt-judul">\u2713 Lirik sudah diubah. Periksa lagi sebelum lanjut.</div>';
+      if (window.luSetelahBantu) window.luSetelahBantu();
+    };
+    sendiri.onclick = () => { box.hidden = true; ta.focus(); };
+    aksi.appendChild(pakai); aksi.appendChild(sendiri); box.appendChild(aksi);
+  };
 })();
 </script>
 <script>
