@@ -306,11 +306,14 @@
       if (a.duration) { el("fill").style.width = (t / a.duration * 100) + "%"; el("tNow").textContent = fmt(t); }
       let i = -1;
       for (let k = 0; k < baris.length; k++) if (t >= Number(baris[k].dataset.t)) i = k;
-      while (i > 0 && !baris[i].textContent) i--;
       if (diam || i === kini || !baris.length) return;
       kini = i;
-      baris.forEach((b, k) => { b.classList.toggle("kini", k === i); b.classList.toggle("lewat", k < i); });
-      const target = baris[Math.max(0, i)];
+      // Di jeda (instrumental) tidak ada baris yang menyala; layar bergeser ke baris berikutnya yang akan dinyanyikan.
+      const jeda = i >= 0 && !baris[i].textContent;
+      baris.forEach((b, k) => { b.classList.toggle("kini", !jeda && k === i); b.classList.toggle("lewat", k < i); });
+      let tuju = Math.max(0, i);
+      if (jeda) { while (tuju < baris.length - 1 && !baris[tuju].textContent) tuju++; }
+      const target = baris[tuju];
       const tengah = el("lirik").clientHeight / 2;
       isi.style.transform = "translateY(" + (tengah - target.offsetTop - target.offsetHeight / 2) + "px)";
     }
