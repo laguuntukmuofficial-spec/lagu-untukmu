@@ -50,6 +50,10 @@
   .baris.lewat { color: rgba(241,233,216,.45); }
   .baris.kini { color: var(--gold2); transform: scale(1.04); text-shadow: 0 0 22px rgba(232,201,122,.35); }
   .baris.jeda { height: 18px; padding: 0; }
+  /* Lirik diam: dipakai selama waktu asli tiap baris belum siap, supaya tidak ada lirik yang meleset dari lagu. */
+  .lirik.diam { overflow-y: auto; -webkit-overflow-scrolling: touch; }
+  .lirik.diam .lirik-isi { transform: none !important; padding: 8px 0 24px; }
+  .lirik.diam .baris { color: rgba(241,233,216,.78); font-size: clamp(19px, 5vw, 24px); }
 
   .player { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px; }
   .p-baris { display: flex; align-items: center; gap: 14px; }
@@ -244,10 +248,32 @@
       });
       kini = -2; sinkron();
     }
-    if (D.waktu) susunLirik(D.waktu);
-    else {
+    // Lirik diam (tanpa sorotan) selama waktu asli belum ada. Perkiraan waktu tidak dipakai, karena sering meleset jauh.
+    let diam = false;
+    function lirikDiam() {
+      diam = true; el("lirik").classList.add("diam");
+      isi.innerHTML = "";
+      String(D.lirik || "").split(/\r?\n/).forEach((b) => {
+        const t = b.trim();
+        const d = document.createElement("div");
+        if (!t || /^\[.*\]$/.test(t)) { if (isi.lastChild && !isi.lastChild.classList.contains("jeda")) { d.className = "baris jeda"; isi.appendChild(d); } return; }
+        d.className = "baris"; d.textContent = t; isi.appendChild(d);
+      });
+      baris = []; kini = -2;
+    }
+    function pakaiWaktu(w) { diam = false; el("lirik").classList.remove("diam"); susunLirik(w); }
+    if (D.waktu) pakaiWaktu(D.waktu);
+    else if (D === CONTOH) {
       susunLirik(hitungWaktu(D.lirik, D.durasi, 0));
       a.addEventListener("loadedmetadata", () => susunLirik(hitungWaktu(D.lirik, D.durasi, a.duration)));
+    } else {
+      lirikDiam();
+      // Cek ulang tiap 45 detik (maks 15 menit): begitu waktu asli tersimpan, lirik langsung berjalan mengikuti lagu.
+      let cek = 0;
+      const t = setInterval(async () => {
+        if (++cek > 20) { clearInterval(t); return; }
+        try { const r = await ambil(""); if (r && Array.isArray(r.waktu) && r.waktu.length) { clearInterval(t); pakaiWaktu(r.waktu); } } catch (e) {}
+      }, 45000);
     }
 
     // Audio
@@ -281,7 +307,7 @@
       let i = -1;
       for (let k = 0; k < baris.length; k++) if (t >= Number(baris[k].dataset.t)) i = k;
       while (i > 0 && !baris[i].textContent) i--;
-      if (i === kini || !baris.length) return;
+      if (diam || i === kini || !baris.length) return;
       kini = i;
       baris.forEach((b, k) => { b.classList.toggle("kini", k === i); b.classList.toggle("lewat", k < i); });
       const target = baris[Math.max(0, i)];
@@ -292,7 +318,7 @@
     a.addEventListener("seeked", sinkron);
     // Lagu selesai: semua baris ditandai sudah lewat, lirik berhenti di baris terakhir (tidak menggantung).
     a.addEventListener("ended", () => {
-      if (!baris.length) return;
+      if (diam || !baris.length) return;
       kini = -2;
       baris.forEach((b) => { b.classList.remove("kini"); b.classList.add("lewat"); });
       let k = baris.length - 1;

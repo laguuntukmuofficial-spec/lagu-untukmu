@@ -2591,6 +2591,18 @@ src="https://www.facebook.com/tr?id=1655358052252483&ev=PageView&noscript=1"
           } else if (panjang.length > 1) {
             tulis("Baris " + panjang.slice(0, 2).map((p) => p.no).join(" dan ") + (panjang.length > 2 ? " (dan " + (panjang.length - 2) + " lainnya)" : "") + " cukup panjang. Mungkin terdengar terburu-buru saat dinyanyikan.", "Anda tetap bisa lanjut. Ini hanya pengingat.");
           }
+          // Kata yang membuat sistem musik menolak lagu (sama dengan cekLirikBerisiko di Code.gs). Diperiksa sebelum bayar.
+          const RE_ROM = /\b(pacar\w*|pacaran|kekasih\w*|menikah\w*|nikah\w*|kencan|ciuman|cium\w*|cinta\s+monyet|jatuh\s+cinta|mantan)\b/i;
+          const RE_ANK = /\b(sd|sekolah\s+dasar|tk|paud|smp|kelas\s*[1-9]|bocah|masa\s+kecil|waktu\s+kecil|anak\s+kecil|(?:usia|umur)\s*(?:[1-9]|1[0-7])\s*(?:tahun|thn))\b/i;
+          const RE_KSR = /\b(narkoba|sabu|ganja|bunuh\w*|darah|senjata|pistol|seks\w*|bercinta|telanjang|bugil)\b/i;
+          lyricBox.value.split(/\r?\n/).forEach((x, no) => {
+            const t = x.trim();
+            if (!t || /^\[.*\]$/.test(t)) return;
+            const rom = t.match(RE_ROM), ank = t.match(RE_ANK), ksr = t.match(RE_KSR);
+            if ((rom && ank && !/teman\s+kecil/i.test(t)) || /pacar\w*\s+kecil/i.test(t))
+              tulis("Baris " + (no + 1) + " perlu diubah: kata \u201C" + (rom ? rom[0] : "pacar") + "\u201D bersama masa kecil/sekolah membuat lagu gagal dibuat oleh sistem musik kami.", "Ganti, misalnya, menjadi \u201Cteman kecilku\u201D atau \u201Ccinta pertamaku sejak dulu\u201D.");
+            else if (ksr) tulis("Baris " + (no + 1) + " perlu diubah: kata \u201C" + ksr[0] + "\u201D bisa membuat lagu gagal dibuat.", "Ganti dengan kata yang lebih lembut.");
+          });
           if (asliBaris.length && baruBaris.length > asliBaris.length) tulis("Jumlah baris bertambah (" + baruBaris.length + ", aslinya " + asliBaris.length + "). Bagian tambahan mungkin tidak ikut dinyanyikan.");
           cekEl.hidden = !cekEl.childNodes.length;
           let beda = 0;
