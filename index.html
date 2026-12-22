@@ -556,6 +556,29 @@
   .cup-kata.ganti { opacity: 0; }
   @keyframes payDenyut { 0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(232,201,122,.55); } 50% { transform: scale(1.035); box-shadow: 0 0 0 10px rgba(232,201,122,0); } }
   .pay-denyut { animation: payDenyut 1.3s ease-in-out 2; }
+  /* Layar keputusan setelah dengar sekilas selesai */
+  .kepu { position: fixed; inset: 0; z-index: 9000; overflow-y: auto; background: radial-gradient(circle at 50% 0%, #1F3A2B 0%, #0B1812 55%); color: #F1E9D8; padding: 22px 22px 34px; opacity: 0; transition: opacity .35s; }
+  .kepu.on { opacity: 1; }
+  .kepu-in { max-width: 440px; margin: 0 auto; }
+  .kepu-top { display: flex; align-items: center; justify-content: space-between; font-size: 13px; color: #9FB0A4; }
+  .kepu-lagi { display: flex; align-items: center; gap: 8px; background: rgba(241,233,216,.08); border: 1px solid rgba(232,201,122,.35); border-radius: 999px; padding: 6px 12px 6px 6px; color: #E8C97A; font: inherit; cursor: pointer; }
+  .kepu-lagi i { width: 24px; height: 24px; border-radius: 50%; background: #E8C97A; color: #0B1812; display: grid; place-items: center; font-style: normal; font-size: 11px; }
+  .kepu-wah { font-family: "Newsreader", Georgia, serif; font-size: 31px; line-height: 1.18; margin: 26px 0 10px; }
+  .kepu-wah em { color: #E8C97A; }
+  .kepu-sub { font-family: "Newsreader", Georgia, serif; font-style: italic; font-size: 20px; color: #D9CDB3; }
+  .kepu-harga { margin-top: 24px; background: #F1E9D8; color: #0B1812; border-radius: 18px; padding: 18px; }
+  .kepu-harga .k { font-size: 11px; letter-spacing: .18em; color: #8A6B1F; font-weight: 600; }
+  .kepu-harga .n { display: flex; align-items: baseline; gap: 10px; margin-top: 4px; flex-wrap: wrap; }
+  .kepu-harga .n b { font-family: "Newsreader", Georgia, serif; font-weight: 400; font-size: 40px; }
+  .kepu-harga .n s { color: #8E8A7C; font-size: 15px; }
+  .kepu-harga p { font-size: 14px; line-height: 1.45; color: #3E4A40; margin-top: 6px; }
+  .kepu-isi { list-style: none; margin: 18px 0 0; padding: 0; display: flex; flex-direction: column; gap: 9px; font-size: 15px; }
+  .kepu-isi li { display: flex; gap: 10px; } .kepu-isi li > span:first-child { color: #E8C97A; }
+  .kepu-ul { margin-top: 18px; }
+  .kepu-tg { margin-top: 16px; font-size: 13px; color: #E8C97A; text-align: center; }
+  .kepu-cta { margin-top: 12px; display: block; width: 100%; background: #E8C97A; color: #0B1812; border: 0; border-radius: 16px; padding: 16px; font-family: inherit; font-size: 17px; font-weight: 600; cursor: pointer; box-shadow: 0 10px 30px rgba(232,201,122,.25); }
+  .kepu-aman { margin-top: 9px; text-align: center; font-size: 12.5px; color: #9FB0A4; }
+  .kepu-balik { display: block; margin: 14px auto 0; background: none; border: 0; color: #9FB0A4; text-decoration: underline; font: inherit; font-size: 13px; cursor: pointer; }
   .cup-info { font-size: 13.5px; color: #D8CDB4; margin: 0; line-height: 1.5; }
   .selamat-card { padding: 34px 26px; }
   .sl-ic { font-size: 44px; line-height: 1; }
@@ -799,7 +822,7 @@ src="https://www.facebook.com/tr?id=1655358052252483&ev=PageView&noscript=1"
     <div class="hero-untung">
       <div class="hu-harga"><span class="un-pill untung-promo">&#10022; <span class="untung-nama">Harga perdana</span></span> <s class="normal-2">Rp99.000</s> <b class="amt-2">Rp49.000</b></div>
       <ul class="hu-list">
-        <li><b>Bonus versi melodi kedua</b></li>
+        <li class="v2"><b>Bonus versi melodi kedua</b></li>
         <li><b>Lirik dicek dulu</b>, baru dibuat</li>
         <li>Jadi dalam <b>hitungan menit</b></li>
       </ul>
@@ -993,7 +1016,7 @@ src="https://www.facebook.com/tr?id=1655358052252483&ev=PageView&noscript=1"
         <div class="amount amt-2">Rp49.000</div>
         <ul class="paket-list">
           <li>Lirik dari ceritamu, <b>namanya ada di lagu</b></li>
-          <li><b>Bonus versi melodi kedua</b>, kalau ingin nuansa lain</li>
+          <li class="v2"><b>Bonus versi melodi kedua</b>, kalau ingin nuansa lain</li>
           <li><b>Lirik kamu baca dan ubah dulu</b>, baru bayar</li>
           <li>Pilih gaya musik dan suara penyanyi</li>
           <li>File MP3 dikirim ke email, jadi dalam hitungan menit</li>
@@ -1017,7 +1040,7 @@ src="https://www.facebook.com/tr?id=1655358052252483&ev=PageView&noscript=1"
         <div class="un-head"><span class="un-pill untung-promo">&#10022; <span class="untung-nama">Harga perdana</span> &middot; hanya selama masa peluncuran</span>
           <div class="un-harga"><s class="normal-2">Rp99.000</s> <b class="amt-2">Rp49.000</b> <span class="un-sampai untung-promo">sampai <span class="untung-tgl">31 Des</span></span></div></div>
         <ul class="un-list">
-          <li><span class="un-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12v9H4v-9M2 7h20v5H2zM12 22V7M12 7H7.5a2.5 2.5 0 1 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 1 0 0-5C13 2 12 7 12 7z"/></svg></span><span><b>Bonus versi melodi kedua</b>Lirik sama, melodi berbeda. Simpan juga kalau kamu suka.</span></li>
+          <li class="v2"><span class="un-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12v9H4v-9M2 7h20v5H2zM12 22V7M12 7H7.5a2.5 2.5 0 1 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 1 0 0-5C13 2 12 7 12 7z"/></svg></span><span><b>Bonus versi melodi kedua</b>Lirik sama, melodi berbeda. Simpan juga kalau kamu suka.</span></li>
           <li><span class="un-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></span><span><b>Lirik dicek dan diedit dulu</b>Lagu baru dibuat setelah kamu setuju dengan liriknya.</span></li>
           <li><span class="un-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg></span><span><b>Namanya ada di lagu</b>Dari kenangan kalian sendiri, bukan lagu umum.</span></li>
           <li><span class="un-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9z"/></svg></span><span><b>Jadi dalam hitungan menit</b>Langsung dikirim ke email, siap dibagikan.</span></li>
@@ -1196,7 +1219,7 @@ src="https://www.facebook.com/tr?id=1655358052252483&ev=PageView&noscript=1"
             <label><input type="radio" name="durasi" value="3 menit">3 menit</label>
           </div>
           <div class="paket-pilih">
-            <span>Lagu utuh untuk <span class="wz-nama">dia</span> &middot; 2 menit &middot; 2 versi</span><b class="amt-2">Rp49.000</b>
+            <span>Lagu utuh untuk <span class="wz-nama">dia</span> &middot; 2 menit<span class="v2"> &middot; 2 versi</span></span><b class="amt-2">Rp49.000</b>
           </div>
           <label class="addon kado-addon kado-hero" id="kadoBox">
             <input type="checkbox" id="kadoCek" name="kado" value="Ya">
@@ -1285,7 +1308,7 @@ src="https://www.facebook.com/tr?id=1655358052252483&ev=PageView&noscript=1"
 
           <ul class="trust-list">
             <li>Lirik kamu baca dulu, baru bayar</li>
-            <li>Bonus versi melodi kedua</li>
+            <li class="v2">Bonus versi melodi kedua</li>
             <li>Lagu jadi dalam hitungan menit</li>
             <li>Bayar aman via QRIS, e-wallet, atau transfer bank</li>
             <li>Lagu dikirim ke email dan bisa diunduh</li>
@@ -1312,7 +1335,7 @@ src="https://www.facebook.com/tr?id=1655358052252483&ev=PageView&noscript=1"
     <h2>Pertanyaan yang sering ditanyakan.</h2>
     <details><summary>Lagu ini cocok untuk kado apa saja?</summary><p>Untuk hampir semua momen: kado ulang tahun untuk pacar, suami, istri, atau sahabat, kado anniversary dan pernikahan, kado Hari Ibu, kado Valentine, sampai ungkapan rindu untuk pasangan LDR, permintaan maaf, atau mengenang orang tersayang yang telah tiada. Kamu cukup menceritakan kenangan kalian.</p></details>
     <details><summary>Apakah nama penerima bisa masuk ke dalam lirik?</summary><p>Bisa, dan memang itu intinya. Nama, sapaan, dan detail dari ceritamu (tempat, kebiasaan, kata-kata khas) kami tulis ke dalam lirik, jadi lagunya terasa benar-benar milik kalian.</p></details>
-    <details><summary>Berapa harga kado lagu personal ini?</summary><p>Cukup <span class="hMulai">Rp49 ribu</span> untuk lagu 2 menit, plus bonus versi melodi kedua. Lagu 2 menit sudah utuh (bait, reff, dan penutup). Kalau ceritanya panjang, bisa tambah bait ketiga jadi 3 menit di langkah terakhir. Ada juga garansi revisi 1x jika ingin bisa mengubah lirik atau gaya musik setelah lagu jadi. Detailnya ada di bagian <a href="#harga">harga</a>.</p></details>
+    <details><summary>Berapa harga kado lagu personal ini?</summary><p>Cukup <span class="hMulai">Rp49 ribu</span> untuk lagu 2 menit<span class="v2">, plus bonus versi melodi kedua</span>. Lagu 2 menit sudah utuh (bait, reff, dan penutup). Kalau ceritanya panjang, bisa tambah bait ketiga jadi 3 menit di langkah terakhir. Ada juga garansi revisi 1x jika ingin bisa mengubah lirik atau gaya musik setelah lagu jadi. Detailnya ada di bagian <a href="#harga">harga</a>.</p></details>
     <details><summary>Berapa lama lagunya jadi?</summary><p>Biasanya hanya beberapa menit setelah pembayaran berhasil. Lagu langsung bisa diputar di halaman setelah pembayaran dan juga dikirim ke email Anda. Saat antrean sedang penuh, paling lambat 24 jam.</p></details>
     <details><summary>Apakah lagunya bisa direvisi?</summary><p>Bisa, jika Anda menambahkan garansi revisi saat memesan. Revisi 1x untuk lirik atau gaya musik, dalam 3 hari setelah lagu dikirim. Sebelum membayar, Anda juga bisa membaca dan mengubah liriknya dulu.</p></details>
     <details><summary>Apakah lagunya dibuat dengan AI?</summary><p>Ya. Lirik dan musiknya dibuat dengan bantuan AI, berdasarkan cerita, nama, dan kenangan yang Anda tulis. Karena itu setiap lagu berbeda dan hanya milik Anda.</p></details>
@@ -1419,7 +1442,7 @@ src="https://www.facebook.com/tr?id=1655358052252483&ev=PageView&noscript=1"
       <p class="simpan-kecil" id="simpanKecil" hidden></p>
       <button type="button" class="alasan-link" id="alasanLink" hidden>Belum siap bayar sekarang?</button>
     </div>
-    <p class="yakin" id="payYakin" hidden>Jadi dalam hitungan menit &middot; 2 versi melodi &middot; simpan selamanya</p>
+    <p class="yakin" id="payYakin" hidden>Jadi dalam hitungan menit<span class="v2"> &middot; 2 versi melodi</span> &middot; simpan selamanya</p>
     <p class="small" style="margin-top:14px;">Setelah lagu dibuat, perubahan hanya bisa dilakukan jika Anda menambahkan garansi revisi saat memesan.</p>
   </div>
 </div>
@@ -2787,6 +2810,23 @@ src="https://www.facebook.com/tr?id=1655358052252483&ev=PageView&noscript=1"
             gantiKata(KATA_SELESAI);
             const b = document.getElementById("payNowBtn");
             if (b) { b.classList.remove("pay-denyut"); void b.offsetWidth; b.classList.add("pay-denyut"); }
+            // Layar keputusan muncul sesaat setelah cuplikan selesai (tidak memotong saat masih diputar).
+            setTimeout(() => {
+              if (!window.luKeputusan || !b) return;
+              const dIdx = ({ "1 menit": 0, "2 menit": 1, "3 menit": 2 })[durasiDipilih()];
+              const total = (document.getElementById("totalHarga").textContent || "").trim();
+              const dasar = tahap.h[dIdx === undefined ? 1 : dIdx];
+              const nTotal = Number(total.replace(/\D/g, ""));
+              const normal = NORMAL[dIdx === undefined ? 1 : dIdx];
+              window.luKeputusan({
+                nama: nm, total: /^Rp/.test(total) ? total : "Rp" + dasar.toLocaleString("id-ID"),
+                normal: (nTotal === dasar && normal > dasar) ? "Rp" + normal.toLocaleString("id-ID") : "",
+                label: tahap.label ? String(tahap.label).replace(/<[^>]+>/g, "").replace(/\s*sampai.*$/i, "").toUpperCase() : "HARGA",
+                durasi: durasiDipilih(), tombol: b.textContent.trim(),
+                bayar: () => b.click(),
+                lagi: () => { const pl = el("cupPlay"); if (pl) pl.click(); }
+              });
+            }, 900);
           }
           function putarBiasa() {
             if (audJalan) { berhenti(); return; }
@@ -3029,6 +3069,55 @@ src="https://www.facebook.com/tr?id=1655358052252483&ev=PageView&noscript=1"
     setTimeout(buka, 700);
   });
 })();
+</script>
+<div class="kepu" id="kepu" hidden role="dialog" aria-modal="true" aria-labelledby="kepuWah">
+  <div class="kepu-in">
+    <div class="kepu-top"><span>&#10003; Cuplikan selesai</span><button type="button" class="kepu-lagi" id="kepuLagi"><i>&#9654;</i>Dengar lagi</button></div>
+    <div class="kepu-wah" id="kepuWah"></div>
+    <div class="kepu-sub" id="kepuSub">Lagunya pasti menyentuh hatinya.</div>
+    <div class="kepu-harga"><div class="k" id="kepuK"></div><div class="n"><b id="kepuHarga"></b><s id="kepuNormal" hidden></s></div><p id="kepuBunga"></p></div>
+    <ul class="kepu-isi">
+      <li><span>&#9834;</span><span id="kepuDur">Lagu lengkap 2 menit, persis seperti yang kamu dengar</span></li>
+      <li class="v2"><span>&#10022;</span>Bonus versi kedua dengan aransemen berbeda</li>
+      <li><span>&#127873;</span><span id="kepuKado"></span></li>
+    </ul>
+    <div class="kepu-ul ulasan-mini" id="kepuUlasan" hidden></div>
+    <div class="kepu-tg" id="kepuTg" hidden></div>
+    <button type="button" class="kepu-cta" id="kepuCta"></button>
+    <div class="kepu-aman">&#128274; Pembayaran aman lewat Mayar</div>
+    <button type="button" class="kepu-balik" id="kepuBalik">Kembali ke lirik</button>
+  </div>
+</div>
+<script>
+// Versi kedua hanya untuk pesanan sebelum 1 Jan 2027 (sama dengan BATAS_DUA_VERSI di Code.gs).
+(function () {
+  if (Date.now() >= new Date("2027-01-01T00:00:00+07:00").getTime()) document.querySelectorAll(".v2").forEach((e) => { e.hidden = true; e.style.display = "none"; });
+})();
+// Layar keputusan setelah dengar sekilas selesai: pujian, harga terasa murah dan sepadan, satu tombol bayar.
+window.luKeputusan = function (o) {
+  const k = document.getElementById("kepu"), $ = (id) => document.getElementById(id);
+  $("kepuWah").innerHTML = "";
+  $("kepuWah").append("Wah\u2026 lagu untuk ");
+  const em = document.createElement("em"); em.textContent = o.nama; $("kepuWah").append(em, " dari cerita yang hanya kalian berdua tahu.");
+  $("kepuK").textContent = o.label || "HARGA";
+  $("kepuHarga").textContent = o.total;
+  $("kepuNormal").hidden = !o.normal; $("kepuNormal").textContent = o.normal || "";
+  $("kepuBunga").textContent = "Lebih murah dari sebuket bunga yang layu dalam 3 hari. Lagu ini bisa " + o.nama + " putar selamanya.";
+  $("kepuDur").textContent = "Lagu lengkap " + (o.durasi || "2 menit") + ", persis seperti yang kamu dengar";
+  $("kepuKado").textContent = "Halaman kado dengan lirik berjalan, siap dikirim ke " + o.nama;
+  const ul = document.getElementById("ulasanMini");
+  $("kepuUlasan").hidden = !(ul && !ul.hidden && ul.innerHTML.trim()); if (!$("kepuUlasan").hidden) $("kepuUlasan").innerHTML = ul.innerHTML;
+  const sk = document.getElementById("simpanKecil");
+  $("kepuTg").hidden = !(sk && sk.textContent); if (sk) $("kepuTg").textContent = "Lirik dan harga " + sk.textContent.charAt(0).toLowerCase() + sk.textContent.slice(1);
+  $("kepuCta").textContent = o.tombol;
+  const tutup = () => { k.classList.remove("on"); setTimeout(() => { k.hidden = true; document.body.style.overflow = ""; }, 300); };
+  $("kepuCta").onclick = () => { tutup(); o.bayar(); };
+  $("kepuLagi").onclick = () => { tutup(); o.lagi(); };
+  $("kepuBalik").onclick = tutup;
+  k.hidden = false; k.scrollTop = 0; document.body.style.overflow = "hidden";
+  requestAnimationFrame(() => k.classList.add("on"));
+  try { if (window.fbq) fbq("trackCustom", "LayarKeputusan"); } catch (e) {}
+};
 </script>
 <script>
 // Aturan kata berisiko (SAMA dengan cekLirikBerisiko di Code.gs).
