@@ -97,6 +97,8 @@
   .r-row select, .r-box textarea { display: block; width: 100%; margin-top: 6px; background: #08130E; color: var(--cream); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; font: inherit; font-size: 15px; }
   .r-box textarea { font-family: "Newsreader", serif; font-size: 16px; line-height: 1.6; resize: vertical; }
   .r-info { margin-top: 28px; color: var(--muted); font-size: 14px; }
+  .g-aman { margin-top: 10px; color: var(--muted); font-size: 13px; }
+  .g-tunggu { margin-top: 12px; color: var(--gold); font-size: 14px; }
   @media (max-width: 560px) { .r-row { grid-template-columns: 1fr; } }
   .u-err { color: #D9906A; font-size: 14px; min-height: 0; margin-bottom: 8px; }
   .u-err:empty { margin: 0; }
@@ -258,6 +260,16 @@ src="https://www.facebook.com/tr?id=1655358052252483&ev=PageView&noscript=1"
         </div>
       </div>
       <p class="r-info" id="revisiInfo" hidden></p>
+
+      <!-- Garansi revisi susulan: untuk pesanan tanpa garansi (sampai 7 hari setelah bayar) -->
+      <div class="r-box" id="garansiBox" hidden>
+        <h2 class="u-title" id="gJudul">Ingin ada yang diubah?</h2>
+        <p class="muted u-lead" id="gLead">Tambahkan <strong>garansi revisi 1x</strong>: ubah lirik, gaya musik, suasana, atau suara penyanyi, lalu kami buatkan ulang lagunya.</p>
+        <button type="button" class="btn" id="gBeli">Tambah garansi revisi &middot; Rp19.000</button>
+        <p class="g-aman">&#128274; Pembayaran aman lewat Mayar</p>
+        <p class="u-err" id="gErr"></p>
+        <p class="g-tunggu" id="gTunggu" hidden>Menunggu konfirmasi pembayaran&hellip; Form revisi akan terbuka otomatis di halaman ini setelah pembayaran berhasil.</p>
+      </div>
 
       <!-- Ulasan -->
       <div class="u-box" id="ulasanBox">
@@ -458,6 +470,7 @@ src="https://www.facebook.com/tr?id=1655358052252483&ev=PageView&noscript=1"
     tampilLirik(r.lirik || "");
     siapkanUlasan(r);
     siapkanRevisi(r);
+    siapkanGaransi(r);
     siapkanVideo(r);
     el("copyBtn").onclick = () => {
       const teks = (r.lirik || "").replace(/^\[.*\]$/gm, "").replace(/\n{3,}/g, "\n\n").trim();
@@ -551,7 +564,7 @@ src="https://www.facebook.com/tr?id=1655358052252483&ev=PageView&noscript=1"
     const rv = r.revisi;
     if (!rv) return;                                   // tanpa garansi: tidak ada apa-apa
     if (!rv.bisa) {
-      el("revisiInfo").textContent = rv.sudah ? "Ini lagu hasil revisi. Garansi revisi 1x sudah dipakai." : "Masa garansi revisi (3 hari) untuk lagu ini sudah berakhir.";
+      el("revisiInfo").textContent = rv.sudah ? "Ini lagu hasil revisi." : "Masa revisi (3 hari) untuk lagu ini sudah berakhir.";
       el("revisiInfo").hidden = false;
       return;
     }
@@ -581,6 +594,52 @@ src="https://www.facebook.com/tr?id=1655358052252483&ev=PageView&noscript=1"
         el("rErr").textContent = e.message && e.message !== "gagal" ? e.message : "Revisi belum terkirim. Silakan coba lagi.";
         el("rKirim").disabled = false;
         el("rKirim").textContent = "Kirim revisi";
+      }
+    };
+  }
+
+  // Garansi revisi susulan: tombol membuat tagihan Mayar Rp19.000 (harga dari server). Setelah lunas, halaman memuat ulang dan form revisi terbuka.
+  function siapkanGaransi(r) {
+    const g = r.beli_garansi;
+    if (!g) return;
+    const box = el("garansiBox");
+    box.hidden = false;
+    const labelBeli = (g.jenis === "lagi" ? "Revisi lagi" : "Tambah garansi revisi") + " \u00b7 Rp" + Number(g.harga || 19000).toLocaleString("id-ID");
+    el("gBeli").textContent = labelBeli;
+    if (g.jenis === "lagi") {
+      el("gJudul").textContent = "Masih ingin ada yang diubah?";
+      el("gLead").innerHTML = "Ajukan <strong>revisi tambahan 1x</strong>: ubah lirik, gaya musik, suasana, atau suara penyanyi, lalu kami buatkan ulang lagunya.";
+    }
+    if (location.hash === "#revisi") setTimeout(() => box.scrollIntoView({ behavior: "smooth", block: "start" }), 300);
+    const kembali = q.get("g") === "1";
+    if (g.menunggu && kembali) {
+      el("gTunggu").hidden = false;
+      const awal = Date.now();
+      const tunggu = async () => {
+        try {
+          const h = await (await fetch(apiUrl(""))).json();
+          if (h && h.revisi) { location.replace(location.pathname + "?p=" + encodeURIComponent(kode) + "&t=" + encodeURIComponent(token) + "#revisi"); return; }
+        } catch (e) {}
+        if (Date.now() - awal < 15 * 60e3) setTimeout(tunggu, 8000);
+        else el("gTunggu").textContent = "Pembayaran belum terkonfirmasi. Kalau sudah membayar, muat ulang halaman ini beberapa menit lagi, atau chat kami di WhatsApp.";
+      };
+      setTimeout(tunggu, 3000);
+    }
+    el("gBeli").onclick = async () => {
+      el("gErr").textContent = "";
+      el("gBeli").disabled = true;
+      el("gBeli").textContent = "Menyiapkan pembayaran...";
+      try {
+        const res = await fetch(API_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ aksi: "beli_garansi", p: kode, t: token }) });
+        const h = await res.json();
+        if (h && h.status === "ok" && h.invoice_url) { location.href = h.invoice_url; return; }
+        if (h && h.status === "sudah") { location.reload(); return; }
+        throw new Error((h && h.pesan) || "gagal");
+      } catch (e) {
+        el("gErr").textContent = e.message && e.message !== "gagal" ? e.message : "Pembayaran belum bisa disiapkan. Silakan coba lagi.";
+        el("gBeli").disabled = false;
+        el("gBeli").textContent = labelBeli;
       }
     };
   }
