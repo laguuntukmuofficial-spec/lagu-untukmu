@@ -97,6 +97,10 @@
   .r-row select, .r-box textarea { display: block; width: 100%; margin-top: 6px; background: #08130E; color: var(--cream); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; font: inherit; font-size: 15px; }
   .r-box textarea { font-family: "Newsreader", serif; font-size: 16px; line-height: 1.6; resize: vertical; }
   .r-info { margin-top: 28px; color: var(--muted); font-size: 14px; }
+  .r-upg { margin-top: 10px; padding: 12px; border-radius: 10px; border: 1px solid rgba(232,201,122,.45); background: rgba(232,201,122,.06); font-size: 13.5px; line-height: 1.5; color: var(--cream); }
+  .r-upg b { color: var(--gold); font-weight: 600; }
+  .r-upg small { display: block; margin-top: 6px; color: var(--muted); }
+  .r-upg-ok { margin: 0 0 10px; color: var(--gold); font-size: 14px; }
   .r-tips { margin: 8px 0 0; color: var(--muted); font-size: 13px; line-height: 1.5; }
   .r-cek div { margin-top: 10px; padding: 10px 12px; border-radius: 8px; font-size: 13.5px; line-height: 1.45; background: rgba(232,201,122,.10); color: #EAD9A8; }
   .r-cek div.bahaya { background: rgba(214,90,80,.14); color: #F2B5AE; }
@@ -590,8 +594,36 @@ src="https://www.facebook.com/tr?id=1655358052252483&ev=PageView&noscript=1"
     if (location.hash === "#revisi") setTimeout(() => el("revisiBox").scrollIntoView({ behavior: "smooth", block: "start" }), 300);
     el("rBuka").onclick = () => { el("rForm").hidden = false; el("rBuka").hidden = true; el("rLirik").focus(); };
     const asli = r.lirik || "";
+    const KUNCI_DRAF = "lu_draf_" + kode;
+    // Draf revisi yang disimpan sebelum membayar upgrade 3 menit: kembalikan ke form.
+    try {
+      const draf = JSON.parse(localStorage.getItem(KUNCI_DRAF) || "null");
+      if (draf && draf.lirik) {
+        el("rLirik").value = draf.lirik;
+        if (draf.gaya) el("rGaya").value = draf.gaya; if (draf.suasana) el("rSuasana").value = draf.suasana; if (draf.suara) el("rSuara").value = draf.suara;
+        el("rForm").hidden = false; el("rBuka").hidden = true;
+      }
+    } catch (e) {}
+    if ((rv.panjang || 1) > 1) {
+      const ok = document.createElement("p"); ok.className = "r-upg-ok";
+      ok.textContent = "\u2713 Lagu ini sudah menjadi versi lengkap 3 menit. Liriknya boleh lebih panjang, lalu kirim revisinya.";
+      el("rForm").insertBefore(ok, el("rForm").firstChild);
+    }
+    const up = rv.upgrade;
+    if (up && up.menunggu && q.get("u") === "1") {
+      const tunggu = document.createElement("p"); tunggu.className = "g-tunggu";
+      tunggu.textContent = "Menunggu konfirmasi pembayaran upgrade\u2026 Form akan diperbarui otomatis setelah pembayaran berhasil.";
+      el("rForm").insertBefore(tunggu, el("rForm").firstChild);
+      const awal = Date.now();
+      const cekUp = async () => {
+        try { const h = await (await fetch(apiUrl(""))).json(); if (h && h.revisi && (h.revisi.panjang || 1) > 1) { location.replace(location.pathname + "?p=" + encodeURIComponent(kode) + "&t=" + encodeURIComponent(token) + "#revisi"); return; } } catch (e) {}
+        if (Date.now() - awal < 15 * 60e3) setTimeout(cekUp, 8000);
+        else tunggu.textContent = "Pembayaran belum terkonfirmasi. Kalau sudah membayar, muat ulang halaman ini beberapa menit lagi, atau chat kami di WhatsApp.";
+      };
+      setTimeout(cekUp, 3000);
+    }
     let blokir = "";
-    const cekRevisi = () => { blokir = cekLirikRevisiUI(el("rLirik").value, asli); el("rReset").hidden = el("rLirik").value.trim() === asli.trim(); if (!blokir) el("rErr").textContent = ""; };
+    const cekRevisi = () => { blokir = cekLirikRevisiUI(el("rLirik").value, asli, rv.panjang || 1, up && !up.menunggu ? up : null, KUNCI_DRAF); el("rReset").hidden = el("rLirik").value.trim() === asli.trim(); if (!blokir) el("rErr").textContent = ""; };
     el("rLirik").addEventListener("input", cekRevisi);
     el("rReset").onclick = () => { el("rLirik").value = asli; el("rBantu").hidden = true; cekRevisi(); };
     cekRevisi();
@@ -608,7 +640,7 @@ src="https://www.facebook.com/tr?id=1655358052252483&ev=PageView&noscript=1"
           body: JSON.stringify({ aksi: "minta_revisi", p: kode, t: token, lirik: el("rLirik").value, gaya: el("rGaya").value, suasana: el("rSuasana").value, suara: el("rSuara").value })
         });
         const h = await res.json();
-        if (h && h.status === "ok") { location.reload(); return; }   // halaman langsung menampilkan proses pembuatan ulang
+        if (h && h.status === "ok") { try { localStorage.removeItem(KUNCI_DRAF); } catch (e) {} location.reload(); return; }   // halaman langsung menampilkan proses pembuatan ulang
         throw new Error((h && h.pesan) || "gagal");
       } catch (e) {
         el("rErr").textContent = e.message && e.message !== "gagal" ? e.message : "Revisi belum terkirim. Silakan coba lagi.";
@@ -641,16 +673,26 @@ src="https://www.facebook.com/tr?id=1655358052252483&ev=PageView&noscript=1"
     return hasil;
   }
   // Menulis peringatan di #rCek dan mengembalikan pesan penghalang ("" kalau boleh dikirim).
-  function cekLirikRevisiUI(baru, lama) {
+  function cekLirikRevisiUI(baru, lama, faktor, upgrade, kunciDraf) {
     const box = el("rCek"); box.innerHTML = "";
     const tulis = (teks, kecil, bahaya) => { const d = document.createElement("div"); if (bahaya) d.className = "bahaya"; d.textContent = "\u26A0 " + teks; if (kecil) { const s2 = document.createElement("small"); s2.textContent = kecil; d.appendChild(s2); } box.appendChild(d); return d; };
     if (baru.trim() === lama.trim()) return "";
     const b = ringkas(baru), l = ringkas(lama);
     let blok = "";
     if (l.tanda > 0 && b.tanda === 0) { blok = "Penanda bagian seperti [Bait] dan [Reff] terhapus."; tulis(blok, "Tambahkan lagi, atau tekan \u201CKembalikan lirik awal\u201D lalu ubah seperlunya.", true); }
-    if ((b.baris > l.baris + 4 && b.baris > l.baris * 1.25) || b.suku > l.suku * 1.35 + 20) {
+    const f = faktor || 1;
+    if ((b.baris > l.baris * f + 4 && b.baris > l.baris * f * 1.25) || b.suku > l.suku * f * 1.35 + 20) {
       blok = blok || "Lirik terlalu panjang untuk durasi lagunya.";
-      tulis("Lirik ini terlalu panjang untuk durasi lagunya (" + b.baris + " baris, lirik awal " + l.baris + " baris).", "Pendekkan dulu supaya tidak ada baris yang terlewat atau dinyanyikan terburu-buru.", true);
+      tulis("Lirik ini terlalu panjang untuk durasi lagunya (" + b.baris + " baris, lirik awal " + l.baris + " baris).", upgrade ? "Pendekkan liriknya, atau jadikan lagu versi lengkap 3 menit." : "Pendekkan dulu supaya tidak ada baris yang terlewat atau dinyanyikan terburu-buru.", true);
+      if (upgrade) {
+        const u = document.createElement("div"); u.className = "r-upg";
+        u.innerHTML = "<b>Ceritamu panjang?</b> Jadikan <b>versi lengkap 3 menit</b>, supaya semua baris tetap dinyanyikan dengan nyaman. Tidak mengurangi jatah revisimu.";
+        const bu = document.createElement("button"); bu.type = "button"; bu.className = "r-btn";
+        bu.textContent = "Jadikan 3 menit \u00b7 +Rp" + Number(upgrade.harga).toLocaleString("id-ID");
+        bu.onclick = () => beliUpgrade(bu, kunciDraf);
+        const aman = document.createElement("small"); aman.textContent = "\uD83D\uDD12 Pembayaran aman lewat Mayar. Lirik yang sedang kamu tulis tetap tersimpan.";
+        u.appendChild(document.createElement("br")); u.appendChild(bu); u.appendChild(aman); box.appendChild(u);
+      }
     }
     // Baris panjang: hanya pengingat
     const lamaSet = new Set(l.isi), panjang = [];
@@ -666,6 +708,19 @@ src="https://www.facebook.com/tr?id=1655358052252483&ev=PageView&noscript=1"
       box.appendChild(bb);
     }
     return blok;
+  }
+  async function beliUpgrade(tombol, kunciDraf) {
+    try { localStorage.setItem(kunciDraf, JSON.stringify({ lirik: el("rLirik").value, gaya: el("rGaya").value, suasana: el("rSuasana").value, suara: el("rSuara").value })); } catch (e) {}
+    const label = tombol.textContent; tombol.disabled = true; tombol.textContent = "Menyiapkan pembayaran...";
+    try {
+      const res = await fetch(API_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ aksi: "beli_upgrade", p: kode, t: token }) });
+      const h = await res.json();
+      if (h && h.status === "ok" && h.invoice_url) { location.href = h.invoice_url; return; }
+      throw new Error((h && h.pesan) || "gagal");
+    } catch (e) {
+      el("rErr").textContent = e.message && e.message !== "gagal" ? e.message : "Pembayaran belum bisa disiapkan. Silakan coba lagi.";
+      tombol.disabled = false; tombol.textContent = label;
+    }
   }
   async function bantuRevisi(nomor) {
     const box = el("rBantu"), ta = el("rLirik");
