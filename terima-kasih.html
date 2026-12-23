@@ -97,6 +97,15 @@
   .r-row select, .r-box textarea { display: block; width: 100%; margin-top: 6px; background: #08130E; color: var(--cream); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; font: inherit; font-size: 15px; }
   .r-box textarea { font-family: "Newsreader", serif; font-size: 16px; line-height: 1.6; resize: vertical; }
   .r-info { margin-top: 28px; color: var(--muted); font-size: 14px; }
+  .r-tips { margin: 8px 0 0; color: var(--muted); font-size: 13px; line-height: 1.5; }
+  .r-cek div { margin-top: 10px; padding: 10px 12px; border-radius: 8px; font-size: 13.5px; line-height: 1.45; background: rgba(232,201,122,.10); color: #EAD9A8; }
+  .r-cek div.bahaya { background: rgba(214,90,80,.14); color: #F2B5AE; }
+  .r-cek small { display: block; opacity: .8; margin-top: 3px; }
+  .r-bantu { margin-top: 10px; padding: 12px; border: 1px solid var(--line); border-radius: 10px; font-size: 13.5px; }
+  .r-bantu .bt-baru { color: var(--gold); margin: 2px 0 8px; }
+  .r-btn { margin-top: 8px; background: var(--gold); color: #0B1812; border: 0; border-radius: 999px; padding: 8px 16px; font: inherit; font-size: 13.5px; font-weight: 600; cursor: pointer; }
+  .r-btn.lain { background: transparent; color: var(--muted); border: 1px solid var(--line); margin-left: 6px; }
+  .r-reset { margin-top: 10px; background: none; border: 0; color: var(--muted); text-decoration: underline; font: inherit; font-size: 13px; cursor: pointer; padding: 0; }
   .g-aman { margin-top: 10px; color: var(--muted); font-size: 13px; }
   .g-tunggu { margin-top: 12px; color: var(--gold); font-size: 14px; }
   @media (max-width: 560px) { .r-row { grid-template-columns: 1fr; } }
@@ -235,11 +244,15 @@ src="https://www.facebook.com/tr?id=1655358052252483&ev=PageView&noscript=1"
       <!-- Revisi: hanya untuk pesanan dengan garansi revisi, maksimal 3 hari -->
       <div class="r-box" id="revisiBox" hidden>
         <h2 class="u-title">Ingin ada yang diubah?</h2>
-        <p class="muted u-lead">Anda memiliki <strong>garansi revisi 1x</strong>, berlaku sampai <span id="rBatas"></span>. Ubah lirik atau gaya musiknya, lalu kami buatkan ulang lagunya.</p>
+        <p class="muted u-lead">Anda punya <strong>1x revisi</strong>, berlaku sampai <span id="rBatas"></span>. Ubah lirik atau gaya musiknya, lalu kami buatkan ulang lagunya.</p>
         <button type="button" class="btn ghost" id="rBuka">Ajukan revisi</button>
         <div id="rForm" hidden>
           <label class="u-field">Lirik <span class="muted">(ubah bagian yang ingin diganti; biarkan tanda seperti [Reff])</span>
             <textarea id="rLirik" rows="12" maxlength="5000"></textarea></label>
+          <p class="r-tips">Ubah seperlunya saja. Jumlah dan panjang baris sebaiknya mirip lirik awal supaya enak dinyanyikan. Hindari unsur SARA, seksual, kekerasan, atau romansa dengan anak/masa sekolah, karena lagu akan gagal dibuat oleh sistem.</p>
+          <div id="rCek" class="r-cek"></div>
+          <div id="rBantu" class="r-bantu" hidden></div>
+          <button type="button" class="r-reset" id="rReset" hidden>Kembalikan lirik awal</button>
           <div class="r-row">
             <label class="u-field" style="margin:0">Gaya musik
               <select id="rGaya">
@@ -576,8 +589,15 @@ src="https://www.facebook.com/tr?id=1655358052252483&ev=PageView&noscript=1"
     if (rv.suara) el("rSuara").value = rv.suara;
     if (location.hash === "#revisi") setTimeout(() => el("revisiBox").scrollIntoView({ behavior: "smooth", block: "start" }), 300);
     el("rBuka").onclick = () => { el("rForm").hidden = false; el("rBuka").hidden = true; el("rLirik").focus(); };
+    const asli = r.lirik || "";
+    let blokir = "";
+    const cekRevisi = () => { blokir = cekLirikRevisiUI(el("rLirik").value, asli); el("rReset").hidden = el("rLirik").value.trim() === asli.trim(); if (!blokir) el("rErr").textContent = ""; };
+    el("rLirik").addEventListener("input", cekRevisi);
+    el("rReset").onclick = () => { el("rLirik").value = asli; el("rBantu").hidden = true; cekRevisi(); };
+    cekRevisi();
     el("rKirim").onclick = async () => {
       if (!el("rYakin").checked) { el("rErr").textContent = "Centang dulu pernyataan di atas."; return; }
+      if (blokir) { el("rErr").textContent = blokir; el("rCek").scrollIntoView({ behavior: "smooth", block: "center" }); return; }
       el("rErr").textContent = "";
       el("rKirim").disabled = true;
       el("rKirim").textContent = "Mengirim revisi...";
@@ -596,6 +616,84 @@ src="https://www.facebook.com/tr?id=1655358052252483&ev=PageView&noscript=1"
         el("rKirim").textContent = "Kirim revisi";
       }
     };
+  }
+
+  // ===== Pemeriksa lirik revisi (SAMA dengan cekLirikRevisi + cekLirikBerisiko di Code.gs) =====
+  const RE_ROM = /\b(pacar\w*|pacaran|kekasih\w*|menikah\w*|nikah\w*|kencan|ciuman|cium\w*|cinta\s+monyet|jatuh\s+cinta|mantan)\b/i;
+  const RE_ANK = /\b(sd|sekolah\s+dasar|tk|paud|smp|kelas\s*[1-9]|bocah|masa\s+kecil|waktu\s+kecil|anak\s+kecil|(?:usia|umur)\s*(?:[1-9]|1[0-7])\s*(?:tahun|thn))\b/i;
+  const RE_DWS = /(celana\s*dalam|pakaian\s*dalam|\bkancut\b|\bbeha\b|\bbh\b|\bkondom\w*|\bseks\w*|\bbercinta\b|\btelanjang\b|\bbugil\b|\bdesah\w*|\bpayudara\b|\bkelamin\b|\bperkosa\w*|\bmesum\b|\bcabul\b|\branjang\s+panas)/i;
+  const RE_KSR = /\b(narkoba|sabu|ganja|bunuh\w*|senjata|pistol|teroris\w*|mabuk)\b/i;
+  const sukuKata = (t) => String(t).toLowerCase().split(/[^a-z\u00e0-\u00ff']+/).reduce((n, w) => n + (w ? Math.max(1, (w.match(/[aiueo\u00e0-\u00ff]+/g) || []).length) : 0), 0);
+  const ringkas = (lirik) => {
+    const b = String(lirik || "").split(/\r?\n/).map((x) => x.trim()).filter(Boolean), ny = b.filter((x) => !/^\[.*\]$/.test(x));
+    return { baris: ny.length, tanda: b.length - ny.length, suku: ny.reduce((n, x) => n + sukuKata(x), 0), isi: ny };
+  };
+  function risikoLirik(lirik) {
+    const hasil = [];
+    String(lirik || "").split(/\r?\n/).forEach((x, no) => {
+      const t = x.trim();
+      if (!t || /^\[.*\]$/.test(t)) return;
+      const rom = t.match(RE_ROM), ank = t.match(RE_ANK), dws = t.match(RE_DWS), ksr = t.match(RE_KSR);
+      if ((rom && ank && !/teman\s+kecil/i.test(t)) || /pacar\w*\s+kecil/i.test(t)) hasil.push({ no: no + 1, baris: t, pesan: "\u201C" + (rom ? rom[0] : "pacar") + "\u201D bersama masa kecil/sekolah", saran: "\u201Cteman kecilku\u201D atau \u201Ccinta pertamaku sejak dulu\u201D" });
+      else if (dws) hasil.push({ no: no + 1, baris: t, pesan: "unsur dewasa", saran: "hal lucu atau manis yang lain" });
+      else if (ksr) hasil.push({ no: no + 1, baris: t, pesan: "kata \u201C" + ksr[0] + "\u201D", saran: "kata yang lebih lembut" });
+    });
+    return hasil;
+  }
+  // Menulis peringatan di #rCek dan mengembalikan pesan penghalang ("" kalau boleh dikirim).
+  function cekLirikRevisiUI(baru, lama) {
+    const box = el("rCek"); box.innerHTML = "";
+    const tulis = (teks, kecil, bahaya) => { const d = document.createElement("div"); if (bahaya) d.className = "bahaya"; d.textContent = "\u26A0 " + teks; if (kecil) { const s2 = document.createElement("small"); s2.textContent = kecil; d.appendChild(s2); } box.appendChild(d); return d; };
+    if (baru.trim() === lama.trim()) return "";
+    const b = ringkas(baru), l = ringkas(lama);
+    let blok = "";
+    if (l.tanda > 0 && b.tanda === 0) { blok = "Penanda bagian seperti [Bait] dan [Reff] terhapus."; tulis(blok, "Tambahkan lagi, atau tekan \u201CKembalikan lirik awal\u201D lalu ubah seperlunya.", true); }
+    if ((b.baris > l.baris + 4 && b.baris > l.baris * 1.25) || b.suku > l.suku * 1.35 + 20) {
+      blok = blok || "Lirik terlalu panjang untuk durasi lagunya.";
+      tulis("Lirik ini terlalu panjang untuk durasi lagunya (" + b.baris + " baris, lirik awal " + l.baris + " baris).", "Pendekkan dulu supaya tidak ada baris yang terlewat atau dinyanyikan terburu-buru.", true);
+    }
+    // Baris panjang: hanya pengingat
+    const lamaSet = new Set(l.isi), panjang = [];
+    String(baru).split(/\r?\n/).forEach((x, no) => { const t = x.trim(); if (!t || /^\[.*\]$/.test(t) || lamaSet.has(t)) return; const sk = sukuKata(t); if (sk > 14) panjang.push(no + 1); });
+    if (panjang.length) tulis("Baris " + panjang.slice(0, 3).join(", ") + (panjang.length > 3 ? " (dan " + (panjang.length - 3) + " lainnya)" : "") + " cukup panjang. Mungkin terdengar terburu-buru saat dinyanyikan.", "Ini hanya pengingat, revisi tetap bisa dikirim.");
+    const rs = risikoLirik(baru);
+    rs.forEach((r) => tulis("Baris " + r.no + " akan membuat lagu gagal dibuat oleh sistem: \u201C" + r.baris + "\u201D (" + r.pesan + ").", "Ubah baris ini dulu, misalnya dengan " + r.saran + ".", true));
+    if (rs.length) {
+      blok = blok || "Ada baris yang akan membuat lagu gagal dibuat. Ubah dulu barisnya.";
+      const bb = document.createElement("button"); bb.type = "button"; bb.className = "r-btn";
+      bb.textContent = "\u2728 Bantu ubahkan " + (rs.length > 1 ? rs.length + " baris ini" : "baris ini");
+      bb.onclick = () => bantuRevisi(rs.map((r) => r.no));
+      box.appendChild(bb);
+    }
+    return blok;
+  }
+  async function bantuRevisi(nomor) {
+    const box = el("rBantu"), ta = el("rLirik");
+    box.hidden = false; box.textContent = "\u2728 Sedang mencarikan kata pengganti\u2026";
+    let j = null;
+    try {
+      const res = await fetch(API_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({ aksi: "bantu_lirik", p: kode, t: token, lirik: ta.value, baris: nomor }) });
+      j = await res.json();
+    } catch (e) { j = null; }
+    if (!j || j.status !== "ok") { box.textContent = (j && j.pesan) || "Saran belum bisa dibuat. Coba lagi, atau ubah barisnya sendiri."; return; }
+    box.innerHTML = "";
+    const jd = document.createElement("div"); jd.textContent = "Saran pengganti (baris lain tidak berubah):"; jd.style.marginBottom = "8px"; box.appendChild(jd);
+    j.ganti.forEach((g) => {
+      const a = document.createElement("div"); a.textContent = "Baris " + g.no + ": " + g.lama; a.style.opacity = ".75";
+      const b2 = document.createElement("div"); b2.className = "bt-baru"; b2.textContent = "\u2192 " + g.baru;
+      box.appendChild(a); box.appendChild(b2);
+    });
+    const pakai = document.createElement("button"); pakai.type = "button"; pakai.className = "r-btn"; pakai.textContent = "Pakai saran ini";
+    const lain = document.createElement("button"); lain.type = "button"; lain.className = "r-btn lain"; lain.textContent = "Ubah sendiri";
+    pakai.onclick = () => {
+      const baris = ta.value.split(/\r?\n/);
+      j.ganti.forEach((g) => { const lama = String(g.lama).trim(); baris.forEach((x, i) => { if (x.trim() === lama) baris[i] = g.baru; }); });
+      ta.value = baris.join("\n"); ta.dispatchEvent(new Event("input", { bubbles: true }));
+      box.textContent = "\u2713 Lirik sudah diubah. Periksa lagi sebelum mengirim revisi.";
+    };
+    lain.onclick = () => { box.hidden = true; ta.focus(); };
+    box.appendChild(pakai); box.appendChild(lain);
   }
 
   // Garansi revisi susulan: tombol membuat tagihan Mayar Rp19.000 (harga dari server). Setelah lunas, halaman memuat ulang dan form revisi terbuka.
