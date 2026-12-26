@@ -507,6 +507,14 @@
   .t-tenggat.mepet { font-weight: 600; }
   .pay-sub { font-size: 13px; color: var(--muted); text-align: center; margin-top: 8px; }
   .pay-tenggat { font-size: 14px; color: #E8C97A; text-align: center; margin: 4px 0 12px; }
+  .tawar3 { background: #2A2410; border: 1px solid #5A4A1A; border-radius: 10px; padding: 14px; text-align: left; margin: 12px 0 6px; }
+  .tawar3 p.t3-j { color: #E8C97A; font-weight: 600; margin: 0 0 4px; }
+  .t3-s, .t3-n { font-size: 13px; color: #C9BFA8; line-height: 1.5; margin: 0 0 8px; }
+  .t3-n { margin: 8px 0 0; font-size: 12px; }
+  .t3-bait { white-space: pre-line; font-family: "Newsreader", serif; font-style: italic; color: var(--cream); border-left: 2px solid #C9A85C; padding: 4px 0 4px 12px; margin: 6px 0 10px; font-size: 15px; line-height: 1.55; }
+  .tawar3 .t3-btn { width: 100%; justify-content: center; margin-top: 0; font-size: 15px; white-space: nowrap; }
+  .t3-err { color: #F0A090; font-size: 13px; margin: 6px 0 0; }
+  .t3-ok { color: #A8D5A0; font-size: 14px; margin: 0; }
   .urg { background: #2A2410; border: 1px solid #5A4A1A; border-radius: 10px; padding: 12px 14px; text-align: left; margin: 14px 0 4px; }
   .urg-l { font-size: 13px; color: #E8C97A; }
   .urg-cd { font-family: "Newsreader", serif; font-size: 24px; color: var(--cream); margin: 2px 0 4px; }
@@ -1398,6 +1406,14 @@ src="https://www.facebook.com/tr?id=1655358052252483&ev=PageView&noscript=1"
       <div class="lirik-undo" id="lirikUndo" hidden><span>&#10003; Lirik dikembalikan ke aslinya.</span> <button type="button" id="undoLyric">Batalkan</button></div>
       <div class="lirik-kunci" id="lirikKunci" hidden>&#128274; Lirik terkunci, lagumu dibuat dari lirik ini.</div>
       <p class="form-msg" id="lyricMsg"></p>
+      <div class="tawar3" id="tawar3" hidden>
+        <p class="t3-j">&#10024; <span id="t3Judul">Ceritamu banyak dan indah</span></p>
+        <p class="t3-s">Supaya semua kenangannya masuk ke lagu, jadikan versi lengkap <b>3 menit</b> dengan satu bait baru yang sudah kami tulis:</p>
+        <div class="t3-bait" id="t3Bait"></div>
+        <button type="button" class="btn t3-btn" id="t3Btn">Jadikan 3 menit</button>
+        <p class="t3-n">Tidak wajib. Lirik 2 menit di atas tetap utuh dan semuanya dinyanyikan.</p>
+        <p class="t3-err" id="t3Err"></p>
+      </div>
       <div class="cup" id="cupCard" hidden>
         <div id="cupAwal">
           <div class="cup-head"><span class="cup-ic" aria-hidden="true">&#127911;</span><div><b id="cupJudul">Dengar sekilas lagumu</b></div></div>
@@ -2512,6 +2528,7 @@ src="https://www.facebook.com/tr?id=1655358052252483&ev=PageView&noscript=1"
           });
           const jl = rl.ok ? await rl.json() : null;
           if (jl && jl.lirik) result.lirik = jl.lirik;
+          if (jl && jl.tawar3) result.tawar3 = jl.tawar3;
           window.__luCup = !!(jl && jl.cuplikan === true);
         } catch (lirikErr) { /* lirik terlambat: lanjut tanpa pratinjau */ }
         clearTimeout(batas);
@@ -2601,7 +2618,7 @@ src="https://www.facebook.com/tr?id=1655358052252483&ev=PageView&noscript=1"
           lyricBox.value = lirik;
           document.getElementById("lyricWrap").hidden = false;
         }
-        const liriAwal = lyricBox.value;
+        let liriAwal = lyricBox.value;
         const lyricMsg = document.getElementById("lyricMsg");
         const resetBtn = document.getElementById("resetLyric");
         // Perkiraan suku kata bahasa Indonesia: hitung bunyi vokal, diftong (ai, au, oi, ei) di akhir kata dihitung satu.
@@ -2611,7 +2628,7 @@ src="https://www.facebook.com/tr?id=1655358052252483&ev=PageView&noscript=1"
           return n + Math.max(v, /[a-z]/.test(w) ? 1 : 0);
         }, 0);
         const barisLirik = (t) => String(t).split(/\r?\n/).map((x) => x.trim()).filter((x) => x && !/^\[.*\]$/.test(x));
-        const asliBaris = barisLirik(liriAwal);
+        let asliBaris = barisLirik(liriAwal);
         const cekEl = document.getElementById("lirikCek"), banyakEl = document.getElementById("lirikBanyak");
         const undoEl = document.getElementById("lirikUndo");
         let simpananUndo = null, timerUndo = null;
@@ -2663,6 +2680,44 @@ src="https://www.facebook.com/tr?id=1655358052252483&ev=PageView&noscript=1"
           cekPanjang();
         });
         cekPanjang();   // langsung periksa lirik awal juga (misalnya cerita pembeli memuat kata yang tidak diizinkan)
+        // Cerita padat: tawarkan versi 3 menit. Bait tambahan sudah ditulis; harga dan link bayar baru dari server.
+        (function tawarkan3() {
+          const box = document.getElementById("tawar3");
+          box.hidden = true;
+          const t = result.tawar3;
+          if (!t || !t.bait || gratis || tertunda) return;
+          const rpT = (n) => "Rp" + Number(n).toLocaleString("id-ID");
+          const nm3 = String(data.nama_penerima || "").replace(/\(.*?\)/g, "").trim() || "dia";
+          document.getElementById("t3Judul").textContent = "Ceritamu tentang " + nm3 + " banyak dan indah";
+          document.getElementById("t3Bait").textContent = t.bait;
+          const b3 = document.getElementById("t3Btn"), err3 = document.getElementById("t3Err");
+          const teks3 = "Jadikan 3 menit \u00b7 +" + rpT(t.tambah);
+          b3.textContent = teks3; b3.disabled = false; err3.textContent = "";
+          box.hidden = false;
+          b3.onclick = async () => {
+            b3.disabled = true; b3.textContent = "Menyiapkan versi 3 menit\u2026"; err3.textContent = "";
+            try {
+              const r = await fetch(WEBHOOK_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" },
+                body: JSON.stringify({ aksi: "upgrade_durasi", invoice_url: url, lirik: lyricBox.value }) });
+              const j = r.ok ? await r.json() : null;
+              if (!j || j.status !== "ok") { const e = new Error("gagal"); e.pesan = j && j.pesan; throw e; }
+              let baru = "";
+              try { baru = decodeURIComponent(String(j.lirik).replace(/\+/g, " ")); } catch (eD) { baru = j.lirik; }
+              lyricBox.value = baru; liriAwal = baru; asliBaris = barisLirik(baru);
+              window.__luUrlBaru = j.invoice_url; payBtn.href = j.invoice_url; result.snap = null;
+              const hb = rpT(j.harga);
+              document.getElementById("totalHarga").textContent = hb;
+              payBtn.textContent = payBtn.textContent.replace(/Rp[\d.,]+/, hb);
+              const r3 = form.querySelector('input[name="durasi"][value="3 menit"]'); if (r3) r3.checked = true;
+              const kd = document.getElementById("kepuDur"); if (kd) kd.textContent = "Lagu lengkap 3 menit dengan bait tambahan";
+              box.innerHTML = '<p class="t3-ok">\u2713 Jadi versi lengkap 3 menit. Bait barunya sudah masuk ke lirik di atas.</p>';
+              cekPanjang();
+            } catch (e3) {
+              b3.disabled = false; b3.textContent = teks3;
+              err3.textContent = e3.pesan || "Belum berhasil. Coba lagi sebentar, atau lanjutkan dengan 2 menit.";
+            }
+          };
+        })();
         function kembalikan() {
           simpananUndo = lyricBox.value;
           lyricBox.value = liriAwal;
@@ -3220,6 +3275,7 @@ window.luKeputusan = function (o) {
     return janji;
   };
   window.luBayar = (url, sn) => {
+    url = window.__luUrlBaru || url;   // link baru setelah pembeli memilih versi 3 menit
     if (!sn || !sn.token) { window.location.href = url; return; }
     window.luMuatSnap(sn).then(() => {
       try {
