@@ -432,6 +432,18 @@
   .addon:hover { border-color: #C9A85C; }
   .addon:has(input:checked) { border: 2px solid #E8C97A; background: #33301C; }
   .total-box { margin: 4px 0 6px; }
+  .kejutan { display: flex; gap: 12px; align-items: flex-start; background: linear-gradient(135deg, #2E2612, #1C2A20); border: 1px solid #C9A85C; border-radius: 12px; padding: 12px 14px; margin: 0 0 12px; animation: kjMuncul .6s ease; }
+  .kejutan .kj-ik { font-size: 26px; line-height: 1; }
+  .kejutan b { display: block; color: #E8C97A; font-size: 15px; margin-bottom: 2px; }
+  .kejutan span { font-size: 13px; color: #C9BFA8; line-height: 1.45; }
+  .kejutan span b { display: inline; font-size: 13px; }
+  @keyframes kjMuncul { from { transform: scale(.96); opacity: 0; } to { transform: none; opacity: 1; } }
+  .rinci-wrap.aktif { border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; margin: 6px 0 10px; }
+  .rinci .r { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; font-size: 14px; color: #C9D2CB; padding: 4px 0; }
+  .rinci .r s { color: #D9906A; margin-right: 8px; font-size: 13px; }
+  .rinci .r.kode { color: #E8C97A; }
+  .rinci-wrap.aktif .total-box { border-top: 1px dashed #3a4a40; margin: 8px 0 0; padding-top: 8px; }
+  .t-hemat { display: inline-block; margin-top: 6px; font-size: 12px; font-weight: 600; background: #C9A85C; color: #11231B; padding: 3px 10px; border-radius: 20px; }
   .t-label { font-size: 15px; color: var(--muted); margin-bottom: 2px; }
   .t-was-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 2px; }
   .t-was { font-family: "Newsreader", serif; font-style: italic; font-size: 22px; color: #D9906A; text-decoration: line-through; text-decoration-thickness: 2px; text-decoration-color: #D9906A; }
@@ -1275,6 +1287,11 @@ src="https://www.facebook.com/tr?id=1655358052252483&ev=PageView&noscript=1"
             <span class="addon-desc">Setelah lagu jadi, kamu bisa meminta 1x revisi dalam 3 hari, <strong>khusus untuk lirik dan gaya musik</strong>, dengan penerima dan momen yang sama. Tanpa garansi ini, lagu tidak bisa direvisi.</span></span>
           </label>
 
+          <div class="kejutan" id="kejutan" hidden>
+            <div class="kj-ik">&#127873;</div>
+            <div><b>Kejutan! Kamu dapat kado tahun baru dari kami</b>
+            <span id="kejutanT">Ini potongan Rp10.000 untukmu.</span></div>
+          </div>
           <div class="promo-box">
             <span class="label-text">Punya kode promo atau kode teman? <span class="promo-opt">(opsional)</span></span>
             <div class="promo-row">
@@ -1285,12 +1302,16 @@ src="https://www.facebook.com/tr?id=1655358052252483&ev=PageView&noscript=1"
             <div class="hadiah-pilih" id="hadiahPilih" hidden></div>
           </div>
 
+          <div class="rinci-wrap" id="rinciWrap">
+          <div class="rinci" id="rinci" hidden></div>
           <div class="total-box">
             <div class="t-label">Total</div>
             <span class="t-naik" id="totalNaik" hidden></span>
             <div class="t-was-row" id="totalWasRow" hidden><span class="t-was" id="totalWas"></span><span class="save-pill" id="totalSave"></span></div>
             <div class="t-amt kosong" id="totalHarga">Pilih durasi dulu</div>
+            <span class="t-hemat" id="totalHemat" hidden></span>
             <span class="t-tenggat" id="tTenggat" hidden></span>
+          </div>
           </div>
 
           <label class="field">
@@ -1818,7 +1839,12 @@ src="https://www.facebook.com/tr?id=1655358052252483&ev=PageView&noscript=1"
     const wasRow = document.getElementById("totalWasRow");
     const naik = document.getElementById("totalNaik");
     if (promo && promo.tipe === "hadiah" && !hadiahBox.contains(document.activeElement)) renderHadiah();
-    if (!d) { el.textContent = "Pilih durasi dulu"; el.classList.add("kosong"); wasRow.hidden = true; naik.hidden = true; return; }
+    if (!d) {
+      el.textContent = "Pilih durasi dulu"; el.classList.add("kosong"); wasRow.hidden = true; naik.hidden = true;
+      document.getElementById("rinci").hidden = true; document.getElementById("rinciWrap").classList.remove("aktif");
+      document.getElementById("totalHemat").hidden = true; document.getElementById("kejutan").hidden = true;
+      return;
+    }
     document.getElementById("hargaGaransi").textContent = "+Rp" + GARANSI[d].toLocaleString("id-ID");
     const sub = HARGA[d] + (form.elements["garansi"].checked ? GARANSI[d] : 0) + (kadoAktif() ? HARGA_KADO : 0) + (kirimAktif() ? HARGA_KIRIM : 0);
     const pot = hitungPotongan(sub, d);
@@ -1828,6 +1854,39 @@ src="https://www.facebook.com/tr?id=1655358052252483&ev=PageView&noscript=1"
     if (pot) {
       document.getElementById("totalWas").textContent = rp(sub);
       document.getElementById("totalSave").textContent = "Hemat " + rp(pot);
+    }
+    // Rincian (kode potongan/persen/teman): harga normal dicoret, tambahan, baris kode, lalu total + hemat dari harga normal.
+    const rinci = document.getElementById("rinci"), wrap = document.getElementById("rinciWrap"), hematEl = document.getElementById("totalHemat");
+    const pakaiRinci = !!(pot && promo && promo.tipe !== "hadiah" && promo.jenis !== "gratis");
+    rinci.hidden = !pakaiRinci; wrap.classList.toggle("aktif", pakaiRinci); hematEl.hidden = !pakaiRinci;
+    if (pakaiRinci) { const tg = document.getElementById("tTenggat"); if (tg) tg.hidden = true; }   // rincian sudah memuat hemat
+    if (pakaiRinci) {
+      const iD = { "1 menit": 0, "2 menit": 1, "3 menit": 2 }[d];
+      const normalLagu = NORMAL[iD === undefined ? 1 : iD];
+      const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+      const baris = (kiri, kanan, cls) => '<div class="r' + (cls ? " " + cls : "") + '"><span>' + kiri + "</span><span>" + kanan + "</span></div>";
+      let html = baris("Lagu personal " + d, (normalLagu > HARGA[d] ? "<s>" + rp(normalLagu) + "</s>" : "") + rp(HARGA[d]));
+      if (form.elements["garansi"].checked) html += baris("Garansi revisi 1x", "+" + rp(GARANSI[d]));
+      if (kadoAktif()) html += baris("Halaman kado", "+" + rp(HARGA_KADO));
+      if (kirimAktif()) html += baris("Kirim tepat waktu", "+" + rp(HARGA_KIRIM));
+      html += baris((promo.kode === window.__kodeKejutan ? "&#127873; " : "") + "Kode " + esc(promo.kode), "\u2212" + rp(pot), "kode");
+      rinci.innerHTML = html;
+      wasRow.hidden = true;
+      const normalTotal = normalLagu + (form.elements["garansi"].checked ? GARANSI[d] : 0) + (kadoAktif() ? NORMAL_KADO : 0) + (kirimAktif() ? HARGA_KIRIM : 0);
+      hematEl.textContent = "Hemat " + rp(normalTotal - (sub - pot)) + " dari harga normal";
+      hematEl.hidden = normalTotal - (sub - pot) <= pot;
+      if (hematEl.hidden) { wasRow.hidden = false; }
+    }
+    // Kotak kejutan: kode otomatis untuk semua pengunjung, dengan nama penerima dari form.
+    const kj = document.getElementById("kejutan");
+    const adaKejutan = !!(promo && window.__kodeKejutan && promo.kode === window.__kodeKejutan && pot);
+    kj.hidden = !adaKejutan;
+    if (adaKejutan) {
+      const nmK = String(form.elements["nama_penerima"] ? form.elements["nama_penerima"].value : "").replace(/\(.*?\)/g, "").trim();
+      const tK = document.getElementById("kejutanT");
+      tK.textContent = "";
+      if (nmK) { tK.append("Karena sudah menyiapkan kado untuk "); const bN = document.createElement("b"); bN.textContent = nmK; tK.append(bN, ", ini potongan " + rp(pot) + " untukmu."); }
+      else tK.textContent = "Ini potongan " + rp(pot) + " untukmu.";
     }
     const n = Number(d.charAt(0));
     const dapatNaik = promo && promo.tipe === "hadiah" && pilihanHadiah() === "naik" && n < 3;
@@ -1934,10 +1993,18 @@ src="https://www.facebook.com/tr?id=1655358052252483&ev=PageView&noscript=1"
   // Link dengan kode otomatis, misalnya laguuntukmu.com/?kode=TEMANBARU
   (function () {
     const kodeLink = (new URLSearchParams(location.search).get("kode") || "").trim().toUpperCase().replace(/[^A-Z0-9-]/g, "").slice(0, 30);
-    if (!kodeLink) return;
-    promoInput.value = kodeLink;
-    pakaiPromo();
+    if (kodeLink) { promoInput.value = kodeLink; pakaiPromo(); return; }
+    // Tanpa kode di link: pasang kode kejutan otomatis kalau sedang ada (diatur di server).
+    fetch(WEBHOOK_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ aksi: "promo_otomatis" }) })
+      .then((r) => r.json()).then((r) => {
+        if (!r || r.status !== "ok" || !r.kode || promo || promoInput.value.trim()) return;
+        window.__kodeKejutan = r.kode;
+        promoInput.value = r.kode;
+        pakaiPromo();
+      }).catch(() => {});
   })();
+  // Nama penerima diketik/diubah: perbarui kalimat di kotak kejutan.
+  if (form.elements["nama_penerima"]) form.elements["nama_penerima"].addEventListener("input", () => { if (window.__kodeKejutan && promo) updateTotal(); });
 
   // Penghitung karakter untuk kolom kenangan.
   const kenEl = document.getElementById("kenangan");
