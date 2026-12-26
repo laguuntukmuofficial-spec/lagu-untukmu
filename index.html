@@ -2551,6 +2551,10 @@ src="https://www.facebook.com/tr?id=1655358052252483&ev=PageView&noscript=1"
         document.getElementById("confirmEmail").textContent = data.email;
         const payBtn = document.getElementById("payNowBtn");
         payBtn.href = url;
+        if (result.snap && result.snap.token && !gratis) {
+          window.luMuatSnap(result.snap).catch(() => {});
+          document.querySelectorAll(".sl-info, .kepu-aman").forEach((x) => { x.innerHTML = "&#128274; Pembayaran aman lewat Midtrans"; });
+        }
         document.getElementById("confirmEmailP").hidden = gratis;
         document.getElementById("gratisNote").hidden = !gratis;
         const pt = document.getElementById("payTenggat");
@@ -2717,7 +2721,7 @@ src="https://www.facebook.com/tr?id=1655358052252483&ev=PageView&noscript=1"
               lyricMsg.textContent = "Tersimpan. Link pembayaran akan kami kirim ke emailmu begitu sistem pembayaran pulih.";
               payBtn.textContent = "Lirik tersimpan \u2713";
             }
-            if (!gratis) { ev.preventDefault(); tampilSelamat(() => { window.location.href = url; }); }
+            if (!gratis) { ev.preventDefault(); tampilSelamat(() => { window.luBayar(url, result.snap); }); }
             return; // tidak diubah: tampilkan ucapan hemat sebentar, lalu ke halaman bayar
           }
           ev.preventDefault();
@@ -2763,10 +2767,10 @@ src="https://www.facebook.com/tr?id=1655358052252483&ev=PageView&noscript=1"
             }
             payBtn.textContent = teksAsal;
             payBtn.style.pointerEvents = "";
-            tampilSelamat(() => { window.location.href = url; });
-            // Kalau browser tidak pindah halaman sendiri, tombol jadi link biasa ke halaman bayar.
+            tampilSelamat(() => { window.luBayar(url, result.snap); });
+            // Kalau browser tidak pindah halaman sendiri, tombol jadi link biasa ke halaman bayar (tidak untuk pop-up Midtrans).
             setTimeout(() => {
-              payBtn.onclick = null;
+              if (!(result.snap && result.snap.token)) payBtn.onclick = null;
               payBtn.textContent = teksAsal;
               payBtn.style.pointerEvents = "";
             }, 4000);
@@ -3057,6 +3061,14 @@ src="https://www.facebook.com/tr?id=1655358052252483&ev=PageView&noscript=1"
     tm = setTimeout(go, 3000);
     document.getElementById("slLanjut").onclick = go;
   };
+  // Pop-up Midtrans ditutup tanpa bayar: tanya alasannya sekali (sama seperti kembali dari halaman bayar).
+  window.luAlasanBuka = (u) => {
+    let a = "";
+    try { a = sessionStorage.getItem("lu_pay_asked") || ""; } catch (x) {}
+    if (!u || a === u || document.getElementById("confirmOverlay").hidden) return;
+    urlPesanan = u; tandai();
+    setTimeout(buka, 500);
+  };
   // Kembali dari halaman bayar lewat tombol back: tanya sekali (maksimal 30 menit setelah klik bayar).
   window.addEventListener("pageshow", (e) => {
     if (!e.persisted) return;
@@ -3187,6 +3199,42 @@ window.luKeputusan = function (o) {
   const t = document.getElementById("lyricPreview");
   if (!t) return;
   ["copy", "cut", "dragstart", "contextmenu"].forEach((ev) => t.addEventListener(ev, (e) => e.preventDefault()));
+})();
+</script>
+<script>
+/* Pop-up pembayaran Midtrans Snap: pembeli tetap di laguuntukmu.com. Tanpa data snap -> pindah ke halaman bayar seperti biasa. */
+(function () {
+  let janji = null;
+  window.luMuatSnap = (sn) => {
+    if (window.snap && window.snap.pay) return Promise.resolve();
+    if (janji) return janji;
+    janji = new Promise((ok, gagal) => {
+      const s = document.createElement("script");
+      s.src = sn.prod ? "https://app.midtrans.com/snap/snap.js" : "https://app.sandbox.midtrans.com/snap/snap.js";
+      s.setAttribute("data-client-key", sn.key);
+      const batas = setTimeout(() => gagal(new Error("snap timeout")), 10000);
+      s.onload = () => { clearTimeout(batas); window.snap && window.snap.pay ? ok() : gagal(new Error("snap kosong")); };
+      s.onerror = () => { clearTimeout(batas); gagal(new Error("snap gagal dimuat")); };
+      document.head.appendChild(s);
+    }).catch((e) => { janji = null; throw e; });
+    return janji;
+  };
+  window.luBayar = (url, sn) => {
+    if (!sn || !sn.token) { window.location.href = url; return; }
+    window.luMuatSnap(sn).then(() => {
+      try {
+        window.snap.pay(sn.token, {
+          onSuccess: () => { window.location.href = sn.selesai; },
+          onPending: () => {
+            const m = document.getElementById("lyricMsg");
+            if (m) m.textContent = "Selesaikan pembayaran sesuai petunjuk tadi. Link pembayaran juga sudah kami kirim ke emailmu, dan lagu langsung dibuat begitu pembayaran masuk.";
+          },
+          onError: () => { window.location.href = url; },
+          onClose: () => { if (window.luAlasanBuka) window.luAlasanBuka(url); }
+        });
+      } catch (e) { window.location.href = url; }
+    }).catch(() => { window.location.href = url; });
+  };
 })();
 </script>
 </body>
