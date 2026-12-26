@@ -432,6 +432,10 @@
   .addon:hover { border-color: #C9A85C; }
   .addon:has(input:checked) { border: 2px solid #E8C97A; background: #33301C; }
   .total-box { margin: 4px 0 6px; }
+  .hero-voucher { display: flex; align-items: center; justify-content: center; gap: 7px; width: fit-content; max-width: 100%; margin: 16px auto 0; padding: 8px 14px; white-space: nowrap; border: 1px solid rgba(232,201,122,.35); border-radius: 999px; background: rgba(232,201,122,.06); color: #C9D2CB; font-size: 13px; text-decoration: none; line-height: 1.35; text-align: left; }
+  .hero-voucher b { color: #E8C97A; font-weight: 600; white-space: nowrap; }
+  .hero-voucher:hover { background: rgba(232,201,122,.12); }
+  @media (max-width: 379px) { .hero-voucher { white-space: normal; } }
   .kejutan { display: flex; gap: 12px; align-items: flex-start; background: linear-gradient(135deg, #2E2612, #1C2A20); border: 1px solid #C9A85C; border-radius: 12px; padding: 12px 14px; margin: 0 0 12px; animation: kjMuncul .6s ease; }
   .kejutan .kj-ik { font-size: 26px; line-height: 1; }
   .kejutan b { display: block; color: #E8C97A; font-size: 15px; margin-bottom: 2px; }
@@ -840,6 +844,7 @@ src="https://www.facebook.com/tr?id=1655358052252483&ev=PageView&noscript=1"
         <span class="hp-text"><span id="heroPlayLabel">Dengarkan contohnya</span><small>&ldquo;Biar Lagu Ini&rdquo; &middot; 2 menit</small></span>
       </button>
     </div>
+    <a class="hero-voucher" href="voucher.html"><span>&#127873;</span><span>Bingung cari kado? <b>Hadiahkan voucher lagu &rarr;</b></span></a>
     <div class="hero-untung">
       <div class="hu-harga"><span class="un-pill untung-promo">&#10022; <span class="untung-nama">Harga perdana</span></span> <s class="normal-2">Rp99.000</s> <b class="amt-2">Rp49.000</b></div>
       <ul class="hu-list">
@@ -1522,6 +1527,7 @@ src="https://www.facebook.com/tr?id=1655358052252483&ev=PageView&noscript=1"
   <div class="wrap footer-row">
     <div class="serif footer-brand"><img src="logo-monogram-krem.png" alt="" width="68" height="40">lagu untukmu.</div>
     <div class="footer-links">
+      <a href="voucher.html">Voucher hadiah</a>
       <a href="syarat-ketentuan.html">Syarat &amp; Ketentuan</a>
       <a href="kebijakan-privasi.html">Kebijakan Privasi</a>
       <a href="kebijakan-refund.html">Kebijakan Refund</a>
@@ -1804,6 +1810,11 @@ src="https://www.facebook.com/tr?id=1655358052252483&ev=PageView&noscript=1"
   function hitungPotongan(sub, durasi) {
     if (!promo) return 0;
     if (promo.jenis === "gratis") return sub;
+    // Voucher lagu N menit: lagunya gratis; lagu lebih panjang bayar selisih; tambahan tetap dibayar (sama dengan Code.gs).
+    if (promo.jenis === "voucher") {
+      const dn = durasi ? Number(durasi.charAt(0)) : Number(promo.nilai);
+      return Math.min(sub, HARGA[Math.min(dn, Number(promo.nilai) || 2) + " menit"] || 0);
+    }
     let p;
     if (promo.tipe === "hadiah") {
       if (pilihanHadiah() === "naik" && durasi && durasi.charAt(0) !== "3") return 0;
@@ -1871,7 +1882,7 @@ src="https://www.facebook.com/tr?id=1655358052252483&ev=PageView&noscript=1"
       if (form.elements["garansi"].checked) html += baris("Garansi revisi 1x", "+" + rp(GARANSI[d]));
       if (kadoAktif()) html += baris("Halaman kado", "+" + rp(HARGA_KADO));
       if (kirimAktif()) html += baris("Kirim tepat waktu", "+" + rp(HARGA_KIRIM));
-      html += baris((promo.kode === window.__kodeKejutan ? "&#127873; " : "") + "Kode " + esc(promo.kode), "\u2212" + rp(pot), "kode");
+      html += baris(promo.jenis === "voucher" ? "&#127903; Voucher lagu " + promo.nilai + " menit" : (promo.kode === window.__kodeKejutan ? "&#127873; " : "") + "Kode " + esc(promo.kode), "\u2212" + rp(pot), "kode");
       rinci.innerHTML = html;
       wasRow.hidden = true;
       const normalTotal = normalLagu + (form.elements["garansi"].checked ? GARANSI[d] : 0) + (kadoAktif() ? NORMAL_KADO : 0) + (kirimAktif() ? HARGA_KIRIM : 0);
@@ -1930,6 +1941,7 @@ src="https://www.facebook.com/tr?id=1655358052252483&ev=PageView&noscript=1"
         promoMsg.className = "promo-msg ok";
         if (promo.tipe === "referal") promoMsg.textContent = "✓ Kode teman" + (r.pemilik ? " dari " + r.pemilik : "") + " dipakai: potongan " + rp(r.nilai) + " untuk pesanan pertama";
         else if (promo.jenis === "gratis") promoMsg.textContent = "✓ Kode " + r.kode + " dipakai: lagu ini gratis untukmu";
+        else if (promo.jenis === "voucher") promoMsg.textContent = "✓ Voucher lagu " + r.nilai + " menit dipakai: lagunya gratis untukmu \uD83C\uDF81";
         else if (promo.tipe === "hadiah") promoMsg.textContent = "✓ Kode hadiah dipakai. Pilih hadiahmu:";
         else promoMsg.textContent = "✓ Kode " + r.kode + " dipakai";
         renderHadiah();

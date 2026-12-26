@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Voucher lagu personal | Lagu Untukmu</title>
+<meta name="description" content="Hadiahkan voucher lagu personal. Penerima mengisi ceritanya sendiri, lalu lagunya jadi dalam hitungan menit.">
+<link rel="icon" href="favicon-48.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap" rel="stylesheet">
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1655358052252483');
+fbq('track', 'PageView');
+</script>
+<!-- End Meta Pixel Code -->
+<style>
+  :root { --bg:#0B1812; --panel:#13231A; --line:#24382C; --cream:#F1E9D8; --muted:#A9B5AC; --gold:#E8C97A; --ink:#0B1812; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  [hidden] { display: none !important; }
+  body { background: radial-gradient(ellipse at 50% 0%, #16291F 0%, #0B1812 65%); color: var(--cream); font-family: "Familjen Grotesk", system-ui, sans-serif; font-size: 16px; line-height: 1.6; min-height: 100vh; display: flex; flex-direction: column; }
+  .nav { max-width: 620px; width: 100%; margin: 0 auto; padding: 22px 24px; display: flex; justify-content: space-between; align-items: center; }
+  .brand { font-family: "Newsreader", serif; font-size: 22px; text-decoration: none; color: inherit; }
+  .nav a.kecil-link { color: var(--muted); font-size: 14px; text-decoration: none; }
+  main { flex: 1; display: flex; justify-content: center; padding: 10px 24px 56px; }
+  .box { max-width: 540px; width: 100%; }
+  .eye { font-size: 13px; letter-spacing: .16em; text-transform: uppercase; color: var(--gold); margin-bottom: 12px; }
+  h1 { font-family: "Newsreader", serif; font-weight: 400; font-style: italic; font-size: clamp(32px, 7.5vw, 46px); line-height: 1.12; margin-bottom: 16px; }
+  .lead { color: #C9D2CB; font-size: 17px; margin-bottom: 22px; }
+  .langkah { display: grid; gap: 10px; margin: 0 0 26px; }
+  .langkah div { display: flex; gap: 12px; align-items: flex-start; font-size: 15px; color: #C9D2CB; }
+  .langkah b { flex: none; width: 28px; height: 28px; border-radius: 50%; background: #2A2410; border: 1px solid #5A4A1A; color: var(--gold); display: grid; place-items: center; font-size: 13px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 22px; }
+  .field { display: block; margin-bottom: 16px; }
+  .label { display: block; font-size: 15px; font-weight: 500; margin-bottom: 6px; }
+  .opt { color: var(--muted); font-weight: 400; font-size: 13px; }
+  input[type=text], input[type=email], input[type=tel], input[type=datetime-local], textarea { width: 100%; background: #0B1812; border: 1px solid #2F4436; border-radius: 10px; color: var(--cream); font: inherit; padding: 12px 14px; }
+  textarea { resize: vertical; min-height: 78px; }
+  input:focus, textarea:focus { outline: none; border-color: var(--gold); }
+  .pilih { display: grid; gap: 10px; margin-bottom: 18px; }
+  .pilih.dua { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pilih.dua .opsi small s, .pilih.dua .opsi small .harga-o { display: block; }
+  .opsi { display: flex; gap: 10px; align-items: flex-start; border: 1px solid #2F4436; border-radius: 12px; padding: 12px 14px; cursor: pointer; }
+  .opsi input { margin-top: 5px; accent-color: #C9A85C; }
+  .opsi:has(input:checked) { border-color: #C9A85C; background: #1C2A1F; }
+  .opsi strong { display: block; font-size: 15px; }
+  .opsi small { display: block; color: var(--muted); font-size: 13px; line-height: 1.4; }
+  .opsi s { color: #D9906A; font-size: 13px; margin-right: 4px; }
+  .harga-o { color: var(--gold); font-weight: 600; }
+  .sub { padding-left: 4px; margin: -4px 0 16px; }
+  .baris-kirim { display: flex; gap: 14px; flex-wrap: wrap; margin: 4px 0 10px; font-size: 14px; color: #C9D2CB; }
+  .baris-kirim label { display: flex; gap: 6px; align-items: center; cursor: pointer; }
+  .total { display: flex; justify-content: space-between; align-items: baseline; border-top: 1px dashed #3a4a40; padding-top: 14px; margin-top: 6px; }
+  .total .l { color: var(--muted); }
+  .total .v { font-family: "Newsreader", serif; font-size: 34px; }
+  .btn { display: block; width: 100%; text-align: center; margin-top: 16px; background: #D6E6B8; color: var(--ink); text-decoration: none; font-weight: 600; padding: 15px 20px; border-radius: 999px; font-size: 16px; border: none; cursor: pointer; font-family: inherit; }
+  .btn:disabled { opacity: .6; cursor: default; }
+  .btn.wa { background: #25D366; color: #fff; display: flex; justify-content: center; gap: 8px; align-items: center; }
+  .btn.ghost { background: transparent; color: var(--cream); border: 1px solid #5E7466; }
+  .msg { color: #F0A090; font-size: 14px; margin-top: 10px; min-height: 0; }
+  .msg:empty { display: none; }
+  .aman { color: var(--muted); font-size: 13px; text-align: center; margin-top: 12px; }
+  .tunggu { color: var(--muted); padding: 30px 0; }
+  .putar { display: inline-block; width: 18px; height: 18px; border: 2px solid var(--gold); border-top-color: transparent; border-radius: 50%; animation: p 0.9s linear infinite; vertical-align: -3px; margin-right: 8px; }
+  @keyframes p { to { transform: rotate(360deg); } }
+  .voucher { background: linear-gradient(140deg, #1F2E22, #11231B 60%, #2A2410); border: 1px solid #C9A85C; border-radius: 18px; padding: 24px 20px; text-align: center; margin: 6px 0 18px; position: relative; overflow: hidden; }
+  .voucher::before, .voucher::after { content: ""; position: absolute; top: 50%; width: 26px; height: 26px; border-radius: 50%; background: #0E1C15; transform: translateY(-50%); }
+  .voucher::before { left: -13px; } .voucher::after { right: -13px; }
+  .v-eye { color: var(--gold); font-size: 12px; letter-spacing: .2em; }
+  .v-untuk { font-family: "Newsreader", serif; font-style: italic; font-size: 26px; margin: 6px 0 2px; }
+  .v-pesan { font-family: "Newsreader", serif; font-style: italic; color: #D8CFBD; font-size: 16px; margin: 10px auto 0; max-width: 400px; }
+  .v-kode { font-size: 24px; letter-spacing: .18em; color: var(--gold); font-weight: 600; margin: 14px 0 4px; border: 1px dashed #5A4A1A; border-radius: 10px; padding: 8px; }
+  .v-info { color: #C9D2CB; font-size: 13px; }
+  .catatan { color: var(--muted); font-size: 14px; margin-top: 14px; text-align: center; }
+  .dua-btn { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .dua-btn .btn { margin-top: 10px; font-size: 14px; padding: 12px 10px; }
+  footer { text-align: center; color: #7F8A78; font-size: 12px; padding: 18px; }
+  footer a { color: #7F8A78; }
+</style>
+</head>
+<body>
+<header class="nav"><a class="brand" href="/">lagu untukmu.</a><a class="kecil-link" href="/#form">Buat lagu sendiri &rarr;</a></header>
+<main><div class="box">
+
+  <!-- 1. Form beli voucher -->
+  <section id="stForm">
+    <div class="eye">Voucher hadiah</div>
+    <h1>Hadiahkan sebuah lagu. Biar dia yang bercerita.</h1>
+    <p class="lead">Belum tahu ceritanya? Berikan voucher. Penerima mengisi kisahnya sendiri, lalu lagu personalnya jadi dalam hitungan menit.</p>
+    <div class="langkah">
+      <div><b>1</b><span>Kamu membeli voucher dan menulis pesan untuknya.</span></div>
+      <div><b>2</b><span>Kirim vouchernya lewat WhatsApp (pesan sudah kami siapkan) atau lewat email di waktu pilihanmu.</span></div>
+      <div><b>3</b><span>Dia menceritakan kenangannya, lalu lagunya jadi, lengkap dengan liriknya.</span></div>
+    </div>
+
+    <form class="card" id="vForm" novalidate>
+      <span class="label">Pilih lagu</span>
+      <div class="pilih dua">
+        <label class="opsi"><input type="radio" name="durasi" value="2" checked><span><strong>2 menit</strong><small><s class="n2"></s><span class="harga-o h2"></span></small></span></label>
+        <label class="opsi"><input type="radio" name="durasi" value="3"><span><strong>3 menit</strong><small><s class="n3"></s><span class="harga-o h3"></span></small></span></label>
+      </div>
+
+      <label class="field"><span class="label">Untuk siapa voucher ini?</span>
+        <input type="text" name="nama_penerima" maxlength="60" placeholder="Contoh: Dinda" required></label>
+      <label class="field"><span class="label">Pesan untuknya <span class="opt">(opsional)</span></span>
+        <textarea name="pesan" maxlength="200" placeholder="Contoh: Selamat ulang tahun! Ceritakan apa saja yang mau kamu jadikan lagu 🤍"></textarea></label>
+      <label class="field"><span class="label">Namamu</span>
+        <input type="text" name="nama_pembeli" maxlength="60" autocomplete="name" required></label>
+      <label class="field"><span class="label">Emailmu</span>
+        <input type="email" name="email" maxlength="120" autocomplete="email" placeholder="voucher juga kami kirim ke sini" required></label>
+      <label class="field"><span class="label">Nomor WhatsApp-mu <span class="opt">(opsional, untuk kabar voucher)</span></span>
+        <input type="tel" name="whatsapp" maxlength="20" autocomplete="tel" placeholder="08xxxxxxxxxx"></label>
+
+      <span class="label">Cara memberikan</span>
+      <div class="pilih">
+        <label class="opsi"><input type="radio" name="cara" value="wa" checked><span><strong>Aku kirim sendiri lewat WhatsApp</strong><small>Setelah bayar, tinggal tekan tombol. Pesannya sudah kami siapkan.</small></span></label>
+        <label class="opsi"><input type="radio" name="cara" value="email"><span><strong>Kirim ke email penerima</strong><small>Sekarang, atau di tanggal dan jam pilihanmu.</small></span></label>
+      </div>
+      <div class="sub" id="emailBox" hidden>
+        <label class="field"><span class="label">Email penerima</span>
+          <input type="email" name="email_penerima" maxlength="120" placeholder="nama@email.com"></label>
+        <div class="baris-kirim">
+          <label><input type="radio" name="kapan" value="sekarang" checked> Kirim begitu dibayar</label>
+          <label><input type="radio" name="kapan" value="nanti"> Pilih tanggal &amp; jam</label>
+        </div>
+        <input type="datetime-local" name="kirim_waktu" id="kirimWaktu" hidden>
+      </div>
+
+      <div class="total"><span class="l">Total</span><span class="v" id="total">Rp0</span></div>
+      <button type="submit" class="btn" id="vBtn">Hadiahkan voucher</button>
+      <p class="msg" id="vMsg"></p>
+      <p class="aman">&#128274; Pembayaran aman lewat Mayar &middot; Voucher berlaku 6 bulan, 1x pakai</p>
+    </form>
+  </section>
+
+  <!-- 2. Menunggu pembayaran terkonfirmasi -->
+  <section id="stTunggu" hidden><p class="tunggu"><span class="putar"></span><span id="tungguT">Memastikan pembayaranmu&hellip;</span></p></section>
+
+  <!-- 3. Voucher siap -->
+  <section id="stSiap" hidden>
+    <div class="eye">Pembayaran berhasil</div>
+    <h1 id="siapJudul">Voucher siap dihadiahkan 🎁</h1>
+    <div class="voucher">
+      <div class="v-eye">VOUCHER LAGU PERSONAL</div>
+      <div class="v-untuk" id="vUntuk">untuk Dinda</div>
+      <div class="v-kode" id="vKode">VOUCHER-XXXX</div>
+      <div class="v-info" id="vInfo">Lagu 2 menit &middot; berlaku sampai &hellip;</div>
+      <p class="v-pesan" id="vPesan" hidden></p>
+    </div>
+    <a class="btn wa" id="waBtn" href="#" target="_blank" rel="noopener">&#128172; Kirim voucher lewat WhatsApp</a>
+    <div class="dua-btn">
+      <button type="button" class="btn ghost" id="salinPesan">Salin pesan</button>
+      <button type="button" class="btn ghost" id="salinKode">Salin kode</button>
+    </div>
+    <p class="catatan" id="emailInfo"></p>
+    <p class="catatan">Email berisi voucher ini juga sudah kami kirim ke emailmu. Voucher bisa dipakai siapa pun yang memegang kodenya, jadi kirimkan hanya ke penerimanya ya.</p>
+  </section>
+
+  <section id="stGagal" hidden>
+    <div class="eye">Voucher</div>
+    <h1>Voucher tidak ditemukan</h1>
+    <p class="lead">Link ini tidak lengkap atau pembayarannya belum selesai. Butuh bantuan? <a style="color:var(--gold)" href="https://wa.me/6285196994770" target="_blank" rel="noopener">Chat kami di WhatsApp</a>.</p>
+  </section>
+
+</div></main>
+<footer><a href="syarat-ketentuan.html">Syarat &amp; Ketentuan</a> &middot; <a href="kebijakan-refund.html">Kebijakan Refund</a> &middot; <a href="https://wa.me/6285196994770" target="_blank" rel="noopener">WhatsApp</a></footer>
+
+<script>
+(function () {
+  const API_URL = "https://script.google.com/macros/s/AKfycbwQP2Nji3wODz5-_YWfiMENyzDY1eACbbAhAM49WBjFGrNgYCcwOqAR9ZEiBiKMAORMdA/exec";
+  // Harus sama dengan TAHAP_HARGA di index.html dan Code.gs (h: [1 menit, 2 menit, 3 menit]).
+  const TAHAP_HARGA = [
+    { mulai: "2026-01-01", h: [49000, 49000, 69000] },
+    { mulai: "2027-01-01", h: [69000, 69000, 89000] },
+    { mulai: "2027-02-15", h: [99000, 99000, 129000] }
+  ];
+  const NORMAL = { "2": 99000, "3": 129000 };
+  const tahap = TAHAP_HARGA.filter((t) => Date.now() >= new Date(t.mulai + "T00:00:00+07:00").getTime()).pop();
+  const HARGA = { "2": tahap.h[1], "3": tahap.h[2] };
+  const rp = (n) => "Rp" + Number(n).toLocaleString("id-ID");
+  const el = (id) => document.getElementById(id);
+  const tampil = (id) => ["stForm", "stTunggu", "stSiap", "stGagal"].forEach((s) => { el(s).hidden = s !== id; });
+
+  const q = new URLSearchParams(location.search);
+  const kodeV = (q.get("v") || "").replace(/[^0-9A-Za-z]/g, ""), token = (q.get("t") || "").replace(/[^0-9a-f]/gi, "");
+
+  // ===== Form =====
+  const f = el("vForm");
+  ["2", "3"].forEach((d) => {
+    document.querySelector(".h" + d).textContent = rp(HARGA[d]);
+    const s = document.querySelector(".n" + d); s.textContent = NORMAL[d] > HARGA[d] ? rp(NORMAL[d]) : ""; s.hidden = !(NORMAL[d] > HARGA[d]);
+  });
+  const durasi = () => (f.elements["durasi"].value === "3" ? "3" : "2");
+  const perbarui = () => {
+    el("total").textContent = rp(HARGA[durasi()]);
+    el("vBtn").textContent = "Hadiahkan voucher \u2192 " + rp(HARGA[durasi()]);
+    el("emailBox").hidden = f.elements["cara"].value !== "email";
+    el("kirimWaktu").hidden = f.elements["kapan"].value !== "nanti";
+  };
+  f.addEventListener("change", perbarui);
+  perbarui();
+
+  f.addEventListener("submit", async (ev) => {
+    ev.preventDefault();
+    const m = el("vMsg"); m.textContent = "";
+    const v = (n) => (f.elements[n] ? String(f.elements[n].value || "").trim() : "");
+    const okEmail = (e) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e);
+    if (!v("nama_penerima")) { m.textContent = "Tulis nama penerima voucher dulu."; f.elements["nama_penerima"].focus(); return; }
+    if (!v("nama_pembeli")) { m.textContent = "Tulis namamu dulu."; f.elements["nama_pembeli"].focus(); return; }
+    if (!okEmail(v("email"))) { m.textContent = "Email-mu belum benar."; f.elements["email"].focus(); return; }
+    const cara = f.elements["cara"].value === "email" ? "email" : "wa";
+    let kirimWaktu = "";
+    if (cara === "email") {
+      if (!okEmail(v("email_penerima"))) { m.textContent = "Email penerima belum benar."; f.elements["email_penerima"].focus(); return; }
+      if (f.elements["kapan"].value === "nanti") {
+        kirimWaktu = v("kirim_waktu");
+        if (!kirimWaktu) { m.textContent = "Pilih tanggal dan jam kirim."; return; }
+      }
+    }
+    const b = el("vBtn"), asal = b.textContent;
+    b.disabled = true; b.textContent = "Menyiapkan pembayaran\u2026";
+    try { if (window.fbq) fbq("track", "InitiateCheckout", { value: HARGA[durasi()], currency: "IDR", content_name: "voucher lagu" }); } catch (e) {}
+    try {
+      const r = await fetch(API_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({
+        aksi: "voucher_baru", durasi: durasi(), nama_penerima: v("nama_penerima"), pesan: v("pesan"), nama_pembeli: v("nama_pembeli"),
+        email: v("email"), whatsapp: v("whatsapp"), cara: cara, email_penerima: cara === "email" ? v("email_penerima") : "", kirim_waktu: kirimWaktu }) });
+      const j = r.ok ? await r.json() : null;
+      if (j && j.status === "ok" && j.invoice_url) { window.location.href = j.invoice_url; return; }
+      m.textContent = (j && j.pesan) || "Belum berhasil. Coba lagi sebentar.";
+    } catch (e) { m.textContent = "Koneksi bermasalah. Coba lagi sebentar."; }
+    b.disabled = false; b.textContent = asal;
+  });
+
+  // ===== Setelah bayar =====
+  if (!kodeV) return;
+  if (!token) { tampil("stGagal"); return; }
+  tampil("stTunggu");
+  const mulai = Date.now();
+  let teksWA = "", kodeVoucher = "";
+  async function cek() {
+    let r = null;
+    try {
+      const res = await fetch(API_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ aksi: "status_voucher", v: kodeV, t: token }) });
+      r = await res.json();
+    } catch (e) { r = null; }
+    if (r && r.status === "siap") return siap(r);
+    if (r && (r.status === "tidak_ditemukan" || r.status === "lain")) return tampil("stGagal");
+    if (Date.now() - mulai > 15 * 60e3) { el("tungguT").textContent = "Pembayaran belum terkonfirmasi. Kalau sudah membayar, voucher akan dikirim ke emailmu begitu masuk."; return; }
+    if (Date.now() - mulai > 60e3) el("tungguT").textContent = "Masih menunggu konfirmasi dari penyedia pembayaran\u2026";
+    setTimeout(cek, 5000);
+  }
+  function siap(r) {
+    teksWA = r.wa; kodeVoucher = r.kode;
+    el("siapJudul").textContent = "Voucher untuk " + r.penerima + " siap dihadiahkan \uD83C\uDF81";
+    el("vUntuk").textContent = "untuk " + r.penerima;
+    el("vKode").textContent = r.kode;
+    el("vInfo").textContent = "Lagu " + r.durasi + " \u00b7 berlaku sampai " + r.berlaku;
+    if (r.pesan) { el("vPesan").textContent = "\u201C" + r.pesan + "\u201D \u2014 " + r.pembeli; el("vPesan").hidden = false; }
+    el("waBtn").href = "https://wa.me/?text=" + encodeURIComponent(r.wa);
+    el("emailInfo").textContent = r.cara === "email"
+      ? (r.kirim_pada ? "Voucher juga akan kami kirim ke " + r.email_penerima + " pada " + r.kirim_pada + " WIB." : "Voucher juga sudah kami kirim ke " + r.email_penerima + ".")
+      : "";
+    el("emailInfo").hidden = !el("emailInfo").textContent;
+    tampil("stSiap");
+    try {
+      const k = "pxv_" + kodeV;
+      if (!localStorage.getItem(k)) { localStorage.setItem(k, "1"); if (window.fbq) fbq("track", "Purchase", { value: Number(r.harga) || 0, currency: "IDR", content_name: "voucher lagu" }); }
+    } catch (e) {}
+  }
+  const salin = async (teks, btn, label) => {
+    try { await navigator.clipboard.writeText(teks); } catch (e) {
+      const t = document.createElement("textarea"); t.value = teks; document.body.appendChild(t); t.select(); try { document.execCommand("copy"); } catch (e2) {} t.remove();
+    }
+    btn.textContent = "\u2713 Tersalin"; setTimeout(() => { btn.textContent = label; }, 1800);
+  };
+  el("salinPesan").onclick = () => salin(teksWA, el("salinPesan"), "Salin pesan");
+  el("salinKode").onclick = () => salin(kodeVoucher, el("salinKode"), "Salin kode");
+  cek();
+})();
+</script>
+</body>
+</html>
