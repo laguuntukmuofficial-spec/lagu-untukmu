@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jingle Untuk Usahamu · Lagu Untukmu</title>
+<meta name="description" content="Jingle pendek dengan nama usahamu untuk Reels, TikTok, iklan, dan diputar di toko. Cek liriknya dulu sebelum bayar, jadi dalam hitungan menit.">
+<link rel="canonical" href="https://laguuntukmu.com/jingle.html">
+<link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#F4EEDF">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://laguuntukmu.com/jingle.html">
+<meta property="og:title" content="Usahamu punya lagu sendiri · Lagu Untukmu">
+<meta property="og:description" content="Jingle dengan nama usahamu, jadi dalam hitungan menit. Mulai Rp99rb.">
+<meta property="og:image" content="https://laguuntukmu.com/og-image.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F4EEDF; --paper: #FBF7EE; --ink: #0B1812; --muted: #5B6A60; --line: #DCD2BC;
+    --green: #13231A; --sun: #E8B83A; --sun-soft: #F6E3A8; --err: #B3261E;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  [hidden] { display: none !important; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--bg); color: var(--ink); font-family: "Familjen Grotesk", system-ui, sans-serif; font-size: 16px; line-height: 1.6; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+  .serif { font-family: "Newsreader", Georgia, serif; font-weight: 400; }
+  a { color: inherit; }
+  header { display: flex; justify-content: space-between; align-items: center; padding: 18px 0; }
+  .brand { font-family: "Newsreader", serif; font-size: 21px; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; }
+  .brand small { font-family: "Familjen Grotesk", sans-serif; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; background: var(--green); color: var(--sun); padding: 3px 9px; border-radius: 999px; }
+  .navlink { font-size: 15px; text-decoration: none; border: 1px solid var(--line); padding: 10px 16px; border-radius: 999px; min-height: 44px; display: inline-flex; align-items: center; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; background: var(--green); color: var(--bg); border: none; border-radius: 999px; padding: 15px 28px; font: 600 16px "Familjen Grotesk", sans-serif; cursor: pointer; text-decoration: none; min-height: 50px; }
+  .btn.sun { background: var(--sun); color: var(--ink); }
+  .btn:disabled { opacity: .5; cursor: default; }
+  .btn.ghost { background: transparent; color: var(--ink); border: 1px solid var(--line); }
+
+  .hero { display: grid; grid-template-columns: 1.15fr 1fr; gap: 44px; align-items: center; padding: 40px 0 70px; }
+  .eyebrow { display: inline-flex; gap: 8px; align-items: center; font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin-bottom: 16px; }
+  .eyebrow b { width: 8px; height: 8px; border-radius: 50%; background: var(--sun); display: inline-block; }
+  h1 { font-family: "Newsreader", serif; font-weight: 400; font-size: clamp(40px, 6vw, 66px); line-height: 1.03; letter-spacing: -.01em; }
+  h1 em { font-style: italic; color: #8A6A10; }
+  .lead { color: var(--muted); font-size: 18px; margin: 20px 0 28px; max-width: 520px; }
+  .hero-cta { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+  .hero-cta span { color: var(--muted); font-size: 15px; }
+  .ai-note { margin-top: 16px; font-size: 13px; color: var(--muted); }
+
+  .contoh { background: var(--green); color: #F1E9D8; border-radius: 22px; padding: 26px 26px 22px; position: relative; box-shadow: 0 24px 50px rgba(19,35,26,.22); }
+  .contoh .tag { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--sun); }
+  .contoh h3 { font-family: "Newsreader", serif; font-weight: 400; font-size: 26px; margin: 6px 0 14px; }
+  .contoh .lirik { font-family: "Newsreader", serif; font-style: italic; font-size: 18px; line-height: 1.55; color: #E6DECB; }
+  .contoh .lirik .hook { color: var(--sun); font-style: normal; }
+  .contoh .meta { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 16px; }
+  .chip-d { font-size: 13px; border: 1px solid rgba(241,233,216,.25); border-radius: 999px; padding: 4px 11px; color: #C9D2CB; }
+  .contoh audio { width: 100%; margin-top: 16px; }
+
+  section { padding: 66px 0; border-top: 1px solid var(--line); }
+  h2 { font-family: "Newsreader", serif; font-weight: 400; font-size: clamp(30px, 4vw, 42px); line-height: 1.12; margin-bottom: 12px; }
+  .section-lead { color: var(--muted); max-width: 600px; margin-bottom: 34px; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .card { background: var(--paper); border: 1px solid var(--line); border-radius: 16px; padding: 24px; }
+  .card .num { font-family: "Newsreader", serif; font-size: 30px; color: #8A6A10; line-height: 1; margin-bottom: 10px; }
+  .card h3 { font-size: 18px; margin-bottom: 6px; }
+  .card p { color: var(--muted); font-size: 15px; }
+
+  .paket { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; max-width: 760px; }
+  .harga { background: var(--paper); border: 1px solid var(--line); border-radius: 18px; padding: 28px; }
+  .harga.pilih { background: var(--green); color: #F1E9D8; border-color: var(--green); }
+  .harga .nama { font-size: 14px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+  .harga.pilih .nama { color: var(--sun); }
+  .harga .rp { font-family: "Newsreader", serif; font-size: 44px; line-height: 1.1; margin: 6px 0 14px; }
+  .harga ul { list-style: none; display: grid; gap: 8px; font-size: 15px; }
+  .harga li::before { content: "✓  "; color: #8A6A10; font-weight: 700; }
+  .harga.pilih li::before { color: var(--sun); }
+
+  /* FORM */
+  .form-card { background: var(--green); color: #F1E9D8; border-radius: 24px; padding: 30px 28px 32px; max-width: 720px; box-shadow: 0 18px 40px rgba(19,35,26,.2); }
+  .steps { display: flex; gap: 6px; margin-bottom: 22px; }
+  .steps i { flex: 1; height: 5px; border-radius: 99px; background: rgba(241,233,216,.15); }
+  .steps i.on { background: var(--sun); }
+  .q-no { font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: var(--sun); }
+  .q { font-family: "Newsreader", serif; font-size: 27px; line-height: 1.2; margin: 4px 0 18px; }
+  label.f { display: block; font-size: 15px; color: #C9D2CB; margin: 14px 0 6px; }
+  label.f .opt { color: #8FA095; font-size: 13px; }
+  input[type=text], input[type=email], input[type=tel], textarea {
+    width: 100%; background: #0E1C15; border: 1px solid #2B4134; color: #F1E9D8; border-radius: 12px;
+    padding: 14px 15px; font: 16px "Familjen Grotesk", sans-serif; }
+  textarea { min-height: 110px; resize: vertical; line-height: 1.5; }
+  input:focus, textarea:focus { outline: 2px solid var(--sun); outline-offset: 1px; border-color: transparent; }
+  .hint { font-size: 13px; color: #8FA095; margin-top: 6px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip { background: #0E1C15; border: 1px solid #2B4134; color: #F1E9D8; border-radius: 999px; padding: 10px 15px; font: 15px "Familjen Grotesk", sans-serif; cursor: pointer; min-height: 44px; }
+  .chip.on { background: var(--sun); color: var(--ink); border-color: var(--sun); font-weight: 600; }
+  .opsi-paket { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .opsi-paket button { text-align: left; background: #0E1C15; border: 1px solid #2B4134; color: #F1E9D8; border-radius: 14px; padding: 14px; cursor: pointer; font: 15px "Familjen Grotesk", sans-serif; }
+  .opsi-paket button b { display: block; font-size: 17px; }
+  .opsi-paket button.on { border-color: var(--sun); box-shadow: inset 0 0 0 1px var(--sun); }
+  .cek { display: flex; gap: 10px; align-items: flex-start; margin-top: 16px; font-size: 14px; color: #C9D2CB; }
+  .cek input { width: 20px; height: 20px; margin-top: 2px; accent-color: var(--sun); flex: none; }
+  .nav { display: flex; justify-content: space-between; gap: 10px; margin-top: 24px; }
+  .nav .btn.ghost { color: #F1E9D8; border-color: #2B4134; }
+  .msg { color: #FFB4AB; font-size: 14px; margin-top: 10px; min-height: 1em; }
+  .langkah[hidden] { display: none; }
+
+  /* LIRIK */
+  .lirik-box { background: #0E1C15; border: 1px solid #2B4134; border-radius: 14px; padding: 18px; font-family: "Newsreader", serif; font-size: 18px; line-height: 1.6; white-space: pre-line; color: #EDE5D2; }
+  .lirik-box .tanda { font-family: "Familjen Grotesk", sans-serif; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--sun); }
+  .memuat { display: flex; gap: 12px; align-items: center; color: #C9D2CB; padding: 30px 0; }
+  .putar { width: 22px; height: 22px; border: 3px solid rgba(232,184,58,.3); border-top-color: var(--sun); border-radius: 50%; animation: p 1s linear infinite; }
+  @keyframes p { to { transform: rotate(360deg); } }
+  .total { display: flex; justify-content: space-between; align-items: baseline; border-top: 1px solid #2B4134; margin-top: 18px; padding-top: 16px; }
+  .total b { font-family: "Newsreader", serif; font-size: 30px; font-weight: 400; }
+
+  .faq details { border-bottom: 1px solid var(--line); padding: 16px 0; max-width: 720px; }
+  .faq summary { cursor: pointer; font-weight: 600; font-size: 17px; list-style: none; }
+  .faq summary::after { content: "+"; float: right; color: #8A6A10; }
+  .faq details[open] summary::after { content: "−"; }
+  .faq p { color: var(--muted); margin-top: 8px; }
+
+  .selesai { background: var(--green); color: #F1E9D8; border-radius: 22px; padding: 32px 28px; max-width: 640px; margin: 30px auto 60px; text-align: center; }
+  .selesai h2 { color: #F1E9D8; }
+  .selesai p { color: #C9D2CB; }
+
+  footer { border-top: 1px solid var(--line); padding: 30px 0 40px; color: var(--muted); font-size: 14px; }
+  footer a { color: var(--ink); }
+
+  @media (max-width: 820px) {
+    .hero { grid-template-columns: 1fr; gap: 30px; padding-top: 16px; }
+    .grid3, .paket { grid-template-columns: 1fr; }
+    .form-card { padding: 22px 16px 24px; }
+    .q { font-size: 24px; }
+    .opsi-paket { grid-template-columns: 1fr; }
+  }
+</style>
+<!-- Meta Pixel Code (pixel yang sama; event jingle memakai nama khusus supaya iklan lagu hadiah tidak tercampur) -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1655358052252483');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1655358052252483&ev=PageView&noscript=1"/></noscript>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="brand" href="./">Lagu Untukmu <small>Jingle</small></a>
+    <a class="navlink" href="#buat">Buat jingle</a>
+  </header>
+
+  <div id="layarSelesai" class="selesai" hidden>
+    <div style="font-size:40px">🎺</div>
+    <h2>Pembayaran diterima</h2>
+    <p>Jingle usahamu sedang dibuat dan akan dikirim ke emailmu dalam beberapa menit. Cek juga folder Spam atau Promosi.</p>
+    <p style="margin-top:12px">Kode pesanan: <b id="kodeSelesai"></b></p>
+    <a class="btn sun" style="margin-top:20px" href="./jingle.html">Kembali</a>
+  </div>
+
+  <main id="utama">
+  <div class="hero">
+    <div>
+      <div class="eyebrow"><b></b> Untuk UMKM, toko, dan jasa</div>
+      <h1>Usahamu punya <em>lagu sendiri.</em></h1>
+      <p class="lead">Jingle pendek dengan nama usahamu, untuk Reels, TikTok, iklan, atau diputar di toko. Cek liriknya dulu sebelum bayar, dan jingle jadi dalam hitungan menit.</p>
+      <div class="hero-cta">
+        <a class="btn" href="#buat">Buat jingle usahaku</a>
+        <span>mulai Rp99rb</span>
+      </div>
+      <p class="ai-note">Jingle dibuat dengan bantuan AI dari cerita usahamu.</p>
+    </div>
+    <div class="contoh" aria-label="Contoh lirik jingle">
+      <div class="tag">Contoh · usaha fiktif</div>
+      <h3>Bakso Mas Joko</h3>
+      <div class="lirik">Lapar siang, lapar malam<br>Ingat satu nama saja<br><span class="hook">Bakso Mas Joko, Bakso Mas Joko</span><br>Urat kenyal, sambal menggoda<br>Mampir sekarang, di Jalan Merdeka!</div>
+      <audio id="contohAudio" controls preload="none" src="samples/jingle-contoh.mp3" hidden></audio>
+      <div class="meta"><span class="chip-d">Dangdut koplo</span><span class="chip-d">30 detik</span><span class="chip-d">Suara pria</span></div>
+    </div>
+  </div>
+
+  <section>
+    <h2>Tiga langkah, tanpa ribet</h2>
+    <p class="section-lead">Tidak perlu studio atau penyanyi. Ceritakan usahamu, sisanya kami kerjakan.</p>
+    <div class="grid3">
+      <div class="card"><div class="num">1</div><h3>Ceritakan usahamu</h3><p>Nama usaha, produk andalan, dan apa yang bikin beda. Pilih gaya musiknya.</p></div>
+      <div class="card"><div class="num">2</div><h3>Cek liriknya</h3><p>Lirik langsung muncul. Ubah sesukamu sebelum bayar, karena jingle dibuat persis dari lirik itu.</p></div>
+      <div class="card"><div class="num">3</div><h3>Jingle dikirim</h3><p>Setelah bayar, file MP3 masuk ke emailmu dalam beberapa menit. Siap dipakai di mana saja.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Pilih paket</h2>
+    <p class="section-lead">Sekali bayar, file jadi milikmu untuk promosi usahamu sendiri.</p>
+    <div class="paket">
+      <div class="harga">
+        <div class="nama">Jingle 30 detik</div>
+        <div class="rp">Rp99rb</div>
+        <ul><li>1 jingle bervokal, nama usaha di hook</li><li>Pas untuk Reels, TikTok, dan status WA</li><li>Lirik dicek dan bisa diubah dulu</li></ul>
+      </div>
+      <div class="harga pilih">
+        <div class="nama">Jingle 60 detik</div>
+        <div class="rp">Rp149rb</div>
+        <ul><li>Jingle lebih lengkap, 2 bait + hook</li><li>Bonus musik latar instrumental (tanpa vokal)</li><li>Pas untuk iklan dan diputar di toko</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="buat">
+    <h2>Buat jingle usahamu</h2>
+    <p class="section-lead">Lima langkah singkat, sekitar 2 menit.</p>
+
+    <form class="form-card" id="formJingle" novalidate onsubmit="return false">
+      <div class="steps" id="steps"><i></i><i></i><i></i><i></i><i></i></div>
+
+      <div class="langkah" data-l="1">
+        <div class="q-no">Langkah 1 dari 5</div>
+        <div class="q">Apa nama usahamu?</div>
+        <label class="f" for="nama_usaha">Nama usaha</label>
+        <input type="text" id="nama_usaha" maxlength="40" placeholder="Contoh: Bakso Mas Joko">
+        <div class="hint">Tulis persis seperti yang ingin dinyanyikan.</div>
+        <label class="f">Jenis usaha</label>
+        <div class="chips" data-pilih="jenis_usaha">
+          <button type="button" class="chip">Kuliner</button><button type="button" class="chip">Kafe & minuman</button>
+          <button type="button" class="chip">Salon & kecantikan</button><button type="button" class="chip">Fashion / olshop</button>
+          <button type="button" class="chip">Laundry</button><button type="button" class="chip">Klinik & kesehatan</button>
+          <button type="button" class="chip">Jasa lainnya</button>
+        </div>
+      </div>
+
+      <div class="langkah" data-l="2" hidden>
+        <div class="q-no">Langkah 2 dari 5</div>
+        <div class="q">Apa yang bikin usahamu beda?</div>
+        <label class="f" for="keunggulan">Produk andalan dan keunggulannya</label>
+        <textarea id="keunggulan" maxlength="500" placeholder="Contoh: bakso urat besar, kuah kaldu sapi asli, sambal pedas nampol, buka sampai malam"></textarea>
+        <div class="hint">Tulis 2–4 hal saja. Yang paling khas akan masuk ke lirik.</div>
+      </div>
+
+      <div class="langkah" data-l="3" hidden>
+        <div class="q-no">Langkah 3 dari 5</div>
+        <div class="q">Ajak pelanggan ke mana?</div>
+        <label class="f" for="ajakan">Lokasi atau akun media sosial <span class="opt">(opsional)</span></label>
+        <input type="text" id="ajakan" maxlength="120" placeholder="Contoh: Jalan Merdeka, Malang · IG baksomasjoko">
+        <div class="hint">Nomor telepon tidak dinyanyikan supaya tidak salah ucap.</div>
+        <label class="f" for="slogan">Slogan <span class="opt">(opsional)</span></label>
+        <input type="text" id="slogan" maxlength="80" placeholder="Contoh: Sekali coba, pasti balik lagi">
+      </div>
+
+      <div class="langkah" data-l="4" hidden>
+        <div class="q-no">Langkah 4 dari 5</div>
+        <div class="q">Gaya musik yang cocok?</div>
+        <div class="chips" data-pilih="gaya">
+          <button type="button" class="chip on">Pop ceria</button><button type="button" class="chip">Dangdut koplo</button>
+          <button type="button" class="chip">Akustik</button><button type="button" class="chip">Upbeat EDM</button>
+          <button type="button" class="chip">Melayu</button><button type="button" class="chip">Jazz santai</button>
+        </div>
+        <label class="f">Suara penyanyi</label>
+        <div class="chips" data-pilih="suara">
+          <button type="button" class="chip on">Wanita</button><button type="button" class="chip">Pria</button>
+        </div>
+      </div>
+
+      <div class="langkah" data-l="5" hidden>
+        <div class="q-no">Langkah 5 dari 5</div>
+        <div class="q">Pilih paket dan kirim ke mana?</div>
+        <div class="opsi-paket" id="opsiPaket">
+          <button type="button" data-paket="30" class="on"><b>30 detik · Rp99rb</b>1 jingle bervokal</button>
+          <button type="button" data-paket="60"><b>60 detik · Rp149rb</b>+ musik latar instrumental</button>
+        </div>
+        <label class="f" for="nama_pemesan">Namamu</label>
+        <input type="text" id="nama_pemesan" maxlength="60" autocomplete="name">
+        <label class="f" for="email">Email (jingle dikirim ke sini)</label>
+        <input type="email" id="email" maxlength="80" autocomplete="email" placeholder="nama@email.com">
+        <label class="f" for="whatsapp">WhatsApp <span class="opt">(opsional, hanya untuk kabar pesanan)</span></label>
+        <input type="tel" id="whatsapp" maxlength="20" autocomplete="tel" placeholder="08…">
+        <label class="cek"><input type="checkbox" id="milik"> <span>Nama usaha ini milik saya sendiri, bukan merek orang lain.</span></label>
+      </div>
+
+      <div class="langkah" data-l="6" hidden>
+        <div class="q-no">Lirik jinglemu</div>
+        <div class="q" id="judulLirik">Menulis lirik…</div>
+        <div class="memuat" id="memuat"><div class="putar"></div><span>Sebentar, lirik sedang ditulis (10–30 detik).</span></div>
+        <div id="lirikTampil" class="lirik-box" hidden></div>
+        <textarea id="lirikEdit" hidden style="min-height:300px;font-family:Newsreader,serif;font-size:17px"></textarea>
+        <div class="nav" id="aksiLirik" hidden style="justify-content:flex-start">
+          <button type="button" class="btn ghost" id="ubahBtn">✏️ Ubah lirik</button>
+          <button type="button" class="btn ghost" id="simpanBtn" hidden>Simpan lirik</button>
+        </div>
+        <div class="total" id="totalBox" hidden><span>Total</span><b id="totalRp"></b></div>
+        <button type="button" class="btn sun" id="bayarBtn" style="width:100%;margin-top:14px" hidden>Bayar dan buat jingle</button>
+        <div class="hint" id="bayarHint" hidden>QRIS, e-wallet, atau transfer bank. Jingle dibuat persis dari lirik di atas.</div>
+      </div>
+
+      <div class="msg" id="msg" role="alert"></div>
+      <div class="nav" id="navForm">
+        <button type="button" class="btn ghost" id="kembaliBtn" style="visibility:hidden">Kembali</button>
+        <button type="button" class="btn sun" id="lanjutBtn">Lanjut</button>
+      </div>
+    </form>
+  </section>
+
+  <section class="faq">
+    <h2>Pertanyaan</h2>
+    <details><summary>Boleh dipakai untuk iklan dan diputar di toko?</summary><p>Boleh. Jingle bisa kamu pakai untuk promosi usahamu sendiri: Reels, TikTok, iklan media sosial, status WhatsApp, dan diputar di toko.</p></details>
+    <details><summary>Berapa lama jinglenya jadi?</summary><p>Biasanya beberapa menit setelah pembayaran. File MP3 dikirim ke email yang kamu isi.</p></details>
+    <details><summary>Kalau liriknya kurang pas?</summary><p>Lirik muncul sebelum bayar dan bisa kamu ubah sepuasnya. Jingle dibuat persis dari lirik yang kamu setujui, jadi pastikan sudah pas sebelum membayar.</p></details>
+    <details><summary>Apa bedanya paket 60 detik?</summary><p>Jinglenya lebih lengkap (2 bait dan hook diulang) dan kamu juga mendapat musik latar instrumental tanpa vokal dengan gaya yang sama, untuk video yang butuh musik saja.</p></details>
+    <details><summary>Bisa pakai nama merek terkenal?</summary><p>Tidak. Jingle hanya untuk nama usahamu sendiri, dan lirik tidak menyebut merek lain atau pesaing.</p></details>
+  </section>
+  </main>
+
+  <footer>
+    Lagu Untukmu · <a href="./">laguuntukmu.com</a> · <a href="https://wa.me/6285196994770">WhatsApp 0851-9699-4770</a> · Instagram & TikTok @laguuntukmu.official<br>
+    Pemesanan resmi hanya melalui laguuntukmu.com. <a href="syarat-ketentuan.html">Syarat & ketentuan</a> · <a href="kebijakan-privasi.html">Privasi</a>
+  </footer>
+</div>
+
+<script>
+(function () {
+  const WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbwQP2Nji3wODz5-_YWfiMENyzDY1eACbbAhAM49WBjFGrNgYCcwOqAR9ZEiBiKMAORMdA/exec";
+  const HARGA = { "30": 99000, "60": 149000 };
+  const $ = (id) => document.getElementById(id);
+  const kirim = async (data) => {
+    const r = await fetch(WEBHOOK_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(data) });
+    return r.json();
+  };
+  const rp = (n) => "Rp" + Number(n).toLocaleString("id-ID");
+  const ev = (nama, isi) => { try { if (window.fbq) fbq("trackCustom", nama, isi || {}); } catch (e) {} };
+
+  // Sesudah bayar (Mayar mengembalikan pembeli ke ?selesai=KODE)
+  const q = new URLSearchParams(location.search);
+  if (q.get("selesai")) {
+    $("utama").hidden = true; $("layarSelesai").hidden = false;
+    $("kodeSelesai").textContent = q.get("selesai").replace(/\D/g, "");
+    const kunci = "jingle_beli_" + q.get("selesai");
+    try { if (!sessionStorage.getItem(kunci)) { ev("JinglePurchase", { value: HARGA[q.get("n") === "60" ? "60" : "30"], currency: "IDR" }); sessionStorage.setItem(kunci, "1"); } } catch (e) {}
+  }
+
+  // Contoh audio: tampil hanya kalau filenya ada
+  const au = $("contohAudio");
+  fetch(au.getAttribute("src"), { method: "HEAD" }).then((r) => { if (r.ok) au.hidden = false; }).catch(() => {});
+
+  function sumber() {
+    let src = "";
+    try {
+      const bersih = (x) => String(x || "").toLowerCase().replace(/[^a-z0-9_-]/g, "").slice(0, 30);
+      const s0 = bersih(q.get("utm_source")), c0 = bersih(q.get("utm_campaign"));
+      if (s0) { src = s0 + (c0 ? "/" + c0 : ""); sessionStorage.setItem("lu_sumber_jingle", src); }
+      else src = sessionStorage.getItem("lu_sumber_jingle") || "";
+    } catch (e) {}
+    return src || "landing-page";
+  }
+  sumber();
+
+  const pilih = { jenis_usaha: "", gaya: "Pop ceria", suara: "Wanita", paket: "30" };
+  document.querySelectorAll("[data-pilih]").forEach((g) => {
+    g.addEventListener("click", (e) => {
+      const b = e.target.closest(".chip"); if (!b) return;
+      g.querySelectorAll(".chip").forEach((c) => c.classList.toggle("on", c === b));
+      pilih[g.dataset.pilih] = b.textContent.trim();
+      $("msg").textContent = "";
+    });
+  });
+  $("opsiPaket").addEventListener("click", (e) => {
+    const b = e.target.closest("button"); if (!b) return;
+    $("opsiPaket").querySelectorAll("button").forEach((c) => c.classList.toggle("on", c === b));
+    pilih.paket = b.dataset.paket;
+  });
+  document.querySelectorAll(".harga").forEach((h, i) => h.addEventListener("click", () => {
+    const b = $("opsiPaket").querySelectorAll("button")[i]; if (b) b.click();
+  }));
+
+  let langkah = 1, pesanan = null, lirik = "";
+  function tampil(n) {
+    langkah = n;
+    document.querySelectorAll(".langkah").forEach((l) => { l.hidden = Number(l.dataset.l) !== n; });
+    document.querySelectorAll("#steps i").forEach((s, i) => s.classList.toggle("on", i < Math.min(n, 5)));
+    $("kembaliBtn").style.visibility = n > 1 && n < 6 ? "visible" : "hidden";
+    $("navForm").hidden = n === 6;
+    $("lanjutBtn").textContent = n === 5 ? "Tulis lirik jingleku" : "Lanjut";
+    $("msg").textContent = "";
+  }
+  function cek(n) {
+    const v = (id) => $(id).value.trim();
+    if (n === 1) {
+      if (v("nama_usaha").length < 2) return "Isi nama usahamu dulu.";
+      if (!pilih.jenis_usaha) return "Pilih jenis usahamu.";
+    }
+    if (n === 2 && v("keunggulan").length < 10) return "Ceritakan sedikit produk andalan dan keunggulannya.";
+    if (n === 3 && /\d{6,}/.test(v("ajakan").replace(/\D/g, ""))) return "Nomor telepon tidak dinyanyikan, cukup lokasi atau akun media sosial.";
+    if (n === 5) {
+      if (v("nama_pemesan").length < 2) return "Isi namamu.";
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v("email"))) return "Email belum benar.";
+      if (!$("milik").checked) return "Centang pernyataan bahwa nama usaha ini milikmu.";
+    }
+    return "";
+  }
+  $("kembaliBtn").addEventListener("click", () => tampil(Math.max(1, langkah - 1)));
+  $("lanjutBtn").addEventListener("click", () => {
+    const salah = cek(langkah);
+    if (salah) { $("msg").textContent = salah; return; }
+    if (langkah < 5) { tampil(langkah + 1); return; }
+    pesan();
+  });
+
+  async function pesan() {
+    tampil(6);
+    const data = {
+      produk: "jingle", paket: pilih.paket, nama_usaha: $("nama_usaha").value.trim(), jenis_usaha: pilih.jenis_usaha,
+      keunggulan: $("keunggulan").value.trim(), ajakan: $("ajakan").value.trim(), slogan: $("slogan").value.trim(),
+      gaya: pilih.gaya, suara: pilih.suara, nama_pemesan: $("nama_pemesan").value.trim(), email: $("email").value.trim(),
+      whatsapp: $("whatsapp").value.trim(), lirik_terpisah: "ya", sumber: sumber()
+    };
+    try {
+      const r = await kirim(data);
+      if (!r || !r.invoice_url || /^tertunda:/.test(r.invoice_url)) {
+        throw new Error(r && r.status === "penuh" ? "Pesanan sedang ditutup sementara. Coba lagi nanti ya." :
+          r && r.status === "bayar_tertunda" ? "Sistem pembayaran sedang gangguan. Pesananmu tersimpan, link bayar akan dikirim ke emailmu." : "Pesanan belum terkirim. Coba lagi sebentar lagi.");
+      }
+      pesanan = r;
+      ev("JingleLead", { content_name: "jingle " + pilih.paket });
+      let teks = r.lirik ? decodeURIComponent(r.lirik) : "";
+      for (let i = 0; i < 3 && !teks; i++) {
+        const rl = await kirim({ aksi: "tulis_lirik", invoice_url: r.invoice_url });
+        teks = rl && rl.lirik ? decodeURIComponent(rl.lirik) : "";
+      }
+      tampilLirik(teks);
+    } catch (err) {
+      $("memuat").hidden = true; $("judulLirik").textContent = "Ups, ada kendala";
+      $("msg").textContent = err.message || "Koneksi bermasalah. Coba lagi.";
+      $("navForm").hidden = false; $("kembaliBtn").style.visibility = "visible";
+      $("lanjutBtn").textContent = "Coba lagi"; langkah = 5;
+    }
+  }
+  function esc(t) { return t.replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c])); }
+  function tampilLirik(teks) {
+    lirik = teks;
+    $("memuat").hidden = true;
+    $("judulLirik").textContent = teks ? "Ini lirik jinglemu" : "Lirik menyusul";
+    $("lirikTampil").hidden = false;
+    $("lirikTampil").innerHTML = teks
+      ? esc(teks).split("\n").map((b) => /^\[.*\]$/.test(b.trim()) ? '<span class="tanda">' + b.replace(/[\[\]]/g, "") + "</span>" : b).join("\n")
+      : "Lirik sedang antre ditulis. Kamu tetap bisa membayar sekarang, liriknya ikut dikirim ke email bersama jinglenya.";
+    $("aksiLirik").hidden = !teks;
+    $("totalBox").hidden = false; $("totalRp").textContent = rp(HARGA[pilih.paket]);
+    $("bayarBtn").hidden = false; $("bayarHint").hidden = false;
+    $("bayarBtn").textContent = "Bayar " + rp(HARGA[pilih.paket]) + " dan buat jingle";
+  }
+  $("ubahBtn").addEventListener("click", () => {
+    $("lirikEdit").value = lirik; $("lirikEdit").hidden = false; $("lirikTampil").hidden = true;
+    $("ubahBtn").hidden = true; $("simpanBtn").hidden = false; $("bayarBtn").disabled = true;
+  });
+  $("simpanBtn").addEventListener("click", async () => {
+    const baru = $("lirikEdit").value.replace(/["“”]/g, "'").trim();
+    const suku = (t) => (t.toLowerCase().match(/[aiueo]+/g) || []).length;
+    const panjang = baru.split("\n").find((b) => !/^\[.*\]$/.test(b.trim()) && (suku(b) > 16 || b.trim().length > 70));
+    if (panjang) { $("msg").textContent = "Baris \"" + panjang.slice(0, 40) + "…\" terlalu panjang untuk jingle. Pecah jadi 2 baris."; return; }
+    $("simpanBtn").disabled = true; $("msg").textContent = "";
+    try {
+      const r = await kirim({ aksi: "update_lirik", invoice_url: pesanan.invoice_url, lirik: baru });
+      if (!r || r.status !== "ok") throw new Error((r && r.pesan) || "Lirik belum tersimpan.");
+      $("lirikEdit").hidden = true; $("simpanBtn").hidden = true; $("ubahBtn").hidden = false; $("bayarBtn").disabled = false;
+      tampilLirik(baru);
+    } catch (err) { $("msg").textContent = err.message; }
+    $("simpanBtn").disabled = false;
+  });
+  $("bayarBtn").addEventListener("click", () => {
+    if (!pesanan) return;
+    ev("JingleCheckout", { value: HARGA[pilih.paket], currency: "IDR" });
+    try { navigator.sendBeacon(WEBHOOK_URL, new Blob([JSON.stringify({ aksi: "klik_bayar", invoice_url: pesanan.invoice_url })], { type: "text/plain;charset=utf-8" })); } catch (e) {}
+    location.href = pesanan.invoice_url;
+  });
+  tampil(1);
+})();
+</script>
+</body>
+</html>
