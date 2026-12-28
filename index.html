@@ -2770,16 +2770,28 @@ src="https://www.facebook.com/tr?id=1655358052252483&ev=PageView&noscript=1"
         let simpananUndo = null, timerUndo = null;
         function cekPanjang() {
           const baruBaris = barisLirik(lyricBox.value);
-          const panjang = [];
+          const panjang = [], kepanjangan = [], asliSet = new Set(asliBaris);
           let k = 0;
           lyricBox.value.split(/\r?\n/).forEach((x, no) => {
             const t = x.trim();
             if (!t || /^\[.*\]$/.test(t)) return;
             const sk = sukuKata(t), asli = asliBaris[k] !== undefined ? sukuKata(asliBaris[k]) : 0;
-            if (t !== asliBaris[k] && sk > 14 && (!asli || sk > asli * 1.4)) panjang.push({ no: no + 1, sk, asli });
+            if (!asliSet.has(t) && window.luBarisKepanjangan(t)) kepanjangan.push(no + 1);
+            else if (t !== asliBaris[k] && sk > 14 && (!asli || sk > asli * 1.4)) panjang.push({ no: no + 1, sk, asli });
             k++;
           });
+          window.luKepanjangan = kepanjangan;
           cekEl.innerHTML = "";
+          if (kepanjangan.length) {
+            const d = document.createElement("div"); d.className = "bahaya";
+            d.textContent = "\u26A0 Baris " + kepanjangan.slice(0, 3).join(", ") + (kepanjangan.length > 3 ? " (dan " + (kepanjangan.length - 3) + " lainnya)" : "") + " terlalu panjang untuk satu baris lagu.";
+            const s2 = document.createElement("small"); s2.textContent = "Satu baris sebaiknya 8\u201312 suku kata. Pecah jadi 2\u20133 baris pendek, atau tekan tombol di bawah supaya kami rapikan tanpa mengubah ceritanya."; d.appendChild(s2);
+            cekEl.appendChild(d);
+            const bp = document.createElement("button"); bp.type = "button"; bp.className = "bantu-btn";
+            bp.textContent = "\u2728 Rapikan jadi baris lagu";
+            bp.onclick = () => window.luBantuLirik(kepanjangan, "rapikan");
+            cekEl.appendChild(bp);
+          }
           const tulis = (teks, kecil) => { const d = document.createElement("div"); d.textContent = "\u26A0 " + teks; if (kecil) { const s2 = document.createElement("small"); s2.textContent = kecil; d.appendChild(s2); } cekEl.appendChild(d); };
           if (panjang.length === 1) {
             const p = panjang[0];
@@ -2885,6 +2897,13 @@ src="https://www.facebook.com/tr?id=1655358052252483&ev=PageView&noscript=1"
         };
         window.luInvoiceUrl = url;
         payBtn.onclick = async (ev) => {
+          // Baris yang terlalu panjang tidak bisa dinyanyikan: wajib dipecah dulu (server juga menolaknya).
+          if (!document.getElementById("lyricPreview").readOnly && (window.luKepanjangan || []).length) {
+            document.getElementById("lyricMsg").textContent = "Ada baris yang terlalu panjang untuk dinyanyikan. Pecah dulu, atau tekan \u201CRapikan jadi baris lagu\u201D di bawah lirik.";
+            document.getElementById("lirikCek").scrollIntoView({ behavior: "smooth", block: "center" });
+            if (ev && ev.preventDefault) ev.preventDefault();
+            return;
+          }
           // Baris yang pasti membuat lagu gagal dibuat: minta pembeli mengubahnya dulu.
           if (!document.getElementById("lyricPreview").readOnly && window.luRisikoLirik(document.getElementById("lyricPreview").value).length &&
               !confirm("Lirikmu masih memuat baris yang akan membuat lagu gagal dibuat oleh sistem (lihat tanda \u26A0 di bawah lirik).\n\nTekan Batal untuk mengubahnya dulu, atau OK untuk tetap lanjut.")) {
@@ -3092,6 +3111,11 @@ src="https://www.facebook.com/tr?id=1655358052252483&ev=PageView&noscript=1"
             if (baru !== liriAwal.trim()) {
               const cekL = periksaLirik(liriAwal, baru);
               if (cekL) { lyricMsg.textContent = cekL; lyricBox.focus(); return; }
+            }
+            if ((window.luKepanjangan || []).length) {
+              lyricMsg.textContent = "Ada baris yang terlalu panjang untuk dinyanyikan. Pecah dulu, atau tekan \u201CRapikan jadi baris lagu\u201D di bawah lirik.";
+              document.getElementById("lirikCek").scrollIntoView({ behavior: "smooth", block: "center" });
+              return;
             }
             const risikoCup = window.luRisikoLirik(baru);
             if (risikoCup.length) {
@@ -3346,16 +3370,22 @@ window.luKeputusan = function (o) {
     });
     return hasil;
   };
-  // "Bantu ubahkan": minta saran pengganti baris ke server, tampilkan lama -> baru, pembeli memilih sendiri.
-  window.luBantuLirik = async function (nomor) {
+  // Baris terlalu panjang (SAMA dengan barisKepanjangan di Code.gs): lebih dari 24 suku kata atau 110 huruf.
+  window.luBarisKepanjangan = function (t) {
+    t = String(t || "").trim();
+    const sk = t.toLowerCase().split(/[^a-z\u00e0-\u00ff']+/).reduce((n, w) => n + (w ? Math.max(1, (w.match(/[aiueo\u00e0-\u00ff]+/g) || []).length) : 0), 0);
+    return sk > 24 || t.length > 110;
+  };
+  // "Bantu ubahkan" / "Rapikan jadi baris lagu": minta saran ke server, tampilkan lama -> baru, pembeli memilih sendiri.
+  window.luBantuLirik = async function (nomor, mode) {
     const box = document.getElementById("bantuBox"), ta = document.getElementById("lyricPreview");
     const url = window.luInvoiceUrl || "";
     if (!box || !ta || ta.readOnly) return;
-    box.hidden = false; box.innerHTML = '<div class="bt-judul">\u2728 Sedang mencarikan kata pengganti\u2026</div>';
+    box.hidden = false; box.innerHTML = '<div class="bt-judul">\u2728 ' + (mode === "rapikan" ? "Sedang merapikan baris lirik\u2026" : "Sedang mencarikan kata pengganti\u2026") + '</div>';
     let j = null;
     try {
       const r = await fetch(WEBHOOK_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify({ aksi: "bantu_lirik", invoice_url: url, lirik: ta.value, baris: nomor || [] }) });
+        body: JSON.stringify({ aksi: "bantu_lirik", mode: mode || "", invoice_url: url, lirik: ta.value, baris: nomor || [] }) });
       j = r.ok ? await r.json() : null;
     } catch (e) { j = null; }
     if (!j || j.status !== "ok") {
@@ -3366,7 +3396,7 @@ window.luKeputusan = function (o) {
     j.ganti.forEach((g) => {
       const it = document.createElement("div"); it.className = "bt-item";
       const l = document.createElement("div"); l.className = "bt-lama"; l.textContent = "Baris " + g.no + ": " + g.lama;
-      const b = document.createElement("div"); b.className = "bt-baru"; b.textContent = "\u2192 " + g.baru;
+      const b = document.createElement("div"); b.className = "bt-baru"; b.style.whiteSpace = "pre-line"; b.textContent = "\u2192 " + g.baru;
       it.appendChild(l); it.appendChild(b); box.appendChild(it);
     });
     const aksi = document.createElement("div"); aksi.className = "bt-aksi";
