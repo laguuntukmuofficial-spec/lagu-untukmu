@@ -12,7 +12,7 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://laguuntukmu.com/jingle.html">
 <meta property="og:title" content="Usahamu punya lagu sendiri · Lagu Untukmu">
-<meta property="og:description" content="Jingle dengan nama usahamu, jadi dalam hitungan menit. Mulai Rp99rb.">
+<meta property="og:description" content="Jingle dengan nama usahamu, jadi dalam hitungan menit. Cek liriknya dulu sebelum bayar.">
 <meta property="og:image" content="https://laguuntukmu.com/og-image.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -66,7 +66,11 @@
   .card h3 { font-size: 18px; margin-bottom: 6px; }
   .card p { color: var(--muted); font-size: 15px; }
 
-  .paket { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; max-width: 760px; }
+  .paket { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; max-width: 1040px; }
+  .harga { cursor: pointer; }
+  .harga.usaha { background: #FBF3DC; border: 2px solid var(--sun); position: relative; }
+  .harga .pita-kartu { position: absolute; top: -12px; left: 24px; background: var(--ink); color: var(--sun); font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; padding: 4px 12px; border-radius: 999px; }
+  .brief { border-top: 1px solid #2B4134; margin-top: 18px; padding-top: 6px; }
   .harga { background: var(--paper); border: 1px solid var(--line); border-radius: 18px; padding: 28px; }
   .harga.pilih { background: var(--green); color: #F1E9D8; border-color: var(--green); }
   .harga .nama { font-size: 14px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
@@ -182,7 +186,7 @@ fbq('track', 'PageView');
       <p class="lead">Jingle pendek dengan nama usahamu, untuk Reels, TikTok, iklan, atau diputar di toko. Cek liriknya dulu sebelum bayar, dan jingle jadi dalam hitungan menit.</p>
       <div class="hero-cta">
         <a class="btn" href="#buat">Buat jingle usahaku</a>
-        <span>mulai <span data-harga="30">Rp99rb</span></span>
+        <span>mulai <span data-harga="30">Rp149rb</span></span>
       </div>
       <p class="ai-note">Jingle dibuat dengan bantuan AI dari cerita usahamu.</p>
     </div>
@@ -211,20 +215,26 @@ fbq('track', 'PageView');
     <div class="paket">
       <div class="harga">
         <div class="nama">Jingle 30 detik</div>
-        <div class="rp"><s class="coret" data-coret="30">Rp149rb</s> <span data-harga="30">Rp99rb</span></div>
+        <div class="rp"><s class="coret" data-coret="30">Rp249rb</s> <span data-harga="30">Rp149rb</span></div>
         <div class="promo-tag" data-promo>Harga promo · kuota terbatas</div>
-        <ul><li>1 jingle bervokal, nama usaha di hook</li><li>Pas untuk Reels, TikTok, dan status WA</li><li>Lirik dicek dan bisa diubah dulu</li></ul>
+        <ul><li>1 jingle bervokal, nama usaha di hook</li><li>Pas untuk Reels, TikTok, dan status WA</li><li>Akhir halus, enak diputar berulang</li><li>Lirik dicek dan bisa diubah dulu</li></ul>
       </div>
       <div class="harga pilih">
         <div class="nama">Jingle 60 detik</div>
-        <div class="rp"><s class="coret" data-coret="60">Rp199rb</s> <span data-harga="60">Rp149rb</span></div>
+        <div class="rp"><s class="coret" data-coret="60">Rp349rb</s> <span data-harga="60">Rp229rb</span></div>
         <div class="promo-tag" data-promo>Harga promo · kuota terbatas</div>
-        <ul><li>Jingle lebih lengkap, 2 bait + hook</li><li>Bonus musik latar instrumental (tanpa vokal)</li><li>Pas untuk iklan dan diputar di toko</li></ul>
+        <ul><li>Jingle lebih lengkap: 2 bait + hook</li><li>Jeda musik dan reff terakhir lebih megah</li><li>Akhir halus, enak diputar berulang di toko</li><li>Lirik dicek dan bisa diubah dulu</li></ul>
         <div class="dengar" data-sampel hidden>
           <div class="dengar-judul">Dengar contohnya · Bakso Mas Joko (fiktif)</div>
           <div class="dengar-item" hidden><span>Jingle 60 detik</span><audio controls preload="none" src="samples/jingle-contoh-60.mp3"></audio></div>
-          <div class="dengar-item" hidden><span>Musik latar instrumental</span><audio controls preload="none" src="samples/jingle-contoh-instrumental.mp3"></audio></div>
         </div>
+      </div>
+      <div class="harga usaha">
+        <span class="pita-kartu">Paling lengkap</span>
+        <div class="nama">Paket Usaha</div>
+        <div class="rp"><s class="coret" data-coret="usaha">Rp599rb</s> <span data-harga="usaha">Rp399rb</span></div>
+        <div class="promo-tag" data-promo>Harga promo · kuota terbatas</div>
+        <ul><li>Durasi bebas, 30 detik sampai 3 menit</li><li><b>Revisi lirik & gaya sampai 5x</b>, kamu atur sendiri</li><li><b>Audio logo</b> 3–8 detik untuk pembuka/penutup video</li><li>2 versi suara: pria dan wanita</li><li>Brief lebih detail: target pelanggan & kata wajib</li></ul>
       </div>
     </div>
   </section>
@@ -287,8 +297,21 @@ fbq('track', 'PageView');
         <div class="q-no">Langkah 5 dari 5</div>
         <div class="q">Pilih paket dan kirim ke mana?</div>
         <div class="opsi-paket" id="opsiPaket">
-          <button type="button" data-paket="30" class="on"><b>30 detik · <s data-coret="30">Rp149rb</s><span data-harga="30">Rp99rb</span></b>1 jingle bervokal</button>
-          <button type="button" data-paket="60"><b>60 detik · <s data-coret="60">Rp199rb</s><span data-harga="60">Rp149rb</span></b>+ musik latar instrumental</button>
+          <button type="button" data-paket="30" class="on"><b>30 detik · <s data-coret="30">Rp249rb</s><span data-harga="30">Rp149rb</span></b>1 bait + hook</button>
+          <button type="button" data-paket="60"><b>60 detik · <s data-coret="60">Rp349rb</s><span data-harga="60">Rp229rb</span></b>2 bait + reff megah</button>
+          <button type="button" data-paket="usaha" style="grid-column:1/-1"><b>Paket Usaha · <s data-coret="usaha">Rp599rb</s><span data-harga="usaha">Rp399rb</span></b>Revisi 5x · audio logo · 2 versi suara · durasi bebas</button>
+        </div>
+        <div class="brief" id="briefUsaha" hidden>
+          <label class="f">Durasi jingle</label>
+          <div class="chips" data-pilih="durasi_jingle">
+            <button type="button" class="chip" data-v="30">30 dtk</button><button type="button" class="chip on" data-v="60">60 dtk</button><button type="button" class="chip" data-v="90">90 dtk</button><button type="button" class="chip" data-v="120">2 menit</button><button type="button" class="chip" data-v="180">3 menit</button>
+          </div>
+          <label class="f" for="target">Target pelanggan <span class="opt">(opsional)</span></label>
+          <input type="text" id="target" maxlength="150" placeholder="Contoh: ibu-ibu yang cari kain untuk seragam dan Lebaran">
+          <label class="f" for="kata_wajib">Kata yang wajib ada <span class="opt">(opsional)</span></label>
+          <input type="text" id="kata_wajib" maxlength="150" placeholder="Contoh: lengkap, ramah, Pasar Besar">
+          <label class="f" for="kata_hindari">Kata yang dihindari <span class="opt">(opsional)</span></label>
+          <input type="text" id="kata_hindari" maxlength="150" placeholder="Contoh: murah, diskon">
         </div>
         <label class="f" for="nama_pemesan">Namamu</label>
         <input type="text" id="nama_pemesan" maxlength="60" autocomplete="name">
@@ -327,7 +350,10 @@ fbq('track', 'PageView');
     <details><summary>Boleh dipakai untuk iklan dan diputar di toko?</summary><p>Boleh. Jingle bisa kamu pakai untuk promosi usahamu sendiri: Reels, TikTok, iklan media sosial, status WhatsApp, dan diputar di toko.</p></details>
     <details><summary>Berapa lama jinglenya jadi?</summary><p>Biasanya beberapa menit setelah pembayaran. File MP3 dikirim ke email yang kamu isi.</p></details>
     <details><summary>Kalau liriknya kurang pas?</summary><p>Lirik muncul sebelum bayar dan bisa kamu ubah sepuasnya. Jingle dibuat persis dari lirik yang kamu setujui, jadi pastikan sudah pas sebelum membayar.</p></details>
-    <details><summary>Apa bedanya paket 60 detik?</summary><p>Jinglenya lebih lengkap (2 bait dan hook diulang) dan kamu juga mendapat musik latar instrumental tanpa vokal dengan gaya yang sama, untuk video yang butuh musik saja.</p></details>
+    <details><summary>Apa bedanya paket 60 detik?</summary><p>Jinglenya lebih lengkap: 2 bait dengan kata-kata berbeda, jeda musik singkat, lalu reff terakhir yang lebih megah dengan suara latar ikut menyanyikan nama usahamu.</p></details>
+    <details><summary>Apa itu audio logo di Paket Usaha?</summary><p>Potongan sangat pendek, sekitar 3–8 detik, berisi nama usahamu yang dinyanyikan. Pasang di awal atau akhir setiap video supaya pelanggan langsung ingat usahamu.</p></details>
+    <details><summary>Bagaimana kalau ingin mengubah jingle setelah jadi?</summary><p>Di email jingle ada link halaman revisi. Ubah lirik atau gaya musiknya di sana, dan jingle baru dibuat otomatis. Paket Usaha sudah termasuk 5x revisi. Paket 30 dan 60 detik bisa revisi Rp49rb per kali.</p></details>
+    <details><summary>Bisa diputar berulang di toko?</summary><p>Bisa. Akhir jingle dibuat halus di nada dasar, jadi saat diputar berulang terdengar menyambung, tidak terpotong.</p></details>
     <details><summary>Bisa pakai nama merek terkenal?</summary><p>Tidak. Jingle hanya untuk nama usahamu sendiri, dan lirik tidak menyebut merek lain atau pesaing.</p></details>
   </section>
   </main>
@@ -341,7 +367,7 @@ fbq('track', 'PageView');
 <script>
 (function () {
   const WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbwQP2Nji3wODz5-_YWfiMENyzDY1eACbbAhAM49WBjFGrNgYCcwOqAR9ZEiBiKMAORMdA/exec";
-  let HARGA = { "30": 99000, "60": 149000 };   // tampilan awal; harga asli dari server (promo selama kuota belum habis)
+  let HARGA = { "30": 149000, "60": 229000, "usaha": 399000 };   // tampilan awal; harga asli dari server (promo selama kuota belum habis)
   const $ = (id) => document.getElementById(id);
   const kirim = async (data) => {
     const r = await fetch(WEBHOOK_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(data) });
@@ -356,7 +382,7 @@ fbq('track', 'PageView');
     $("utama").hidden = true; $("layarSelesai").hidden = false;
     $("kodeSelesai").textContent = q.get("selesai").replace(/\D/g, "");
     const kunci = "jingle_beli_" + q.get("selesai");
-    try { if (!sessionStorage.getItem(kunci)) { ev("JinglePurchase", { value: HARGA[q.get("n") === "60" ? "60" : "30"], currency: "IDR" }); sessionStorage.setItem(kunci, "1"); } } catch (e) {}
+    try { if (!sessionStorage.getItem(kunci)) { ev("JinglePurchase", { value: HARGA[["60", "usaha"].indexOf(q.get("n")) >= 0 ? q.get("n") : "30"], currency: "IDR" }); sessionStorage.setItem(kunci, "1"); } } catch (e) {}
   }
 
   // Contoh audio: tampil hanya kalau filenya sudah diunggah ke folder samples
@@ -387,7 +413,7 @@ fbq('track', 'PageView');
   const rb = (n) => "Rp" + Math.round(n / 1000) + "rb";
   kirim({ aksi: "harga_jingle" }).then((h) => {
     if (!h || !h.harga) return;
-    HARGA = { "30": Number(h.harga["30"]), "60": Number(h.harga["60"]) };
+    HARGA = { "30": Number(h.harga["30"]), "60": Number(h.harga["60"]), "usaha": Number(h.harga.usaha || HARGA.usaha) };
     document.querySelectorAll("[data-harga]").forEach((el) => { el.textContent = rb(HARGA[el.dataset.harga]); });
     document.querySelectorAll("[data-coret]").forEach((el) => {
       if (h.promo && h.coret) el.textContent = rb(h.coret[el.dataset.coret]); else el.remove();
@@ -395,12 +421,12 @@ fbq('track', 'PageView');
     if (!h.promo) document.querySelectorAll("[data-promo]").forEach((el) => el.remove());
   }).catch(() => {});
 
-  const pilih = { jenis_usaha: "", gaya: "Pop ceria", suara: "Wanita", paket: "30" };
+  const pilih = { jenis_usaha: "", gaya: "Pop ceria", suara: "Wanita", paket: "30", durasi_jingle: "60" };
   document.querySelectorAll("[data-pilih]").forEach((g) => {
     g.addEventListener("click", (e) => {
       const b = e.target.closest(".chip"); if (!b) return;
       g.querySelectorAll(".chip").forEach((c) => c.classList.toggle("on", c === b));
-      pilih[g.dataset.pilih] = b.textContent.trim();
+      pilih[g.dataset.pilih] = b.dataset.v || b.textContent.trim();
       $("msg").textContent = "";
     });
   });
@@ -408,6 +434,7 @@ fbq('track', 'PageView');
     const b = e.target.closest("button"); if (!b) return;
     $("opsiPaket").querySelectorAll("button").forEach((c) => c.classList.toggle("on", c === b));
     pilih.paket = b.dataset.paket;
+    $("briefUsaha").hidden = pilih.paket !== "usaha";
   });
   document.querySelectorAll(".harga").forEach((h, i) => h.addEventListener("click", (e) => {
     if (e.target.closest(".dengar")) return;
@@ -453,6 +480,7 @@ fbq('track', 'PageView');
       produk: "jingle", paket: pilih.paket, nama_usaha: $("nama_usaha").value.trim(), jenis_usaha: pilih.jenis_usaha,
       keunggulan: $("keunggulan").value.trim(), ajakan: $("ajakan").value.trim(), slogan: $("slogan").value.trim(),
       gaya: pilih.gaya, suara: pilih.suara, nama_pemesan: $("nama_pemesan").value.trim(), email: $("email").value.trim(),
+      durasi_jingle: pilih.durasi_jingle, target: $("target").value.trim(), kata_wajib: $("kata_wajib").value.trim(), kata_hindari: $("kata_hindari").value.trim(),
       whatsapp: $("whatsapp").value.trim(), lirik_terpisah: "ya", sumber: sumber()
     };
     try {
@@ -463,7 +491,7 @@ fbq('track', 'PageView');
       }
       pesanan = r;
       if (r.harga) HARGA[pilih.paket] = Number(r.harga);   // total yang ditampilkan = harga dari server
-      ev("JingleLead", { content_name: "jingle " + pilih.paket });
+      ev("JingleLead", { content_name: pilih.paket === "usaha" ? "jingle usaha" : "jingle " + pilih.paket });
       let teks = r.lirik ? decodeURIComponent(r.lirik) : "";
       for (let i = 0; i < 3 && !teks; i++) {
         const rl = await kirim({ aksi: "tulis_lirik", invoice_url: r.invoice_url });

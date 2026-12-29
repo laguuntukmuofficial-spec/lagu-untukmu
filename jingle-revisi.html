@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Revisi Jingle · Lagu Untukmu</title>
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png">
+<meta name="theme-color" content="#F4EEDF">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+  :root { --bg: #F4EEDF; --ink: #0B1812; --muted: #5B6A60; --line: #DCD2BC; --green: #13231A; --sun: #E8B83A; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  [hidden] { display: none !important; }
+  body { background: var(--bg); color: var(--ink); font-family: "Familjen Grotesk", system-ui, sans-serif; line-height: 1.55; }
+  .wrap { max-width: 640px; margin: 0 auto; padding: 18px 16px 48px; }
+  .brand { font-family: "Newsreader", serif; font-size: 20px; text-decoration: none; color: inherit; }
+  .brand small { font-family: "Familjen Grotesk", sans-serif; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; background: var(--green); color: var(--sun); padding: 3px 8px; border-radius: 99px; margin-left: 6px; vertical-align: middle; }
+  h1 { font-family: "Newsreader", serif; font-weight: 400; font-size: 32px; line-height: 1.12; margin: 22px 0 6px; }
+  .sub { color: var(--muted); font-size: 15px; }
+  .kuota { display: flex; align-items: center; gap: 14px; background: #FBF3DC; border: 2px solid var(--sun); border-radius: 14px; padding: 12px 16px; margin: 18px 0; }
+  .kuota .n { font-family: "Newsreader", serif; font-size: 34px; font-weight: 500; line-height: 1; }
+  .kuota .t { font-weight: 600; }
+  .dots { display: flex; gap: 5px; margin-top: 5px; }
+  .dots i { width: 18px; height: 6px; border-radius: 9px; background: var(--sun); }
+  .dots i.off { background: #E6DCC2; }
+  .info { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; margin: 18px 0; font-size: 15px; }
+  .info b.rp { font-family: "Newsreader", serif; font-size: 22px; font-weight: 500; }
+  .card { background: var(--green); color: #F1E9D8; border-radius: 20px; padding: 22px 18px; margin-top: 18px; }
+  .card h3 { font-family: "Newsreader", serif; font-weight: 400; font-size: 22px; margin-bottom: 4px; }
+  .hint { font-size: 13px; color: #8FA095; }
+  .putar { display: inline-flex; align-items: center; gap: 8px; margin-top: 12px; background: #0E1C15; border: 1px solid #2B4134; color: #F1E9D8; border-radius: 99px; padding: 10px 16px; font: 15px "Familjen Grotesk", sans-serif; cursor: pointer; }
+  audio { width: 100%; margin-top: 12px; }
+  label.f { display: block; font-size: 14px; color: #C9D2CB; margin: 18px 0 6px; }
+  textarea { width: 100%; min-height: 320px; background: #0E1C15; border: 1px solid #2B4134; color: #F1E9D8; border-radius: 12px; padding: 12px; font: 17px/1.6 "Newsreader", serif; resize: vertical; }
+  textarea:focus { outline: 2px solid var(--sun); border-color: transparent; }
+  .chips { display: flex; flex-wrap: wrap; gap: 7px; }
+  .chip { background: #0E1C15; border: 1px solid #2B4134; color: #F1E9D8; border-radius: 99px; padding: 10px 14px; font: 14px "Familjen Grotesk", sans-serif; cursor: pointer; min-height: 42px; }
+  .chip.on { background: var(--sun); color: var(--ink); border-color: var(--sun); font-weight: 600; }
+  .btn { display: block; width: 100%; text-align: center; background: var(--sun); color: var(--ink); border: 0; border-radius: 99px; padding: 15px; font: 600 16px "Familjen Grotesk", sans-serif; margin-top: 22px; cursor: pointer; text-decoration: none; }
+  .btn:disabled { opacity: .5; }
+  .btn.gelap { background: var(--green); color: #F1E9D8; }
+  .note { font-size: 13px; color: #C9D2CB; text-align: center; margin-top: 10px; }
+  .msg { color: #FFB4AB; font-size: 14px; margin-top: 12px; min-height: 1em; }
+  .status { text-align: center; padding: 40px 10px; }
+  .status .ik { font-size: 42px; }
+  .status p { color: var(--muted); margin-top: 8px; }
+  .putar-ik { width: 20px; height: 20px; border: 3px solid rgba(232,184,58,.3); border-top-color: var(--sun); border-radius: 50%; animation: p 1s linear infinite; display: inline-block; }
+  @keyframes p { to { transform: rotate(360deg); } }
+  footer { margin-top: 36px; font-size: 13px; color: var(--muted); text-align: center; }
+  footer a { color: var(--ink); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="brand" href="jingle.html">Lagu Untukmu<small>Jingle</small></a>
+
+  <div id="memuat" class="status"><span class="putar-ik"></span><p>Membuka pesananmu…</p></div>
+
+  <div id="layarStatus" class="status" hidden>
+    <div class="ik" id="stIk">🎺</div>
+    <h1 id="stJudul" style="margin-top:10px"></h1>
+    <p id="stTeks"></p>
+    <a class="btn gelap" id="stBtn" href="#" hidden></a>
+  </div>
+
+  <main id="utama" hidden>
+    <h1>Revisi jingle <span id="nama"></span></h1>
+    <p class="sub" id="sub"></p>
+
+    <div class="kuota" id="kuotaBox" hidden>
+      <div class="n" id="sisaN"></div>
+      <div><div class="t" id="sisaT"></div><div class="dots" id="dots"></div></div>
+    </div>
+    <div class="info" id="bayarInfo" hidden>
+      <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px"><span>Revisi 1x</span><b class="rp" id="hargaRev"></b></div>
+      <p style="font-size:13px;color:var(--muted);margin-top:4px">Ubah lirik atau gaya musik di bawah, lalu bayar. Jingle baru dibuat dan dikirim ke emailmu otomatis. Pembayaran lewat QRIS, e-wallet, atau transfer bank.</p>
+    </div>
+    <div class="info" id="tagihanLama" hidden>
+      Kamu punya tagihan revisi yang belum dibayar.
+      <a class="btn gelap" id="tagihanLink" href="#" style="margin-top:12px">Lanjutkan pembayaran</a>
+    </div>
+
+    <div class="card">
+      <h3>Versi sekarang</h3>
+      <p class="hint">Dengarkan dulu, lalu ubah bagian yang ingin diganti.</p>
+      <button type="button" class="putar" id="putarBtn">&#9654; Putar jingle sekarang</button>
+      <audio id="audio" controls hidden></audio>
+
+      <label class="f" for="lirik">Lirik (ubah langsung di sini)</label>
+      <textarea id="lirik"></textarea>
+      <p class="hint" style="margin-top:6px">Penanda seperti [Bait 1] dan [Reff] jangan dihapus. Satu baris sebaiknya pendek, maksimal 16 suku kata.</p>
+
+      <label class="f">Gaya musik</label>
+      <div class="chips" id="gayaChips"></div>
+
+      <button type="button" class="btn" id="kirimBtn">Buat ulang jingle</button>
+      <p class="note" id="kirimNote">Jingle baru dikirim ke emailmu dalam beberapa menit. Versi lama tetap tersimpan di emailmu.</p>
+      <div class="msg" id="msg" role="alert"></div>
+    </div>
+  </main>
+
+  <footer>Butuh bantuan? <a href="https://wa.me/6285196994770">WhatsApp 0851-9699-4770</a></footer>
+</div>
+
+<script>
+(function () {
+  const WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbwQP2Nji3wODz5-_YWfiMENyzDY1eACbbAhAM49WBjFGrNgYCcwOqAR9ZEiBiKMAORMdA/exec";
+  const $ = (id) => document.getElementById(id);
+  const q = new URLSearchParams(location.search);
+  const P = (q.get("p") || "").replace(/\D/g, ""), T = (q.get("t") || "").replace(/[^a-f0-9]/gi, "");
+  const kirim = async (data) => {
+    const r = await fetch(WEBHOOK_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(data) });
+    return r.json();
+  };
+  const rp = (n) => "Rp" + Number(n).toLocaleString("id-ID");
+  let info = null, gaya = "";
+
+  function status(ik, judul, teks, tombol) {
+    $("memuat").hidden = true; $("utama").hidden = true; $("layarStatus").hidden = false;
+    $("stIk").textContent = ik; $("stJudul").textContent = judul; $("stTeks").textContent = teks;
+    if (tombol) { $("stBtn").hidden = false; $("stBtn").textContent = tombol.teks; $("stBtn").onclick = tombol.aksi; }
+    else $("stBtn").hidden = true;
+  }
+
+  async function muat() {
+    if (!P || !T) { status("🔍", "Link tidak lengkap", "Buka halaman ini dari tombol di email jinglemu."); return; }
+    try { info = await kirim({ aksi: "jingle_revisi_info", p: P, t: T }); }
+    catch (e) { status("📶", "Koneksi bermasalah", "Coba muat ulang halaman ini.", { teks: "Muat ulang", aksi: () => location.reload() }); return; }
+    if (!info || info.status === "tidak_ditemukan") { status("🔍", "Pesanan tidak ditemukan", "Pastikan kamu membuka link dari email jingle terbaru."); return; }
+    if (info.status === "proses") {
+      status("🎺", q.get("bayar") ? "Pembayaran diterima" : "Jingle sedang dibuat", "Jingle terbaru untuk " + info.nama + " sedang dibuat dan dikirim ke emailmu dalam beberapa menit. Setelah email masuk, kamu bisa merevisi lagi dari halaman ini.",
+        { teks: "Cek lagi", aksi: () => location.reload() });
+      return;
+    }
+    if (info.status !== "siap") {
+      if (q.get("bayar")) { status("⏳", "Menunggu konfirmasi pembayaran", "Biasanya beberapa menit. Halaman ini akan memeriksa lagi otomatis.", { teks: "Cek sekarang", aksi: () => location.reload() }); setTimeout(() => location.reload(), 30000); return; }
+      status("🎺", "Jingle belum bisa direvisi", info.status === "ditolak" ? "Ada kata di lirik yang perlu disesuaikan. Tim kami akan mengabarimu." : "Jingle ini belum selesai dibuat. Coba lagi setelah email jingle masuk.");
+      return;
+    }
+    tampil();
+  }
+
+  function tampil() {
+    $("memuat").hidden = true; $("utama").hidden = false;
+    $("nama").textContent = info.nama;
+    $("sub").textContent = (info.usaha ? "Paket Usaha · " : "") + info.durasi + " · " + info.gaya + " · suara " + String(info.suara).toLowerCase();
+    $("lirik").value = info.lirik;
+    if (info.usaha) {
+      $("kuotaBox").hidden = false;
+      $("sisaN").textContent = info.sisa;
+      $("sisaT").textContent = info.sisa > 0 ? "Sisa revisi " + info.sisa + " dari " + info.kuota : "Revisi Paket Usaha sudah terpakai semua";
+      $("dots").innerHTML = Array.from({ length: info.kuota }, (_, i) => '<i class="' + (i < info.sisa ? "" : "off") + '"></i>').join("");
+    }
+    const gratis = info.usaha && info.sisa > 0;
+    $("bayarInfo").hidden = gratis;
+    $("hargaRev").textContent = rp(info.harga_revisi);
+    $("kirimBtn").textContent = gratis ? "Buat ulang jingle (pakai 1 revisi)" : "Bayar " + rp(info.harga_revisi) + " & buat ulang";
+    if (info.menunggu_bayar && !gratis) { $("tagihanLama").hidden = false; $("tagihanLink").href = info.menunggu_bayar; }
+    gaya = info.gaya;
+    $("gayaChips").innerHTML = info.gaya_pilihan.map((g) => '<button type="button" class="chip' + (g === gaya ? " on" : "") + '">' + g + "</button>").join("");
+  }
+
+  $("gayaChips").addEventListener("click", (e) => {
+    const b = e.target.closest(".chip"); if (!b) return;
+    $("gayaChips").querySelectorAll(".chip").forEach((c) => c.classList.toggle("on", c === b));
+    gaya = b.textContent.trim();
+  });
+
+  $("putarBtn").addEventListener("click", async () => {
+    $("putarBtn").disabled = true; $("putarBtn").textContent = "Memuat jingle…";
+    try {
+      const r = await (await fetch(WEBHOOK_URL + "?p=" + P + "&t=" + T + "&aksi=audio&versi=1")).json();
+      if (!r || !r.audio) throw new Error();
+      const bin = atob(r.audio), arr = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+      $("audio").src = URL.createObjectURL(new Blob([arr], { type: r.mime || "audio/mpeg" }));
+      $("audio").hidden = false; $("putarBtn").hidden = true; $("audio").play().catch(() => {});
+    } catch (e) {
+      $("putarBtn").textContent = "Jingle bisa diputar dari lampiran emailmu";
+    }
+  });
+
+  const suku = (t) => (t.toLowerCase().match(/[aiueo]+/g) || []).length;
+  $("kirimBtn").addEventListener("click", async () => {
+    const lirik = $("lirik").value.replace(/["“”]/g, "'").trim();
+    const panjang = lirik.split("\n").find((b) => !/^\[.*\]$/.test(b.trim()) && (suku(b) > 16 || b.trim().length > 70));
+    if (panjang) { $("msg").textContent = "Baris \"" + panjang.slice(0, 40) + "…\" terlalu panjang untuk jingle. Pecah jadi 2 baris."; return; }
+    if (lirik === info.lirik.trim() && gaya === info.gaya) { $("msg").textContent = "Belum ada yang diubah. Ubah lirik atau pilih gaya musik lain dulu."; return; }
+    $("kirimBtn").disabled = true; $("msg").textContent = "";
+    const label = $("kirimBtn").textContent; $("kirimBtn").textContent = "Memproses…";
+    try {
+      const r = await kirim({ aksi: "jingle_revisi_kirim", p: P, t: T, lirik: lirik, gaya: gaya });
+      if (r && r.status === "bayar" && r.invoice_url) { location.href = r.invoice_url; return; }
+      if (r && r.status === "ok") {
+        status("✅", "Revisi diterima", "Jingle baru untuk " + info.nama + " sedang dibuat dan dikirim ke emailmu dalam beberapa menit." + (info.usaha ? " Sisa revisimu: " + r.sisa + "." : ""));
+        return;
+      }
+      throw new Error((r && r.pesan) || "Revisi belum terkirim. Coba lagi.");
+    } catch (err) {
+      $("msg").textContent = err.message || "Koneksi bermasalah. Coba lagi.";
+      $("kirimBtn").disabled = false; $("kirimBtn").textContent = label;
+    }
+  });
+
+  muat();
+})();
+</script>
+</body>
+</html>
