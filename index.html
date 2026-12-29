@@ -165,6 +165,21 @@
   .pita b { font-weight: 600; }
   .pita-go { text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; margin-left: 4px; }
   .pita-dot { opacity: .7; }
+  /* Hitung mundur harga: tampil 7 hari terakhir sebelum harga naik (tanggal asli dari TAHAP_HARGA), lalu hilang sendiri */
+  .hitung { display: block; background: #C9A85C; color: #0B1812; text-decoration: none; padding: 14px 16px 16px; }
+  .ht-wrap { max-width: 1040px; margin: 0 auto; display: flex; align-items: center; justify-content: center; gap: 18px 28px; flex-wrap: wrap; text-align: center; }
+  .ht-teks { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+  .ht-label { font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; opacity: .8; }
+  .ht-judul { font-family: "Newsreader", serif; font-weight: 500; font-size: 26px; line-height: 1.15; }
+  .ht-harga { font-size: 14px; }
+  .ht-harga s { opacity: .65; }
+  .ht-harga b { font-weight: 700; }
+  .ht-jam { display: flex; gap: 6px; }
+  .ht-jam div { background: #0B1812; color: #F1E9D8; border-radius: 10px; min-width: 54px; padding: 7px 4px 5px; display: flex; flex-direction: column; align-items: center; }
+  .ht-jam b { font-family: "Newsreader", serif; font-weight: 500; font-size: 26px; line-height: 1; font-variant-numeric: tabular-nums; }
+  .ht-jam small { font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: #C9A85C; margin-top: 3px; }
+  .ht-cta { background: #0B1812; color: #F1E9D8; border-radius: 999px; padding: 11px 20px; font-weight: 600; font-size: 15px; white-space: nowrap; }
+  @media (max-width: 640px) { .ht-cta { display: none; } .ht-judul { font-size: 23px; } .ht-jam div { min-width: 50px; } }
   .steps-bar { display: flex; align-items: center; gap: 10px; margin-bottom: 22px; font-size: 14px; color: var(--muted); }
   .sb-item { display: flex; align-items: center; gap: 8px; }
   .sb-item span { width: 26px; height: 26px; border-radius: 50%; border: 1px solid var(--line); display: inline-flex; align-items: center; justify-content: center; font-size: 13px; }
@@ -837,6 +852,20 @@ src="https://www.facebook.com/tr?id=1655358052252483&ev=PageView&noscript=1"
 </head>
 <body>
 
+<a class="hitung" id="hitungHarga" href="#form" hidden aria-live="off">
+  <div class="ht-wrap">
+    <div class="ht-teks">
+      <span class="ht-label" id="htLabel">&#10022; Harga perdana berakhir</span>
+      <b class="ht-judul" id="htJudul"></b>
+      <span class="ht-harga" id="htHarga"></span>
+    </div>
+    <div class="ht-jam" aria-label="Sisa waktu harga promo">
+      <div><b id="htH">0</b><small>hari</small></div><div><b id="htJ">00</b><small>jam</small></div>
+      <div><b id="htM">00</b><small>menit</small></div><div><b id="htD">00</b><small>detik</small></div>
+    </div>
+    <span class="ht-cta">Pesan sekarang &rarr;</span>
+  </div>
+</a>
 <a class="pita" id="pitaMomen" href="#form" hidden><span class="pita-dot" aria-hidden="true">&#10022;</span> <span id="pitaText"></span> <span class="pita-go">Buat sekarang &rarr;</span></a>
 <header class="nav">
   <a class="brand" href="#"><img src="logo-monogram-krem.png" alt="" width="81" height="48" class="brand-mark">lagu untukmu.</a>
@@ -1766,6 +1795,38 @@ src="https://www.facebook.com/tr?id=1655358052252483&ev=PageView&noscript=1"
     const tgl = parseInt(next.mulai.slice(8, 10), 10) + " " + BL[parseInt(next.mulai.slice(5, 7), 10) - 1];
     return sisa <= 864e5 ? "\u23F3 Hari terakhir promo! Harga naik mulai " + tgl + "." : "\u23F3 Promo segera berakhir. Harga naik mulai " + tgl + ".";
   };
+  // Hitung mundur di paling atas: 7 hari terakhir sebelum tahap harga berikutnya (tanggal asli, bukan hitungan palsu).
+  // Selama tampil, pita emas biasa disembunyikan. Saat waktunya habis, halaman dimuat ulang: harga dan pita baru tampil otomatis.
+  (function () {
+    const next = TAHAP_HARGA[TAHAP_HARGA.indexOf(tahap) + 1];
+    if (!tahap.sampai || !next) return;
+    const akhir = new Date(next.mulai + "T00:00:00+07:00").getTime();
+    if (akhir - Date.now() > 7 * 864e5 || akhir <= Date.now()) return;
+    const el = document.getElementById("hitungHarga");
+    const BL = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
+    const tglNaik = parseInt(next.mulai.slice(8, 10), 10) + " " + BL[parseInt(next.mulai.slice(5, 7), 10) - 1];
+    const rb = (n) => "Rp" + Math.round(n / 1000) + "rb";
+    const nama = (tahap.label || "").replace(/<[^>]+>/g, "").split(" sampai")[0].trim();
+    document.getElementById("htLabel").innerHTML = "&#10022; " + nama + " berakhir";
+    document.getElementById("htHarga").innerHTML = "Sekarang <b>" + rb(tahap.h[1]) + "</b> &middot; mulai " + tglNaik + " harga naik";
+    const hariWIB = (t) => Math.floor((t + 7 * 3600e3) / 864e5);
+    const dua = (n) => String(n).padStart(2, "0");
+    const pita = document.getElementById("pitaMomen");
+    function detak() {
+      const sisa = akhir - Date.now();
+      if (sisa <= 0) { el.hidden = true; location.reload(); return; }
+      const hariLagi = hariWIB(akhir - 1) - hariWIB(Date.now()) + 1;   // hari ini ikut dihitung
+      document.getElementById("htJudul").textContent = hariLagi <= 1 ? "Hari terakhir!" : "Tinggal " + hariLagi + " hari lagi";
+      const d = Math.floor(sisa / 1000);
+      document.getElementById("htH").textContent = Math.floor(d / 86400);
+      document.getElementById("htJ").textContent = dua(Math.floor(d % 86400 / 3600));
+      document.getElementById("htM").textContent = dua(Math.floor(d % 3600 / 60));
+      document.getElementById("htD").textContent = dua(d % 60);
+    }
+    detak();
+    el.hidden = false; if (pita) pita.hidden = true;
+    setInterval(detak, 1000);
+  })();
   // Urgency harga: di kotak total (langkah 6) dan di atas tombol bayar. Tanpa menyebut harga berikutnya.
   (function () {
     const akhir = new Date(tahap.sampai + "T23:59:59+07:00").getTime();
