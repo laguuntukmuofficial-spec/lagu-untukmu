@@ -71,10 +71,19 @@
   .harga.pilih { background: var(--green); color: #F1E9D8; border-color: var(--green); }
   .harga .nama { font-size: 14px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
   .harga.pilih .nama { color: var(--sun); }
-  .harga .rp { font-family: "Newsreader", serif; font-size: 44px; line-height: 1.1; margin: 6px 0 14px; }
+  .harga .rp { font-family: "Newsreader", serif; font-size: 44px; line-height: 1.1; margin: 6px 0 6px; }
+  .harga .coret { font-size: 22px; color: var(--muted); text-decoration-thickness: 1.5px; margin-right: 4px; }
+  .harga.pilih .coret { color: #8FA095; }
+  .promo-tag { display: inline-block; font-size: 13px; font-weight: 600; background: var(--sun-soft); color: #6B520B; border-radius: 999px; padding: 3px 11px; margin-bottom: 16px; }
+  .harga.pilih .promo-tag { background: var(--sun); color: var(--ink); }
+  .opsi-paket s { color: #8FA095; font-weight: 400; margin-right: 4px; }
   .harga ul { list-style: none; display: grid; gap: 8px; font-size: 15px; }
   .harga li::before { content: "✓  "; color: #8A6A10; font-weight: 700; }
   .harga.pilih li::before { color: var(--sun); }
+  .dengar { margin-top: 18px; border-top: 1px solid rgba(241,233,216,.18); padding-top: 14px; display: grid; gap: 10px; }
+  .dengar-judul { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--sun); }
+  .dengar-item span { display: block; font-size: 14px; color: #C9D2CB; margin-bottom: 4px; }
+  .dengar audio { width: 100%; height: 40px; }
 
   /* FORM */
   .form-card { background: var(--green); color: #F1E9D8; border-radius: 24px; padding: 30px 28px 32px; max-width: 720px; box-shadow: 0 18px 40px rgba(19,35,26,.2); }
@@ -173,7 +182,7 @@ fbq('track', 'PageView');
       <p class="lead">Jingle pendek dengan nama usahamu, untuk Reels, TikTok, iklan, atau diputar di toko. Cek liriknya dulu sebelum bayar, dan jingle jadi dalam hitungan menit.</p>
       <div class="hero-cta">
         <a class="btn" href="#buat">Buat jingle usahaku</a>
-        <span>mulai Rp99rb</span>
+        <span>mulai <span data-harga="30">Rp99rb</span></span>
       </div>
       <p class="ai-note">Jingle dibuat dengan bantuan AI dari cerita usahamu.</p>
     </div>
@@ -202,13 +211,20 @@ fbq('track', 'PageView');
     <div class="paket">
       <div class="harga">
         <div class="nama">Jingle 30 detik</div>
-        <div class="rp">Rp99rb</div>
+        <div class="rp"><s class="coret" data-coret="30">Rp149rb</s> <span data-harga="30">Rp99rb</span></div>
+        <div class="promo-tag" data-promo>Harga promo · kuota terbatas</div>
         <ul><li>1 jingle bervokal, nama usaha di hook</li><li>Pas untuk Reels, TikTok, dan status WA</li><li>Lirik dicek dan bisa diubah dulu</li></ul>
       </div>
       <div class="harga pilih">
         <div class="nama">Jingle 60 detik</div>
-        <div class="rp">Rp149rb</div>
+        <div class="rp"><s class="coret" data-coret="60">Rp199rb</s> <span data-harga="60">Rp149rb</span></div>
+        <div class="promo-tag" data-promo>Harga promo · kuota terbatas</div>
         <ul><li>Jingle lebih lengkap, 2 bait + hook</li><li>Bonus musik latar instrumental (tanpa vokal)</li><li>Pas untuk iklan dan diputar di toko</li></ul>
+        <div class="dengar" data-sampel hidden>
+          <div class="dengar-judul">Dengar contohnya · Bakso Mas Joko (fiktif)</div>
+          <div class="dengar-item" hidden><span>Jingle 60 detik</span><audio controls preload="none" src="samples/jingle-contoh-60.mp3"></audio></div>
+          <div class="dengar-item" hidden><span>Musik latar instrumental</span><audio controls preload="none" src="samples/jingle-contoh-instrumental.mp3"></audio></div>
+        </div>
       </div>
     </div>
   </section>
@@ -271,8 +287,8 @@ fbq('track', 'PageView');
         <div class="q-no">Langkah 5 dari 5</div>
         <div class="q">Pilih paket dan kirim ke mana?</div>
         <div class="opsi-paket" id="opsiPaket">
-          <button type="button" data-paket="30" class="on"><b>30 detik · Rp99rb</b>1 jingle bervokal</button>
-          <button type="button" data-paket="60"><b>60 detik · Rp149rb</b>+ musik latar instrumental</button>
+          <button type="button" data-paket="30" class="on"><b>30 detik · <s data-coret="30">Rp149rb</s><span data-harga="30">Rp99rb</span></b>1 jingle bervokal</button>
+          <button type="button" data-paket="60"><b>60 detik · <s data-coret="60">Rp199rb</s><span data-harga="60">Rp149rb</span></b>+ musik latar instrumental</button>
         </div>
         <label class="f" for="nama_pemesan">Namamu</label>
         <input type="text" id="nama_pemesan" maxlength="60" autocomplete="name">
@@ -325,7 +341,7 @@ fbq('track', 'PageView');
 <script>
 (function () {
   const WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbwQP2Nji3wODz5-_YWfiMENyzDY1eACbbAhAM49WBjFGrNgYCcwOqAR9ZEiBiKMAORMdA/exec";
-  const HARGA = { "30": 99000, "60": 149000 };
+  let HARGA = { "30": 99000, "60": 149000 };   // tampilan awal; harga asli dari server (promo selama kuota belum habis)
   const $ = (id) => document.getElementById(id);
   const kirim = async (data) => {
     const r = await fetch(WEBHOOK_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(data) });
@@ -343,9 +359,18 @@ fbq('track', 'PageView');
     try { if (!sessionStorage.getItem(kunci)) { ev("JinglePurchase", { value: HARGA[q.get("n") === "60" ? "60" : "30"], currency: "IDR" }); sessionStorage.setItem(kunci, "1"); } } catch (e) {}
   }
 
-  // Contoh audio: tampil hanya kalau filenya ada
+  // Contoh audio: tampil hanya kalau filenya sudah diunggah ke folder samples
+  const ada = (src) => fetch(src, { method: "HEAD" }).then((r) => r.ok).catch(() => false);
   const au = $("contohAudio");
-  fetch(au.getAttribute("src"), { method: "HEAD" }).then((r) => { if (r.ok) au.hidden = false; }).catch(() => {});
+  ada(au.getAttribute("src")).then((ok) => { if (ok) au.hidden = false; });
+  document.querySelectorAll("[data-sampel] .dengar-item").forEach((item) => {
+    const a = item.querySelector("audio");
+    ada(a.getAttribute("src")).then((ok) => { if (ok) { item.hidden = false; item.closest("[data-sampel]").hidden = false; } });
+  });
+  // Hanya satu contoh yang berbunyi pada satu waktu
+  document.querySelectorAll("audio").forEach((a) => a.addEventListener("play", () => {
+    document.querySelectorAll("audio").forEach((b) => { if (b !== a) b.pause(); });
+  }));
 
   function sumber() {
     let src = "";
@@ -358,6 +383,17 @@ fbq('track', 'PageView');
     return src || "landing-page";
   }
   sumber();
+
+  const rb = (n) => "Rp" + Math.round(n / 1000) + "rb";
+  kirim({ aksi: "harga_jingle" }).then((h) => {
+    if (!h || !h.harga) return;
+    HARGA = { "30": Number(h.harga["30"]), "60": Number(h.harga["60"]) };
+    document.querySelectorAll("[data-harga]").forEach((el) => { el.textContent = rb(HARGA[el.dataset.harga]); });
+    document.querySelectorAll("[data-coret]").forEach((el) => {
+      if (h.promo && h.coret) el.textContent = rb(h.coret[el.dataset.coret]); else el.remove();
+    });
+    if (!h.promo) document.querySelectorAll("[data-promo]").forEach((el) => el.remove());
+  }).catch(() => {});
 
   const pilih = { jenis_usaha: "", gaya: "Pop ceria", suara: "Wanita", paket: "30" };
   document.querySelectorAll("[data-pilih]").forEach((g) => {
@@ -373,7 +409,8 @@ fbq('track', 'PageView');
     $("opsiPaket").querySelectorAll("button").forEach((c) => c.classList.toggle("on", c === b));
     pilih.paket = b.dataset.paket;
   });
-  document.querySelectorAll(".harga").forEach((h, i) => h.addEventListener("click", () => {
+  document.querySelectorAll(".harga").forEach((h, i) => h.addEventListener("click", (e) => {
+    if (e.target.closest(".dengar")) return;
     const b = $("opsiPaket").querySelectorAll("button")[i]; if (b) b.click();
   }));
 
@@ -425,6 +462,7 @@ fbq('track', 'PageView');
           r && r.status === "bayar_tertunda" ? "Sistem pembayaran sedang gangguan. Pesananmu tersimpan, link bayar akan dikirim ke emailmu." : "Pesanan belum terkirim. Coba lagi sebentar lagi.");
       }
       pesanan = r;
+      if (r.harga) HARGA[pilih.paket] = Number(r.harga);   // total yang ditampilkan = harga dari server
       ev("JingleLead", { content_name: "jingle " + pilih.paket });
       let teks = r.lirik ? decodeURIComponent(r.lirik) : "";
       for (let i = 0; i < 3 && !teks; i++) {
