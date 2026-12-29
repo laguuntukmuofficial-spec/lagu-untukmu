@@ -152,7 +152,14 @@
   .voucher-strip .vs-t b { display: block; color: #E8C97A; font-size: 15px; }
   .voucher-strip .vs-cta { margin-left: auto; white-space: nowrap; color: #E8C97A; font-weight: 600; }
   @media (max-width: 560px) { .voucher-strip { flex-wrap: wrap; } .voucher-strip .vs-t { flex: 1 1 70%; } .voucher-strip .vs-cta { margin-left: 40px; } }
-  #paybar p.pay-naik { text-align: center; font-size: 13.5px; color: #E8C97A; font-weight: 600; margin: 0 0 8px; }
+  #paybar .pay-naik { text-align: center; font-size: 13.5px; color: #E8C97A; font-weight: 600; margin: 0 0 8px; }
+  /* Hitung mundur kecil di dekat tombol bayar (7 hari terakhir harga promo) */
+  .cdm { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+  .cdm-l { font-size: 13.5px; color: #E8C97A; font-weight: 600; }
+  .cdm-k { display: flex; gap: 5px; justify-content: center; }
+  .cdm-k span { background: #0B1812; border: 1px solid #5A4A1A; color: #F1E9D8; border-radius: 8px; padding: 4px 8px 3px; min-width: 50px; text-align: center; line-height: 1.1; }
+  .cdm-k b { display: block; font-family: "Newsreader", serif; font-weight: 500; font-size: 19px; font-variant-numeric: tabular-nums; }
+  .cdm-k small { font-size: 9.5px; letter-spacing: .08em; text-transform: uppercase; color: #C9A85C; }
   .hero-play { cursor: pointer; font: inherit; padding: 8px 20px 8px 8px; gap: 12px; text-align: left; }
   .hp-icon { width: 40px; height: 40px; border-radius: 50%; background: #C9A85C; color: #0B1812; display: inline-flex; align-items: center; justify-content: center; flex: none; }
   .hp-icon svg { width: 18px; height: 18px; }
@@ -165,6 +172,8 @@
   .pita b { font-weight: 600; }
   .pita-go { text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; margin-left: 4px; }
   .pita-dot { opacity: .7; }
+  .bahasa-catatan { font-size: 14px; color: var(--muted); margin-top: 10px; line-height: 1.5; }
+  .bahasa-catatan b { color: var(--cream); font-weight: 600; }
   /* Hitung mundur harga: tampil 7 hari terakhir sebelum harga naik (tanggal asli dari TAHAP_HARGA), lalu hilang sendiri */
   .hitung { display: block; background: #C9A85C; color: #0B1812; text-decoration: none; padding: 14px 16px 16px; }
   .ht-wrap { max-width: 1040px; margin: 0 auto; display: flex; align-items: center; justify-content: center; gap: 18px 28px; flex-wrap: wrap; text-align: center; }
@@ -902,6 +911,7 @@ src="https://www.facebook.com/tr?id=1655358052252483&ev=PageView&noscript=1"
         <li class="v2"><b>Bonus versi melodi kedua</b></li>
         <li><b>Lirik dicek dulu</b>, baru dibuat</li>
         <li>Jadi dalam <b>hitungan menit</b></li>
+        <li>Lirik bahasa <b>Indonesia atau Inggris</b></li>
       </ul>
     </div>
     <div class="hero-ulasan" id="heroUlasan" hidden aria-live="polite"><div class="hu-bintang" aria-label="Bintang 5">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p class="hu-teks" id="huTeks"></p><p class="hu-siapa" id="huSiapa"></p></div>
@@ -1095,7 +1105,7 @@ src="https://www.facebook.com/tr?id=1655358052252483&ev=PageView&noscript=1"
           <li>Lirik dari ceritamu, <b>namanya ada di lagu</b></li>
           <li class="v2"><b>Bonus versi melodi kedua</b>, kalau ingin nuansa lain</li>
           <li><b>Lirik kamu baca dan ubah dulu</b>, baru bayar</li>
-          <li>Pilih gaya musik dan suara penyanyi</li>
+          <li>Pilih gaya musik, suara penyanyi, dan <b>bahasa Indonesia atau Inggris</b></li>
           <li>File MP3 dikirim ke email, jadi dalam hitungan menit</li>
         </ul>
         <a class="btn" href="#form">Buat lagunya</a>
@@ -1289,6 +1299,7 @@ src="https://www.facebook.com/tr?id=1655358052252483&ev=PageView&noscript=1"
               <label><input type="radio" name="bahasa" value="Indonesia" required checked>Indonesia</label>
               <label><input type="radio" name="bahasa" value="English">English</label>
             </div>
+            <p class="bahasa-catatan">&#127468;&#127463; <b>English</b>: lirik ditulis dan dinyanyikan dalam bahasa Inggris. Cocok untuk pasangan, keluarga, atau sahabat di luar negeri.</p>
           </fieldset>
           <p class="form-msg wz-msg"></p>
           <div class="wz-nav"><button type="button" class="wz-back" data-kembali aria-label="Kembali">&larr;</button><button type="button" class="btn" data-lanjut>Berikutnya &rarr;</button></div>
@@ -1538,7 +1549,7 @@ src="https://www.facebook.com/tr?id=1655358052252483&ev=PageView&noscript=1"
     <div class="ulasan-mini" id="ulasanMini" hidden></div>
     <div class="paybar" id="paybar">
       <p class="pay-sub" id="paySub" hidden></p>
-      <p class="pay-naik" id="payNaik" hidden></p>
+      <div class="pay-naik" id="payNaik" hidden></div>
       <a class="btn" id="payNowBtn" href="#">Lanjut ke pembayaran</a>
       <p class="simpan-kecil" id="simpanKecil" hidden></p>
       <button type="button" class="alasan-link" id="alasanLink" hidden>Belum siap bayar sekarang?</button>
@@ -1795,6 +1806,25 @@ src="https://www.facebook.com/tr?id=1655358052252483&ev=PageView&noscript=1"
     const tgl = parseInt(next.mulai.slice(8, 10), 10) + " " + BL[parseInt(next.mulai.slice(5, 7), 10) - 1];
     return sisa <= 864e5 ? "\u23F3 Hari terakhir promo! Harga naik mulai " + tgl + "." : "\u23F3 Promo segera berakhir. Harga naik mulai " + tgl + ".";
   };
+  // Versi dengan hitung mundur berdetak (dipakai di dekat tombol bayar dan layar keputusan). Kosong di luar 7 hari terakhir.
+  window.luCdHTML = function () {
+    const next = TAHAP_HARGA[TAHAP_HARGA.indexOf(tahap) + 1];
+    if (!window.luTeksNaik() || !next) return "";
+    const nama = (tahap.label || "").replace(/<[^>]+>/g, "").split(" sampai")[0].trim();
+    const kotak = (k, l) => "<span><b data-cdm=\"" + k + "\">0</b><small>" + l + "</small></span>";
+    setTimeout(window.luCdDetak, 0);
+    return "<div class=\"cdm\"><div class=\"cdm-l\">\u23F3 " + nama + " berakhir dalam</div><div class=\"cdm-k\">" +
+      kotak("h", "hari") + kotak("j", "jam") + kotak("m", "menit") + kotak("d", "detik") + "</div></div>";
+  };
+  window.luCdDetak = function () {
+    const next = TAHAP_HARGA[TAHAP_HARGA.indexOf(tahap) + 1];
+    if (!next) return;
+    const d = Math.max(0, Math.floor((new Date(next.mulai + "T00:00:00+07:00").getTime() - Date.now()) / 1000));
+    const dua = (n) => String(n).padStart(2, "0");
+    const v = { h: Math.floor(d / 86400), j: dua(Math.floor(d % 86400 / 3600)), m: dua(Math.floor(d % 3600 / 60)), d: dua(d % 60) };
+    document.querySelectorAll("[data-cdm]").forEach((el) => { el.textContent = v[el.dataset.cdm]; });
+  };
+  setInterval(() => { if (document.querySelector("[data-cdm]")) window.luCdDetak(); }, 1000);
   // Hitung mundur di paling atas: 7 hari terakhir sebelum tahap harga berikutnya (tanggal asli, bukan hitungan palsu).
   // Selama tampil, pita emas biasa disembunyikan. Saat waktunya habis, halaman dimuat ulang: harga dan pita baru tampil otomatis.
   (function () {
@@ -2804,7 +2834,7 @@ src="https://www.facebook.com/tr?id=1655358052252483&ev=PageView&noscript=1"
           if (window.luAlasanSembunyi) window.luAlasanSembunyi();
         }
         const pNaik = document.getElementById("payNaik"), tNaik = window.luTeksNaik ? window.luTeksNaik() : "";
-        pNaik.textContent = tNaik; pNaik.hidden = !tNaik || gratis || tertunda;
+        pNaik.innerHTML = window.luCdHTML ? window.luCdHTML() : tNaik; pNaik.hidden = !tNaik || gratis || tertunda;
         // Lirik dikirim Make dalam bentuk ter-encode (encodeURL) supaya JSON tetap valid.
         let lirik = "";
         if (result.lirik) {
@@ -3398,7 +3428,7 @@ window.luKeputusan = function (o) {
   $("kepuUlasan").hidden = !(ul && !ul.hidden && ul.innerHTML.trim()); if (!$("kepuUlasan").hidden) $("kepuUlasan").innerHTML = ul.innerHTML;
   const sk = document.getElementById("simpanKecil");
   $("kepuTg").hidden = !(sk && sk.textContent); if (sk) $("kepuTg").textContent = "Lirik dan harga " + sk.textContent.charAt(0).toLowerCase() + sk.textContent.slice(1);
-  const tNk = window.luTeksNaik ? window.luTeksNaik() : ""; $("kepuNaik").textContent = tNk; $("kepuNaik").hidden = !tNk;
+  const tNk = window.luTeksNaik ? window.luTeksNaik() : ""; $("kepuNaik").innerHTML = window.luCdHTML ? window.luCdHTML() : tNk; $("kepuNaik").hidden = !tNk;
   $("kepuCta").textContent = o.tombol;
   const tutup = () => { k.classList.remove("on"); setTimeout(() => { k.hidden = true; document.body.style.overflow = ""; }, 300); };
   $("kepuCta").onclick = () => { tutup(); o.bayar(); };
