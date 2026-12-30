@@ -479,6 +479,12 @@
   .kejutan b { display: block; color: #E8C97A; font-size: 15px; margin-bottom: 2px; }
   .kejutan span { font-size: 13px; color: #C9BFA8; line-height: 1.45; }
   .kejutan span b { display: inline; font-size: 13px; }
+  .kj-pilih { display: grid; gap: 8px; margin-top: 10px; }
+  .kj-op { display: flex; gap: 10px; align-items: flex-start; border: 1px solid #4A4128; border-radius: 10px; padding: 10px 12px; background: rgba(0,0,0,.18); cursor: pointer; }
+  .kj-op input { accent-color: #E8C97A; width: 18px; height: 18px; margin: 2px 0 0; flex: none; }
+  .kj-op:has(input:checked) { border-color: #E8C97A; background: rgba(232,201,122,.12); }
+  .kejutan .kj-op b { display: block; color: #F1E9D8; font-size: 14px; margin: 0; }
+  .kejutan .kj-op small { display: block; font-size: 12.5px; color: #C9BFA8; margin-top: 2px; }
   .kejutan .kj-kuota { display: block; margin-top: 6px; font-size: 12px; font-weight: 600; color: #E8C97A; }
   @keyframes kjMuncul { from { transform: scale(.96); opacity: 0; } to { transform: none; opacity: 1; } }
   .rinci-wrap.aktif { border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; margin: 6px 0 10px; }
@@ -1363,7 +1369,11 @@ src="https://www.facebook.com/tr?id=1655358052252483&ev=PageView&noscript=1"
           <div class="kejutan" id="kejutan" hidden>
             <div class="kj-ik">&#127873;</div>
             <div><b>Kejutan! Kamu dapat kado tahun baru dari kami</b>
-            <span id="kejutanT">Ini potongan Rp10.000 untukmu.</span>
+            <span id="kejutanT">Pilih salah satu hadiah untukmu:</span>
+            <div class="kj-pilih">
+              <label class="kj-op"><input type="radio" name="pilihan_kejutan" value="versi" checked><span><b>Bonus versi kedua &middot; GRATIS</b><small>Senilai Rp29.000 &middot; 2 lagu dengan melodi berbeda.</small></span></label>
+              <label class="kj-op"><input type="radio" name="pilihan_kejutan" value="diskon"><span><b id="kjDiskonJudul">Potongan</b><small id="kjDiskonHemat">Pilih durasi untuk melihat hematnya.</small></span></label>
+            </div>
             <span class="kj-kuota">&#9203; Kuota promo terbatas. Amankan sekarang!</span></div>
           </div>
           <div class="promo-box">
@@ -1915,7 +1925,10 @@ src="https://www.facebook.com/tr?id=1655358052252483&ev=PageView&noscript=1"
     if (!masihPromo) document.querySelectorAll(".untung-promo, .hero-untung s, .untung s").forEach((el) => { el.hidden = true; });
     document.querySelectorAll(".promoLabel").forEach((el) => { if (masihPromo) el.innerHTML = tahap.label; else el.hidden = true; });
   })();
-  const GARANSI = { "1 menit": 19000, "2 menit": 19000, "3 menit": 19000 };
+  // Garansi revisi Rp19.000, naik ke Rp29.000 mulai 1 Jan 2027 00:00 WIB (sama dengan GARANSI_NAIK_MULAI di Code.gs).
+  const hG = Date.now() >= Date.parse("2027-01-01T00:00:00+07:00") ? 29000 : 19000;
+  const GARANSI = { "1 menit": hG, "2 menit": hG, "3 menit": hG };
+  try { document.getElementById("hargaGaransi").textContent = "+Rp" + hG.toLocaleString("id-ID"); } catch (e) {}
   // Halaman kado (harus sama dengan TAHAP_KADO di Code.gs)
   const TAHAP_KADO = [{ mulai: "2026-01-01", h: 29000 }, { mulai: "2027-02-15", h: 59000 }];
   const NORMAL_KADO = 59000;
@@ -1938,8 +1951,11 @@ src="https://www.facebook.com/tr?id=1655358052252483&ev=PageView&noscript=1"
     const r = form.querySelector('input[name="pilihan_hadiah"]:checked');
     return r ? r.value : "naik";
   }
-  function hitungPotongan(sub, durasi) {
+  const pilihKejutan = () => { const r = form.querySelector('input[name="pilihan_kejutan"]:checked'); return r ? r.value : "versi"; };
+  const kodeKejutanAktif = () => !!(promo && window.__kodeKejutan && promo.kode === window.__kodeKejutan && (promo.jenis === "potongan" || promo.jenis === "persen"));
+  function hitungPotongan(sub, durasi, abaikanPilihan) {
     if (!promo) return 0;
+    if (!abaikanPilihan && kodeKejutanAktif() && pilihKejutan() === "versi") return 0;   // bonus versi kedua: tanpa potongan
     if (promo.jenis === "gratis") return sub;
     // Voucher lagu N menit: lagunya gratis; lagu lebih panjang bayar selisih; tambahan tetap dibayar (sama dengan Code.gs).
     if (promo.jenis === "voucher") {
@@ -2023,20 +2039,25 @@ src="https://www.facebook.com/tr?id=1655358052252483&ev=PageView&noscript=1"
     }
     // Kotak kejutan: kode otomatis untuk semua pengunjung, dengan nama penerima dari form.
     const kj = document.getElementById("kejutan");
-    const adaKejutan = !!(promo && window.__kodeKejutan && promo.kode === window.__kodeKejutan && pot);
+    const adaKejutan = kodeKejutanAktif();
     kj.hidden = !adaKejutan;
     if (adaKejutan) {
       const nmK = String(form.elements["nama_penerima"] ? form.elements["nama_penerima"].value : "").replace(/\(.*?\)/g, "").trim();
       const tK = document.getElementById("kejutanT");
       tK.textContent = "";
-      if (nmK) { tK.append("Karena sudah menyiapkan kado untuk "); const bN = document.createElement("b"); bN.textContent = nmK; tK.append(bN, ", ini potongan " + rp(pot) + " untukmu."); }
-      else tK.textContent = "Ini potongan " + rp(pot) + " untukmu.";
+      if (nmK) { tK.append("Karena sudah menyiapkan kado untuk "); const bN = document.createElement("b"); bN.textContent = nmK; tK.append(bN, ", pilih salah satu hadiah untukmu:"); }
+      else tK.textContent = "Pilih salah satu hadiah untukmu:";
+      document.getElementById("kjDiskonJudul").textContent = "Potongan " + (promo.jenis === "persen" ? promo.nilai + "%" : rp(promo.nilai));
+      const hematK = hitungPotongan(sub, d, true);
+      document.getElementById("kjDiskonHemat").textContent = hematK ? "Hemat " + rp(hematK) + " dari total pembayaran." : "Pilih durasi untuk melihat hematnya.";
     }
     const n = Number(d.charAt(0));
     const dapatNaik = promo && promo.tipe === "hadiah" && pilihanHadiah() === "naik" && n < 3;
     naik.hidden = !dapatNaik;
     if (dapatNaik) naik.textContent = "Lagu jadi " + (n + 1) + " menit, gratis";
+    if (adaKejutan && pilihKejutan() === "versi") { naik.hidden = false; naik.textContent = "+ Bonus versi kedua, gratis"; }
   }
+  form.querySelectorAll('input[name="pilihan_kejutan"]').forEach((i) => i.addEventListener("change", updateTotal));
   const promoInput = document.getElementById("promoInput");
   const promoBtn = document.getElementById("promoBtn");
   const promoMsg = document.getElementById("promoMsg");
