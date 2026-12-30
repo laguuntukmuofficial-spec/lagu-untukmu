@@ -66,6 +66,40 @@
   .card h3 { font-size: 18px; margin-bottom: 6px; }
   .card p { color: var(--muted); font-size: 15px; }
 
+  .kenapa-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 34px; }
+  .kisah { background: var(--green); color: #F1E9D8; border-radius: 18px; padding: 24px; }
+  .kisah .asal { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--sun); }
+  .kisah h3 { font-family: "Newsreader", serif; font-weight: 400; font-size: 26px; margin: 6px 0 10px; }
+  .kisah p { color: #C9D2CB; font-size: 15px; }
+  .untung-list { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 24px; max-width: 900px; }
+  .untung-item { display: flex; gap: 12px; align-items: flex-start; }
+  .untung-item .ik { flex: none; width: 36px; height: 36px; border-radius: 50%; background: var(--sun-soft); display: grid; place-items: center; font-size: 18px; }
+  .untung-item b { display: block; font-size: 16px; }
+  .untung-item span { color: var(--muted); font-size: 15px; }
+  .riset-judul { font-family: "Newsreader", serif; font-weight: 400; font-size: 26px; margin-bottom: 6px; }
+  .riset-lead { color: var(--muted); font-size: 15px; margin-bottom: 16px; max-width: 640px; }
+  .riset-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 34px; }
+  .angka { background: #fff; border: 1px solid rgba(20,35,28,.1); border-radius: 16px; padding: 18px; display: flex; flex-direction: column; }
+  .angka .n { font-family: "Newsreader", serif; font-size: 40px; line-height: 1; color: var(--green); }
+  .angka .t { font-size: 14.5px; margin: 10px 0 12px; flex: 1; }
+  .angka .s { font-size: 11.5px; color: var(--muted); border-top: 1px dashed rgba(20,35,28,.15); padding-top: 8px; }
+  @media (max-width: 820px) { .riset-grid { grid-template-columns: 1fr 1fr; } }
+  .sekarang { background: var(--sun-soft); border-radius: 22px; padding: 28px; margin-top: 34px; }
+  .sekarang h3 { font-family: "Newsreader", serif; font-weight: 400; font-size: 30px; margin-bottom: 4px; }
+  .sekarang .lead { color: var(--muted); font-size: 15px; margin-bottom: 18px; }
+  .alasan { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .alasan > div { background: #fff; border-radius: 16px; padding: 18px; }
+  .alasan .no { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: #9A6B00; }
+  .alasan b { display: block; font-size: 17px; margin: 4px 0 6px; }
+  .alasan p { font-size: 14.5px; color: var(--muted); }
+  .alasan .src { font-size: 11.5px; color: var(--muted); margin-top: 8px; opacity: .85; }
+  .banding { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+  .banding .row { display: flex; justify-content: space-between; font-size: 14.5px; padding: 6px 10px; border-radius: 8px; background: #F6F1E6; }
+  .banding .row.kita { background: var(--green); color: #F1E9D8; font-weight: 600; }
+  .sekarang .cta { display: inline-block; margin-top: 18px; background: var(--green); color: #F1E9D8; padding: 14px 22px; border-radius: 999px; text-decoration: none; font-weight: 600; }
+  @media (max-width: 820px) { .alasan { grid-template-columns: 1fr; } .sekarang { padding: 20px; } }
+  .catatan-merek { font-size: 12px; color: var(--muted); margin-top: 22px; }
+  @media (max-width: 820px) { .kenapa-grid, .untung-list { grid-template-columns: 1fr; } }
   .paket { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; max-width: 1040px; }
   .harga { cursor: pointer; }
   .harga.usaha { background: #FBF3DC; border: 2px solid var(--sun); position: relative; }
@@ -207,6 +241,56 @@ fbq('track', 'PageView');
       <div class="card"><div class="num">2</div><h3>Cek liriknya</h3><p>Lirik langsung muncul. Ubah sesukamu sebelum bayar, karena jingle dibuat persis dari lirik itu.</p></div>
       <div class="card"><div class="num">3</div><h3>Jingle dikirim</h3><p>Setelah bayar, file MP3 masuk ke emailmu dalam beberapa menit. Siap dipakai di mana saja.</p></div>
     </div>
+  </section>
+
+  <section>
+    <h2>Kenapa toko besar punya lagu sendiri?</h2>
+    <p class="section-lead">Di Jepang, banyak toko besar dikenali dari suaranya. Pelanggan sudah tahu sedang di toko mana, bahkan sebelum melihat papan namanya.</p>
+    <div class="kenapa-grid">
+      <div class="kisah">
+        <div class="asal">Jepang · toko diskon</div>
+        <h3>Don Quijote</h3>
+        <p>Lagu temanya diputar terus-menerus di setiap toko, dinyanyikan oleh karyawannya sendiri. Lagunya begitu menempel sampai pembeli masih bersenandung setelah keluar toko, dan kini ikut diputar di cabang luar negerinya dalam berbagai bahasa.</p>
+      </div>
+      <div class="kisah">
+        <div class="asal">Jepang · minimarket</div>
+        <h3>FamilyMart</h3>
+        <p>Nada pendek yang berbunyi setiap pelanggan masuk sudah identik dengan FamilyMart di banyak negara. Saking dikenalnya, warganet membuat ratusan remix dari nada sepanjang beberapa detik itu.</p>
+      </div>
+    </div>
+    <h3 class="riset-judul">Apa kata riset?</h3>
+    <p class="riset-lead">Bukan cuma soal enak didengar. Ini angka dari penelitian lembaga riset pemasaran dan universitas.</p>
+    <div class="riset-grid">
+      <div class="angka"><div class="n">8,5×</div><div class="t">Iklan yang memakai suara khas merek jauh lebih mungkin masuk kelompok iklan yang paling dikenali mereknya.</div><div class="s">Ipsos, analisis 2.015 iklan video</div></div>
+      <div class="angka"><div class="n">+9,1%</div><div class="t">Penjualan naik saat restoran memutar musik yang cocok dengan mereknya, dibanding lagu populer acak. Penjualan dessert naik 15,6%.</div><div class="s">HUI Research, 1,8 juta transaksi di 16 restoran</div></div>
+      <div class="angka"><div class="n">80%</div><div class="t">Sebagian besar iklan tidak diingat mereknya. Penonton lupa iklan itu milik siapa. Jingle membantu orang langsung tahu.</div><div class="s">System1 &amp; Prof. Mark Ritson, Cannes Lions 2026</div></div>
+      <div class="angka"><div class="n">6%</div><div class="t">Hanya sedikit iklan yang memakai suara khas merek. Artinya, punya jingle membuatmu langsung beda dari pesaing.</div><div class="s">Ipsos, analisis 2.015 iklan video</div></div>
+    </div>
+    <h3 style="font-family:Newsreader,serif;font-weight:400;font-size:26px;margin-bottom:16px">Untungnya untuk usahamu</h3>
+    <div class="untung-list">
+      <div class="untung-item"><div class="ik">🧠</div><div><b>Lebih mudah diingat</b><span>Penelitian menunjukkan musik membantu orang mengingat merek dan produk, bahkan saat mereka tidak sedang memperhatikan iklannya.</span></div></div>
+      <div class="untung-item"><div class="ik">🔁</div><div><b>Satu suara di semua konten</b><span>Reels, TikTok, live, dan status WhatsApp memakai jingle yang sama, jadi orang langsung tahu itu usahamu.</span></div></div>
+      <div class="untung-item"><div class="ik">🏪</div><div><b>Toko terasa lebih hidup</b><span>Diputar berulang di toko, jingle membuat suasana lebih ramai dan nama usahamu terus terdengar.</span></div></div>
+      <div class="untung-item"><div class="ik">💸</div><div><b>Dulu mahal, sekarang terjangkau</b><span>Jingle buatan studio bisa menghabiskan jutaan rupiah. Di sini mulai <span data-harga="30">Rp149rb</span>, jadi dalam hitungan menit.</span></div></div>
+    </div>
+    <div class="sekarang" id="kenapaSekarang">
+      <h3>Kenapa sebaiknya mulai sekarang?</h3>
+      <p class="lead">Jingle bekerja seperti tabungan: makin lama dipakai, makin kuat diingat pelanggan.</p>
+      <div class="alasan">
+        <div><div class="no">01 · Ingatan butuh waktu</div><b>Setiap video tanpa jingle adalah kesempatan yang terbuang</b><p>Ciri khas merek baru bekerja kalau dipakai terus-menerus. Merek dengan ciri khas kuat lebih mungkin dipertimbangkan dan dipilih pembeli.</p><div class="src">Ipsos, "Recognisably You": 31% lebih mungkin dipertimbangkan, 38% lebih mungkin dipakai</div></div>
+        <div><div class="no">02 · Suara menghentikan scroll</div><b>Di TikTok dan Reels, orang berhenti karena suara</b><p>73% pengguna TikTok mengaku berhenti dan menonton iklan yang memakai suara. Jingle membuat kontenmu langsung dikenali sejak detik pertama.</p><div class="src">Kantar untuk TikTok, 2021</div></div>
+        <div><div class="no">03 · Ramadan sebentar lagi</div><b>Siapkan sebelum musim ramai</b><p>Ramadan 2027 dimulai awal Februari. Kalau jingle sudah siap sekarang, semua konten promo puasa dan Lebaranmu sudah punya suara sendiri.</p></div>
+        <div><div class="no">04 · Harga yang masuk akal</div><b>Dulu jutaan, sekarang <span data-harga="30">Rp149rb</span></b>
+          <div class="banding">
+            <div class="row"><span>Studio rekaman</span><span>Rp6–7,5 juta</span></div>
+            <div class="row"><span>Jasa freelance</span><span>Rp800rb–1,2 juta</span></div>
+            <div class="row kita"><span>Lagu Untukmu</span><span>mulai <span data-harga="30">Rp149rb</span></span></div>
+          </div>
+          <p style="margin-top:10px">Dipakai setahun, cuma sekitar <b style="display:inline;font-size:inherit" id="perHari">Rp400</b> per hari, lebih murah dari bayar parkir.</p></div>
+      </div>
+      <a class="cta" href="#buat">Buat jingle usahaku sekarang →</a>
+    </div>
+    <p class="catatan-merek">Nama merek di atas hanya contoh. Lagu Untukmu tidak memiliki hubungan dengan merek-merek tersebut.</p>
   </section>
 
   <section>
@@ -415,6 +499,7 @@ fbq('track', 'PageView');
     if (!h || !h.harga) return;
     HARGA = { "30": Number(h.harga["30"]), "60": Number(h.harga["60"]), "usaha": Number(h.harga.usaha || HARGA.usaha) };
     document.querySelectorAll("[data-harga]").forEach((el) => { el.textContent = rb(HARGA[el.dataset.harga]); });
+    const ph = document.getElementById("perHari"); if (ph) ph.textContent = "Rp" + (Math.round(HARGA["30"] / 365 / 50) * 50).toLocaleString("id-ID");
     document.querySelectorAll("[data-coret]").forEach((el) => {
       if (h.promo && h.coret) el.textContent = rb(h.coret[el.dataset.coret]); else el.remove();
     });
