@@ -66,7 +66,7 @@
   .card h3 { font-size: 18px; margin-bottom: 6px; }
   .card p { color: var(--muted); font-size: 15px; }
 
-  .kenapa-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 34px; }
+  .kenapa-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 34px; }
   .kisah { background: var(--green); color: #F1E9D8; border-radius: 18px; padding: 24px; }
   .kisah .asal { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--sun); }
   .kisah h3 { font-family: "Newsreader", serif; font-weight: 400; font-size: 26px; margin: 6px 0 10px; }
@@ -98,6 +98,18 @@
   .banding .row.kita { background: var(--green); color: #F1E9D8; font-weight: 600; }
   .sekarang .cta { display: inline-block; margin-top: 18px; background: var(--green); color: #F1E9D8; padding: 14px 22px; border-radius: 999px; text-decoration: none; font-weight: 600; }
   @media (max-width: 820px) { .alasan { grid-template-columns: 1fr; } .sekarang { padding: 20px; } }
+  .gaya-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .gaya-k { background: #fff; border: 1px solid rgba(20,35,28,.1); border-radius: 16px; padding: 16px; }
+  .gaya-k .e { font-size: 24px; }
+  .gaya-k b { display: block; font-size: 17px; margin: 6px 0 4px; }
+  .gaya-k span { font-size: 14px; color: var(--muted); }
+  .gaya-k.bingung { background: var(--green); color: #F1E9D8; border: 0; }
+  .gaya-k.bingung span { color: #C9D2CB; }
+  @media (max-width: 820px) { .gaya-grid { grid-template-columns: 1fr 1fr; } }
+  .chips.gaya-pilih { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .chips.gaya-pilih .chip { border-radius: 14px; text-align: left; padding: 10px 13px; line-height: 1.3; }
+  .chips.gaya-pilih .chip small { display: block; font-size: 12.5px; font-weight: 400; opacity: .75; margin-top: 3px; }
+  @media (max-width: 420px) { .chips.gaya-pilih { grid-template-columns: 1fr; } }
   .catatan-merek { font-size: 12px; color: var(--muted); margin-top: 22px; }
   @media (max-width: 820px) { .kenapa-grid, .untung-list { grid-template-columns: 1fr; } }
   .paket { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; max-width: 1040px; }
@@ -245,8 +257,13 @@ fbq('track', 'PageView');
 
   <section>
     <h2>Kenapa toko besar punya lagu sendiri?</h2>
-    <p class="section-lead">Di Jepang, banyak toko besar dikenali dari suaranya. Pelanggan sudah tahu sedang di toko mana, bahkan sebelum melihat papan namanya.</p>
+    <p class="section-lead">Dari Indonesia sampai Jepang, banyak toko besar dikenali dari suaranya. Pelanggan sudah tahu sedang di toko mana, bahkan sebelum melihat papan namanya.</p>
     <div class="kenapa-grid">
+      <div class="kisah">
+        <div class="asal">Indonesia · toko serba ada</div>
+        <h3>MR DIY</h3>
+        <p>Jingle tokonya diputar di lebih dari 1.000 toko di seluruh Indonesia. Kalimatnya pendek, diulang-ulang, dan berima, sampai banyak pengunjung masih bersenandung berjam-jam setelah keluar toko.</p>
+      </div>
       <div class="kisah">
         <div class="asal">Jepang · toko diskon</div>
         <h3>Don Quijote</h3>
@@ -291,6 +308,21 @@ fbq('track', 'PageView');
       <a class="cta" href="#buat">Buat jingle usahaku sekarang →</a>
     </div>
     <p class="catatan-merek">Nama merek di atas hanya contoh. Lagu Untukmu tidak memiliki hubungan dengan merek-merek tersebut.</p>
+  </section>
+
+  <section id="gayaMusik">
+    <h2>Gaya musik untuk tiap jenis usaha</h2>
+    <p class="section-lead">Bingung pilih gaya? Lihat usaha yang mirip dengan usahamu. Kamu tetap bebas memilih gaya apa pun.</p>
+    <div class="gaya-grid">
+      <div class="gaya-k"><div class="e">🎉</div><b>Pop ceria</b><span>Cocok untuk: Kafe kekinian, minuman & jajanan kekinian, toko baju, minimarket</span></div>
+      <div class="gaya-k"><div class="e">🥁</div><b>Dangdut koplo</b><span>Cocok untuk: Warung makan, bakso & mie ayam, grosir, toko bangunan, bengkel</span></div>
+      <div class="gaya-k"><div class="e">🎸</div><b>Akustik</b><span>Cocok untuk: Kedai kopi, toko roti & kue, florist, katering rumahan, homestay</span></div>
+      <div class="gaya-k"><div class="e">⚡</div><b>Upbeat EDM</b><span>Cocok untuk: Gym, distro & streetwear, toko HP & gadget, cuci mobil</span></div>
+      <div class="gaya-k"><div class="e">🪘</div><b>Melayu</b><span>Cocok untuk: Rumah makan Padang & Melayu, busana muslim, kurma & oleh-oleh haji</span></div>
+      <div class="gaya-k"><div class="e">🎷</div><b>Jazz santai</b><span>Cocok untuk: Restoran, hotel & villa, salon & spa, klinik kecantikan, properti</span></div>
+      <div class="gaya-k"><div class="e">🪕</div><b>Keroncong</b><span>Cocok untuk: Kopi & jamu tradisional, rumah makan Jawa, batik, toko oleh-oleh</span></div>
+      <div class="gaya-k bingung"><div class="e">🤔</div><b>Masih bingung?</b><span>Pilih Pop ceria. Paling aman dan cocok untuk hampir semua usaha.</span></div>
+    </div>
   </section>
 
   <section>
@@ -366,11 +398,8 @@ fbq('track', 'PageView');
       <div class="langkah" data-l="4" hidden>
         <div class="q-no">Langkah 4 dari 5</div>
         <div class="q">Gaya musik yang cocok?</div>
-        <div class="chips" data-pilih="gaya">
-          <button type="button" class="chip on">Pop ceria</button><button type="button" class="chip">Dangdut koplo</button>
-          <button type="button" class="chip">Akustik</button><button type="button" class="chip">Upbeat EDM</button>
-          <button type="button" class="chip">Melayu</button><button type="button" class="chip">Jazz santai</button>
-        </div>
+        <div class="chips gaya-pilih" data-pilih="gaya"><button type="button" class="chip on" data-v="Pop ceria">🎉 Pop ceria<small>Kafe kekinian, minuman & jajanan kekinian</small></button><button type="button" class="chip" data-v="Dangdut koplo">🥁 Dangdut koplo<small>Warung makan, bakso & mie ayam</small></button><button type="button" class="chip" data-v="Akustik">🎸 Akustik<small>Kedai kopi, toko roti & kue</small></button><button type="button" class="chip" data-v="Upbeat EDM">⚡ Upbeat EDM<small>Gym, distro & streetwear</small></button><button type="button" class="chip" data-v="Melayu">🪘 Melayu<small>Rumah makan Padang & Melayu, busana muslim</small></button><button type="button" class="chip" data-v="Jazz santai">🎷 Jazz santai<small>Restoran, hotel & villa</small></button><button type="button" class="chip" data-v="Keroncong">🪕 Keroncong<small>Kopi & jamu tradisional, rumah makan Jawa</small></button></div>
+        <p class="hint" style="font-size:13px;opacity:.75;margin-top:6px">Belum yakin? <a href="#gayaMusik" style="color:inherit">Lihat gaya untuk tiap jenis usaha</a>.</p>
         <label class="f">Suara penyanyi</label>
         <div class="chips" data-pilih="suara">
           <button type="button" class="chip on">Wanita</button><button type="button" class="chip">Pria</button>
