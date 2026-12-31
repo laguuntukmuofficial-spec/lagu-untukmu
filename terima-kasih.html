@@ -143,6 +143,11 @@
   .sosial span { color: #7F8A78; }
   .sosial a { display: inline-flex; align-items: center; gap: 6px; color: #C9D2CB; text-decoration: none; }
   .sosial a:hover { color: #E8C97A; }
+  .email-box { margin: 18px 0 0; padding: 14px 16px; border: 1px solid rgba(232,201,122,.35); border-radius: 14px; background: rgba(232,201,122,.07); text-align: left; }
+  .email-box-t { font-size: 15px; font-weight: 600; color: #F1E9D8; }
+  .email-box-t b { color: #E8C97A; white-space: nowrap; }
+  .email-box p { font-size: 13.5px; color: #C9BFA8; margin: 6px 0 0; }
+  .email-box .btn { margin-top: 10px; }
 </style>
 <script>
 // Token pesanan ada di alamat halaman ini. Simpan dulu lalu bersihkan alamat, supaya Meta Pixel tidak ikut menerima token.
@@ -187,7 +192,7 @@ src="https://www.facebook.com/tr?id=1655358052252483&ev=PageView&noscript=1"
         <p class="tl-lead">Baca pelan-pelan sambil menunggu, atau coba senandungkan versimu sendiri. Sebentar lagi kamu dengar versi aslinya.</p>
         <div class="lyrics" id="prosesLirik"></div>
       </div>
-      <p class="note">Salinan lagu juga dikirim ke email Anda.</p>
+      <div class="email-box"><div class="email-box-t">&#128233; Lagu juga dikirim ke email <b class="emailKe">Anda</b></div><p>Kalau belum terlihat, cek folder <b>Promosi</b> atau <b>Spam</b>.</p><a class="btn ghost bukaGmail" href="#" target="_blank" rel="noopener" hidden>Buka Gmail</a></div>
     </section>
 
     <!-- 2. Lagu siap -->
@@ -247,7 +252,7 @@ src="https://www.facebook.com/tr?id=1655358052252483&ev=PageView&noscript=1"
         <p class="aman-d">Unduh MP3-nya ke ponselmu supaya aman, terutama kalau emailmu hampir penuh dan email dari kami tidak masuk. Link halaman ini juga bisa kamu simpan sendiri.</p>
         <div class="aman-a"><button class="btn ghost" id="amanSalin" type="button">Salin link halaman ini</button><a class="btn ghost" id="amanWa" href="#" target="_blank" rel="noopener">Kirim link ke WhatsApp</a></div>
       </div>
-      <p class="note" id="siapNote">Link ini berlaku 7 hari. File lagu juga sudah dikirim ke email Anda.</p>
+      <div class="email-box"><div class="email-box-t">&#128233; File MP3 juga sudah dikirim ke email <b class="emailKe">Anda</b></div><p>Unduh MP3-nya supaya bisa kamu simpan dan putar selamanya. Link putar di halaman ini berlaku 7 hari. Belum ada di kotak masuk? Cek folder <b>Promosi</b> atau <b>Spam</b>.</p><a class="btn ghost bukaGmail" href="#" target="_blank" rel="noopener" hidden>Buka Gmail</a></div>
 
       <!-- Revisi: hanya untuk pesanan dengan garansi revisi, maksimal 3 hari -->
       <div class="r-box" id="revisiBox" hidden>
@@ -323,7 +328,7 @@ src="https://www.facebook.com/tr?id=1655358052252483&ev=PageView&noscript=1"
     <section id="stAntre" hidden>
       <div class="eye">Pembayaran berhasil</div>
       <h1 id="antreTitle">Lagumu butuh sedikit waktu lagi.</h1>
-      <p class="lead">Pembayaran sudah kami terima dan lagumu sedang kami selesaikan. Begitu jadi, lagu dikirim ke email Anda dan bisa diputar di halaman ini juga.</p>
+      <p class="lead">Pembayaran sudah kami terima dan lagumu sedang kami selesaikan. Begitu jadi, lagu dikirim ke email <b class="emailKe">Anda</b> dan bisa diputar di halaman ini juga.</p>
       <p class="lead">Kalau ada yang perlu kami tanyakan soal lirik, kami hubungi lewat WhatsApp. Ingin menanyakan pesananmu? Chat kami langsung.</p>
       <p style="margin-top:18px"><a class="btn" id="antreWa" href="https://wa.me/6285196994770" target="_blank" rel="noopener">Chat kami di WhatsApp</a></p>
     </section>
@@ -410,13 +415,14 @@ src="https://www.facebook.com/tr?id=1655358052252483&ev=PageView&noscript=1"
       r = await res.json();
     } catch (e) { r = null; }
 
+    isiEmail(r);
     if (r && r.status === "siap") return tampilSiap(r);
     if (r && r.status === "ulasan") return tampilUlasanSaja(r);
     if (r && r.status === "antre") return tampilAntre(r);
     if (r && (r.status === "tidak_ditemukan" || r.status === "kedaluwarsa")) {
       if (r.status === "kedaluwarsa") {
         el("umumTitle").textContent = "Link lagu ini sudah tidak berlaku";
-        el("umumLead").textContent = "Untuk menjaga privasi, link putar dan unduh hanya berlaku 7 hari. File lagu tetap ada di email Anda.";
+        el("umumLead").textContent = "Untuk menjaga privasi, link putar di halaman ini berlaku 7 hari. File MP3 tetap ada di email Anda dan bisa disimpan selamanya.";
         el("umumSteps").hidden = true;
       }
       return tampil("stUmum");
@@ -443,6 +449,14 @@ src="https://www.facebook.com/tr?id=1655358052252483&ev=PageView&noscript=1"
     setTimeout(cekStatus, JEDA_DETIK * 1000);
   }
 
+  // Tampilkan alamat email (disamarkan) + tombol Buka Gmail untuk alamat gmail.
+  function isiEmail(r) {
+    if (!r || !r.email_samar) return;
+    document.querySelectorAll(".emailKe").forEach((b) => { b.textContent = r.email_samar; });
+    if (/@gmail\.com$/i.test(r.email_samar)) document.querySelectorAll(".bukaGmail").forEach((a) => {
+      a.href = "https://mail.google.com/mail/u/0/#search/from%3Alaguuntukmu.official%40gmail.com"; a.hidden = false;
+    });
+  }
   function tampilAntre(r) {
     if (r && r.penerima) el("antreTitle").textContent = "Lagu untuk " + r.penerima + " butuh sedikit waktu lagi.";
     el("antreWa").href = "https://wa.me/" + (WA_NUMBER || "6285196994770") + "?text=" + encodeURIComponent("Halo Lagu Untukmu, saya ingin menanyakan pesanan lagu" + (kode ? " kode " + kode : "") + ".");
@@ -472,7 +486,7 @@ src="https://www.facebook.com/tr?id=1655358052252483&ev=PageView&noscript=1"
     const penerima = r.penerima || "orang tersayang";
     el("siapEye").textContent = "Terima kasih";
     el("siapTitle").textContent = "Terima kasih sudah memilih Lagu Untukmu.";
-    el("siapLead").textContent = "Lagu untuk " + penerima + " sudah kami kirim ke email Anda. Untuk menjaga privasi, lagu hanya bisa diputar dari link ini selama 7 hari pertama, tapi cerita Anda tentang lagunya masih kami tunggu.";
+    el("siapLead").textContent = "Lagu untuk " + penerima + " sudah kami kirim ke email Anda. Unduh MP3-nya supaya bisa disimpan selamanya; link putar di halaman ini berlaku 7 hari.";
     el("siapLead").hidden = false;
     ["siapPlayer", "siapActions", "lyrics", "siapNote"].forEach((id) => { el(id).hidden = true; });
     siapkanUlasan(r);

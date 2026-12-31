@@ -674,6 +674,16 @@
   .alasan-lewati { margin-top: 14px; background: none; border: 0; color: #9A917D; font: inherit; font-size: 13px; text-decoration: underline; cursor: pointer; padding: 6px; }
   #alasanBalas .btn { width: 100%; margin-top: 10px; }
   #alasanBalas textarea { width: 100%; min-height: 90px; border-radius: 10px; border: 1px solid var(--line); background: transparent; color: var(--cream); font: inherit; padding: 10px 12px; margin: 6px 0 4px; }
+  .kirim-email { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 4px 8px; font-size: 13px; color: #C9BFA8; margin: 0 0 10px; text-align: center; }
+  .kirim-email b { color: #F1E9D8; white-space: nowrap; display: inline-block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; vertical-align: bottom; }
+  .kirim-email .em-line { display: inline-flex; align-items: baseline; gap: 8px; max-width: 100%; }
+  .kirim-email button { background: none; border: 0; color: #E8C97A; font: inherit; font-weight: 600; text-decoration: underline; cursor: pointer; padding: 0; }
+  .kirim-email-ubah { display: flex; gap: 8px; margin: 0 0 10px; }
+  .kirim-email-ubah input { flex: 1; min-width: 0; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line); background: rgba(0,0,0,.25); color: #F1E9D8; font: inherit; font-size: 14px; }
+  .kirim-email-ubah button { padding: 10px 14px; border-radius: 10px; border: 0; background: #E8C97A; color: #1C1A12; font-weight: 700; font: inherit; cursor: pointer; }
+  .kirim-email-msg { font-size: 12.5px; text-align: center; margin: -4px 0 10px; color: #E8C97A; }
+  .kepu-email { font-size: 13px; color: #C9BFA8; text-align: center; margin: 10px 0 0; }
+  .kepu-email b { color: #F1E9D8; white-space: nowrap; }
   .simpan-kecil { font-size: 12px; color: #9A917D; text-align: center; margin: 8px 0 0; }
   .urg-s.utama { font-size: 15px; color: #E8C97A; }
   .urg-m { border-top: 1px solid #5A4A1A; margin-top: 6px; padding-top: 6px; }
@@ -1560,6 +1570,9 @@ src="https://www.facebook.com/tr?id=1655358052252483&ev=PageView&noscript=1"
     <div class="paybar" id="paybar">
       <p class="pay-sub" id="paySub" hidden></p>
       <div class="pay-naik" id="payNaik" hidden></div>
+      <p class="kirim-email" id="laguEmailInfo" hidden><span>&#128233; Lagu dikirim ke</span><span class="em-line"><b id="keEmail"></b><button type="button" id="ubahEmailBtn">Ubah</button></span></p>
+      <div class="kirim-email-ubah" id="ubahEmailBox" hidden><input type="email" id="ubahEmailInput" autocomplete="email" inputmode="email" aria-label="Email baru"><button type="button" id="ubahEmailSimpan">Simpan</button></div>
+      <p class="kirim-email-msg" id="ubahEmailMsg" hidden></p>
       <a class="btn" id="payNowBtn" href="#">Lanjut ke pembayaran</a>
       <p class="simpan-kecil" id="simpanKecil" hidden></p>
       <button type="button" class="alasan-link" id="alasanLink" hidden>Belum siap bayar sekarang?</button>
@@ -3007,7 +3020,7 @@ src="https://www.facebook.com/tr?id=1655358052252483&ev=PageView&noscript=1"
           const total = (document.getElementById("totalHarga").textContent || "").trim();
           if (window.luSelamat) window.luSelamat(nm, hemat, /^Rp/.test(total) ? total : "", lanjut); else lanjut();
         };
-        window.luInvoiceUrl = url;
+        window.luInvoiceUrl = url; if (window.luIsiEmailBayar) window.luIsiEmailBayar();
         payBtn.onclick = async (ev) => {
           // Baris yang terlalu panjang tidak bisa dinyanyikan: wajib dipecah dulu (server juga menolaknya).
           if (!document.getElementById("lyricPreview").readOnly && (window.luKepanjangan || []).length) {
@@ -3425,6 +3438,7 @@ src="https://www.facebook.com/tr?id=1655358052252483&ev=PageView&noscript=1"
     <div class="kepu-tg" id="kepuTg" hidden></div>
     <button type="button" class="kepu-cta" id="kepuCta"></button>
     <div class="kepu-aman">&#128274; Pembayaran aman lewat Mayar</div>
+    <p class="kepu-email" id="kepuEmail" hidden></p>
     <button type="button" class="kepu-balik" id="kepuBalik">Kembali ke lirik</button>
   </div>
 </div>
@@ -3436,6 +3450,15 @@ src="https://www.facebook.com/tr?id=1655358052252483&ev=PageView&noscript=1"
 // Layar keputusan setelah dengar sekilas selesai: pujian, harga terasa murah dan sepadan, satu tombol bayar.
 window.luKeputusan = function (o) {
   const k = document.getElementById("kepu"), $ = (id) => document.getElementById(id);
+  try {
+    const em = (document.getElementById("keEmail") || {}).textContent || "";
+    const ke = $("kepuEmail"); ke.textContent = ""; ke.hidden = !em;
+    if (em) { ke.append("\uD83D\uDCE9 Lagu dikirim ke "); const b = document.createElement("b"); b.textContent = em; ke.append(b); }
+    // Bonus versi kedua dari kode kejutan: tampilkan baris versi kedua walau sudah 2027.
+    const pk = document.querySelector('input[name="pilihan_kejutan"]:checked'), kj = document.getElementById("kejutan");
+    const bonus = !!(pk && pk.value === "versi" && kj && !kj.hidden);
+    document.querySelectorAll("#kepu .v2").forEach((e) => { if (bonus) { e.hidden = false; e.style.display = ""; } });
+  } catch (e) {}
   $("kepuWah").innerHTML = "";
   $("kepuWah").append("Wah\u2026 lagu untuk ");
   const em = document.createElement("em"); em.textContent = o.nama; $("kepuWah").append(em, " dari cerita yang hanya kalian berdua tahu.");
@@ -3570,6 +3593,34 @@ window.luKeputusan = function (o) {
         });
       } catch (e) { window.location.href = url; }
     }).catch(() => { window.location.href = url; });
+  };
+})();
+</script>
+<script>
+// "Lagu dikirim ke email": tampil di layar bayar, bisa dibetulkan sebelum bayar.
+(function () {
+  const $ = (id) => document.getElementById(id);
+  const box = $("laguEmailInfo"), ubahBox = $("ubahEmailBox"), inp = $("ubahEmailInput"), msg = $("ubahEmailMsg");
+  if (!box) return;
+  const formEl = document.getElementById("orderForm");
+  const emailForm = () => (formEl && formEl.elements["email"] ? formEl.elements["email"].value : "").trim();
+  window.luIsiEmailBayar = function () { const e = emailForm(); $("keEmail").textContent = e; box.hidden = !e; };
+  const pay = $("payNowBtn");
+  if (pay && "IntersectionObserver" in window) new IntersectionObserver((en) => { if (en[0].isIntersecting && !$("keEmail").textContent) window.luIsiEmailBayar(); }).observe(pay);
+  $("ubahEmailBtn").onclick = () => { inp.value = $("keEmail").textContent; ubahBox.hidden = false; box.hidden = true; msg.hidden = true; inp.focus(); };
+  $("ubahEmailSimpan").onclick = async () => {
+    const e = inp.value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e)) { msg.textContent = "Format email belum benar."; msg.hidden = false; return; }
+    $("ubahEmailSimpan").disabled = true; $("ubahEmailSimpan").textContent = "Menyimpan...";
+    try {
+      const r = await fetch(WEBHOOK_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ aksi: "ubah_email", invoice_url: window.luInvoiceUrl || "", email: e }) }).then((x) => x.json());
+      if (r && r.status === "ok") {
+        if (formEl && formEl.elements["email"]) formEl.elements["email"].value = r.email;
+        $("keEmail").textContent = r.email; ubahBox.hidden = true; box.hidden = false;
+        msg.textContent = "\u2713 Email diperbarui"; msg.hidden = false;
+      } else { msg.textContent = (r && r.pesan) || "Gagal menyimpan. Coba lagi."; msg.hidden = false; }
+    } catch (er) { msg.textContent = "Gagal menyimpan. Periksa koneksi lalu coba lagi."; msg.hidden = false; }
+    $("ubahEmailSimpan").disabled = false; $("ubahEmailSimpan").textContent = "Simpan";
   };
 })();
 </script>
