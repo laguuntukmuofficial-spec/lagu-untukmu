@@ -682,6 +682,8 @@
   .kirim-email-ubah input { flex: 1; min-width: 0; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line); background: rgba(0,0,0,.25); color: #F1E9D8; font: inherit; font-size: 14px; }
   .kirim-email-ubah button { padding: 10px 14px; border-radius: 10px; border: 0; background: #E8C97A; color: #1C1A12; font-weight: 700; font: inherit; cursor: pointer; }
   .kirim-email-msg { font-size: 12.5px; text-align: center; margin: -4px 0 10px; color: #E8C97A; }
+  .bantu-bayar { text-align: center; font-size: 12.5px; color: #9FA89F; margin: 10px 0 0; }
+  .bantu-bayar a { color: #C9BFA8; text-decoration: underline; }
   .kepu-email { font-size: 13px; color: #C9BFA8; text-align: center; margin: 10px 0 0; }
   .kepu-email b { color: #F1E9D8; white-space: nowrap; }
   .simpan-kecil { font-size: 12px; color: #9A917D; text-align: center; margin: 8px 0 0; }
@@ -1574,6 +1576,7 @@ src="https://www.facebook.com/tr?id=1655358052252483&ev=PageView&noscript=1"
       <div class="kirim-email-ubah" id="ubahEmailBox" hidden><input type="email" id="ubahEmailInput" autocomplete="email" inputmode="email" aria-label="Email baru"><button type="button" id="ubahEmailSimpan">Simpan</button></div>
       <p class="kirim-email-msg" id="ubahEmailMsg" hidden></p>
       <a class="btn" id="payNowBtn" href="#">Lanjut ke pembayaran</a>
+      <p class="bantu-bayar">Kesulitan bayar? <a id="bantuBayar" href="https://wa.me/6285196994770" target="_blank" rel="noopener">Chat kami di WhatsApp</a></p>
       <p class="simpan-kecil" id="simpanKecil" hidden></p>
       <button type="button" class="alasan-link" id="alasanLink" hidden>Belum siap bayar sekarang?</button>
     </div>
@@ -3021,6 +3024,11 @@ src="https://www.facebook.com/tr?id=1655358052252483&ev=PageView&noscript=1"
           if (window.luSelamat) window.luSelamat(nm, hemat, /^Rp/.test(total) ? total : "", lanjut); else lanjut();
         };
         window.luInvoiceUrl = url; if (window.luIsiEmailBayar) window.luIsiEmailBayar();
+        try {
+          const bb = document.getElementById("bantuBayar");
+          if (bb && result.kode) bb.href = "https://wa.me/6285196994770?text=" + encodeURIComponent("Halo, saya kesulitan membayar pesanan " + result.kode + ".");
+          if (bb) bb.onclick = () => { try { fbq("trackCustom", "BantuBayarWA"); } catch (e) {} };
+        } catch (e) {}
         payBtn.onclick = async (ev) => {
           // Baris yang terlalu panjang tidak bisa dinyanyikan: wajib dipecah dulu (server juga menolaknya).
           if (!document.getElementById("lyricPreview").readOnly && (window.luKepanjangan || []).length) {
