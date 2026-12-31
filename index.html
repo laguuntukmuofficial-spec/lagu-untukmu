@@ -174,6 +174,9 @@
   .pita-dot { opacity: .7; }
   .bahasa-catatan { font-size: 14px; color: var(--muted); margin-top: 10px; line-height: 1.5; }
   .bahasa-catatan b { color: var(--cream); font-weight: 600; }
+  .daerah-box { margin-top: 14px; padding: 14px; border: 1px dashed var(--line); border-radius: 14px; }
+  .daerah-t { font-size: 14px; color: var(--cream); margin: 0 0 8px; font-weight: 600; }
+  .daerah-opsi label { font-size: 14px; padding: 8px 13px; }
   /* Hitung mundur harga: tampil 7 hari terakhir sebelum harga naik (tanggal asli dari TAHAP_HARGA), lalu hilang sendiri */
   .hitung { display: block; background: #C9A85C; color: #0B1812; text-decoration: none; padding: 14px 16px 16px; }
   .ht-wrap { max-width: 1040px; margin: 0 auto; display: flex; align-items: center; justify-content: center; gap: 18px 28px; flex-wrap: wrap; text-align: center; }
@@ -1316,8 +1319,14 @@ src="https://www.facebook.com/tr?id=1655358052252483&ev=PageView&noscript=1"
             <div class="options">
               <label><input type="radio" name="bahasa" value="Indonesia" required checked>Indonesia</label>
               <label><input type="radio" name="bahasa" value="English">English</label>
+              <label><input type="radio" name="bahasa" value="Indonesia + daerah" id="bhsDaerah">Indonesia + bahasa daerah</label>
             </div>
-            <p class="bahasa-catatan">&#127468;&#127463; <b>English</b>: lirik ditulis dan dinyanyikan dalam bahasa Inggris. Cocok untuk pasangan, keluarga, atau sahabat di luar negeri.</p>
+            <div class="daerah-box" id="daerahBox" hidden>
+              <p class="daerah-t">Pilih bahasa daerahnya:</p>
+              <div class="options daerah-opsi"><label><input type="radio" name="daerah_pilih" value="Jawa">Jawa</label><label><input type="radio" name="daerah_pilih" value="Sunda">Sunda</label><label><input type="radio" name="daerah_pilih" value="Minang">Minang</label><label><input type="radio" name="daerah_pilih" value="Batak">Batak</label><label><input type="radio" name="daerah_pilih" value="Bali">Bali</label><label><input type="radio" name="daerah_pilih" value="Betawi">Betawi</label><label><input type="radio" name="daerah_pilih" value="Bugis">Bugis</label><label><input type="radio" name="daerah_pilih" value="Melayu">Melayu</label><label><input type="radio" name="daerah_pilih" value="Banjar">Banjar</label><label><input type="radio" name="daerah_pilih" value="Palembang">Palembang</label></div>
+              <p class="bahasa-catatan">&#127968; Lirik tetap berbahasa Indonesia, diselipi beberapa ungkapan khas bahasa daerah pilihanmu, terutama di bagian Reff. Kalau ceritamu memakai bahasa daerah, ungkapanmu sendiri yang kami utamakan.</p>
+            </div>
+            <p class="bahasa-catatan" id="catatanEnglish">&#127468;&#127463; <b>English</b>: lirik ditulis dan dinyanyikan dalam bahasa Inggris. Cocok untuk pasangan, keluarga, atau sahabat di luar negeri.</p>
           </fieldset>
           <p class="form-msg wz-msg"></p>
           <div class="wz-nav"><button type="button" class="wz-back" data-kembali aria-label="Kembali">&larr;</button><button type="button" class="btn" data-lanjut>Berikutnya &rarr;</button></div>
@@ -3630,6 +3639,24 @@ window.luKeputusan = function (o) {
     } catch (er) { msg.textContent = "Gagal menyimpan. Periksa koneksi lalu coba lagi."; msg.hidden = false; }
     $("ubahEmailSimpan").disabled = false; $("ubahEmailSimpan").textContent = "Simpan";
   };
+})();
+</script>
+<script>
+// Bahasa lirik "Indonesia + bahasa daerah": pilih daerahnya, nilai radio bahasa menjadi "Indonesia + <daerah>".
+(function () {
+  const f = document.getElementById("orderForm"), opsi = document.getElementById("bhsDaerah"), box = document.getElementById("daerahBox");
+  if (!f || !opsi || !box) return;
+  const daerah = () => f.querySelector('input[name="daerah_pilih"]:checked');
+  function segarkan() {
+    const on = opsi.checked;
+    box.hidden = !on;
+    const ce = document.getElementById("catatanEnglish"); if (ce) ce.hidden = on;
+    f.querySelectorAll('input[name="daerah_pilih"]').forEach((i, k) => { i.required = on && k === 0; if (on) i.dataset.wajib = "Pilih bahasa daerahnya dulu ya."; });
+    const d = daerah();
+    opsi.value = d ? "Indonesia + " + d.value : "Indonesia + daerah";
+  }
+  f.querySelectorAll('input[name="bahasa"], input[name="daerah_pilih"]').forEach((i) => i.addEventListener("change", segarkan));
+  segarkan();
 })();
 </script>
 </body>
