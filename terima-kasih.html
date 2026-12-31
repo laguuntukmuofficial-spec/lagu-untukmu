@@ -148,6 +148,13 @@
   .email-box-t b { color: #E8C97A; white-space: nowrap; }
   .email-box p { font-size: 13.5px; color: #C9BFA8; margin: 6px 0 0; }
   .email-box .btn { margin-top: 10px; }
+  .tolak-baris { margin: 12px 0; padding: 14px 16px; border: 1px solid #3E5446; border-radius: 14px; background: rgba(255,255,255,.03); }
+  .tolak-baris .lbl { font-size: 11.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+  .tolak-baris .lama { color: var(--muted); text-decoration: line-through; margin: 2px 0 10px; }
+  .tolak-baris .baru { color: #E8C97A; font-weight: 600; font-size: 16.5px; }
+  .tolak-baris input { width: 100%; margin-top: 6px; padding: 11px 12px; border-radius: 10px; border: 1px solid #5E7466; background: rgba(0,0,0,.25); color: var(--cream); font: inherit; font-size: 15px; box-sizing: border-box; }
+  .tolak-aksi { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+  .tolak-msg { margin-top: 12px; font-size: 14px; color: #E8C97A; }
 </style>
 <script>
 // Token pesanan ada di alamat halaman ini. Simpan dulu lalu bersihkan alamat, supaya Meta Pixel tidak ikut menerima token.
@@ -333,6 +340,23 @@ src="https://www.facebook.com/tr?id=1655358052252483&ev=PageView&noscript=1"
       <p style="margin-top:18px"><a class="btn" id="antreWa" href="https://wa.me/6285196994770" target="_blank" rel="noopener">Chat kami di WhatsApp</a></p>
     </section>
 
+    <!-- 5. Lirik ditolak sistem musik: pembeli setuju usulan atau ubah sendiri -->
+    <section id="stTolak" hidden>
+      <div class="eye" style="margin-bottom:12px">Satu langkah lagi</div>
+      <h1 id="tolakTitle">Satu baris lirik perlu persetujuanmu.</h1>
+      <p class="lead">Sistem musik kami sangat ketat terhadap kata yang bisa dianggap sensitif, jadi bukan karena liriknya salah. Maknanya tetap kami jaga.</p>
+      <div id="tolakList"></div>
+      <div class="tolak-aksi" id="tolakAksi">
+        <button type="button" class="btn" id="tolakSetuju">&#10003; Setuju, buat lagunya</button>
+        <button type="button" class="btn ghost" id="tolakUbah">Ubah sendiri</button>
+      </div>
+      <div class="tolak-aksi" id="tolakKirimBox" hidden>
+        <button type="button" class="btn" id="tolakKirim">Kirim &amp; buat lagunya</button>
+        <button type="button" class="btn ghost" id="tolakBatal">Batal</button>
+      </div>
+      <p class="tolak-msg" id="tolakMsg" hidden></p>
+    </section>
+
     <!-- 4. Tampilan umum (tanpa link atau link kedaluwarsa) -->
     <section id="stUmum">
       <div class="card">
@@ -396,7 +420,7 @@ src="https://www.facebook.com/tr?id=1655358052252483&ev=PageView&noscript=1"
   // Midtrans menambahkan ?order_id=... di belakang link, jadi ambil bagian yang valid saja.
   const kode = (q.get("p") || "").replace(/[^0-9A-Za-z].*$/, ""), token = (q.get("t") || "").replace(/[^0-9a-f].*$/i, "");
   const el = (id) => document.getElementById(id);
-  const tampil = (id) => ["stProses", "stSiap", "stAntre", "stUmum"].forEach((s) => { el(s).hidden = s !== id; });
+  const tampil = (id) => ["stProses", "stSiap", "stAntre", "stUmum", "stTolak"].forEach((s) => { el(s).hidden = s !== id; });
 
   const BATAS_MENIT = 15;      // setelah ini berhenti menunggu dan arahkan ke email
   const JEDA_DETIK = 10;
@@ -419,6 +443,7 @@ src="https://www.facebook.com/tr?id=1655358052252483&ev=PageView&noscript=1"
     if (r && r.status === "siap") return tampilSiap(r);
     if (r && r.status === "ulasan") return tampilUlasanSaja(r);
     if (r && r.status === "antre") return tampilAntre(r);
+    if (r && r.status === "ditolak") return tampilTolak(r);
     if (r && (r.status === "tidak_ditemukan" || r.status === "kedaluwarsa")) {
       if (r.status === "kedaluwarsa") {
         el("umumTitle").textContent = "Link lagu ini sudah tidak berlaku";
@@ -448,6 +473,51 @@ src="https://www.facebook.com/tr?id=1655358052252483&ev=PageView&noscript=1"
     el("waitText").textContent = pesanTunggu[langkah];
     setTimeout(cekStatus, JEDA_DETIK * 1000);
   }
+
+  // Lirik ditolak sistem musik: tampilkan baris asli + usulan, pembeli menekan Setuju atau menulis pengganti sendiri.
+  let tolakData = [];
+  function tampilTolak(r) {
+    tolakData = Array.isArray(r.tolak) ? r.tolak : [];
+    const list = el("tolakList"); list.textContent = "";
+    if (tolakData.length > 1) el("tolakTitle").textContent = tolakData.length + " baris lirik perlu persetujuanmu.";
+    tolakData.forEach((x, i) => {
+      const box = document.createElement("div"); box.className = "tolak-baris";
+      const l1 = document.createElement("div"); l1.className = "lbl"; l1.textContent = "Baris asli";
+      const lama = document.createElement("div"); lama.className = "lama"; lama.textContent = x.lama;
+      box.append(l1, lama);
+      if (x.baru) { const l2 = document.createElement("div"); l2.className = "lbl usul"; l2.textContent = "Usulan kami"; const b = document.createElement("div"); b.className = "baru usul"; b.textContent = x.baru; box.append(l2, b); }
+      const inp = document.createElement("input"); inp.type = "text"; inp.maxLength = 120; inp.value = x.baru || ""; inp.placeholder = "Tulis kalimat pengganti"; inp.hidden = true; inp.dataset.i = i;
+      box.append(inp); list.append(box);
+    });
+    const semuaAda = tolakData.length && tolakData.every((x) => x.baru);
+    el("tolakSetuju").hidden = !semuaAda;
+    tampil("stTolak");
+    if (location.hash === "#ubah" || !semuaAda) modeUbah(true);
+  }
+  function modeUbah(on) {
+    document.querySelectorAll("#tolakList input").forEach((i) => { i.hidden = !on; });
+    document.querySelectorAll("#tolakList .usul").forEach((u) => { u.hidden = on; });
+    el("tolakAksi").hidden = on; el("tolakKirimBox").hidden = !on;
+    el("tolakBatal").hidden = !tolakData.every((x) => x.baru);
+  }
+  async function kirimTolak(aksi, ekstra) {
+    const msg = el("tolakMsg"); msg.hidden = false; msg.textContent = "Menyimpan...";
+    document.querySelectorAll("#stTolak button").forEach((b) => { b.disabled = true; });
+    try {
+      const r = await fetch(apiUrl(aksi) + (ekstra || "")).then((x) => x.json());
+      if (r && r.status === "ok") { msg.textContent = "\u2713 Terima kasih! Lagunya sedang kami buat."; setTimeout(cekStatus, 2500); return; }
+      msg.textContent = (r && r.pesan) || "Gagal menyimpan. Coba lagi.";
+    } catch (e) { msg.textContent = "Gagal menyimpan. Periksa koneksi lalu coba lagi."; }
+    document.querySelectorAll("#stTolak button").forEach((b) => { b.disabled = false; });
+  }
+  el("tolakSetuju").onclick = () => kirimTolak("lirik_setuju");
+  el("tolakUbah").onclick = () => modeUbah(true);
+  el("tolakBatal").onclick = () => modeUbah(false);
+  el("tolakKirim").onclick = () => {
+    const baris = [...document.querySelectorAll("#tolakList input")].map((i) => i.value.trim());
+    if (baris.some((x) => !x)) { const m = el("tolakMsg"); m.hidden = false; m.textContent = "Isi semua kalimat penggantinya dulu."; return; }
+    kirimTolak("lirik_ganti", "&baris=" + encodeURIComponent(JSON.stringify(baris)));
+  };
 
   // Tampilkan alamat email (disamarkan) + tombol Buka Gmail untuk alamat gmail.
   function isiEmail(r) {
