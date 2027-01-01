@@ -1763,12 +1763,12 @@ src="https://www.facebook.com/tr?id=1655358052252483&ev=PageView&noscript=1"
     // Momen yang sudah lewat boleh dibiarkan; yang tampil hanya momen yang sedang berjalan.
     const MOMEN = [
       { mulai: "2027-01-25", sampai: "2027-02-14",
-        pita: "<b>Kado Valentine paling personal.</b> Harga perkenalan berakhir 14 Februari.",
-        harga: "<b>Valentine, 14 Februari.</b> Lagu jadi beberapa menit setelah bayar, jadi masih sempat meski besok." },
+        pita: "<b>Kado Valentine paling personal.</b> Lagu dari cerita kalian, jadi dalam hitungan menit.",
+        harga: "<b>Siapkan kado Valentine-mu.</b> Lagu jadi beberapa menit setelah bayar, jadi masih sempat meski besok." },
       { mulai: "2026-12-01", sampai: "2026-12-31",
         pita: "<b>Harga perdana: Rp49 ribu.</b> Hanya sampai 31 Desember 2026, setelah itu harga naik." },
       { mulai: "2027-01-01", sampai: "2027-02-14",
-        pita: "<b>Harga perkenalan: Rp69 ribu.</b> Naik ke harga normal setelah 14 Februari 2027." },
+        pita: "<b>Harga perkenalan: Rp69 ribu.</b> Sebelum naik ke harga normal Rp99 ribu." },
       { mulai: "2026-12-01", sampai: "2026-12-22",
         harga: "<b>Hari Ibu, 22 Desember.</b> Lagu jadi beberapa menit setelah bayar, jadi masih sempat meski besok." }
     ];
@@ -1825,7 +1825,7 @@ src="https://www.facebook.com/tr?id=1655358052252483&ev=PageView&noscript=1"
   // Harga berganti otomatis pada tanggal "mulai" (WIB). Paket utama 2 menit; 3 menit = tambahan. Harga normal: 99 ribu (2 menit), 129 ribu (3 menit). 1 menit tidak dijual lagi.
   const TAHAP_HARGA = [
     { mulai: "2026-01-01", h: [49000, 49000, 69000], label: "Harga perdana sampai <b>31 Des 2026</b>", sampai: "2026-12-31" },
-    { mulai: "2027-01-01", h: [69000, 69000, 89000], label: "Harga perkenalan sampai <b>14 Feb 2027</b>", sampai: "2027-02-14" },
+    { mulai: "2027-01-01", h: [69000, 69000, 89000], label: "Harga perkenalan", sampai: "2027-02-14" },   // tanpa tanggal di halaman (keputusan 2 Jan 2027)
     { mulai: "2027-02-15", h: [99000, 99000, 129000], label: "", sampai: "" }   // harga normal
   ];
   const NORMAL = [99000, 99000, 129000];
@@ -1839,7 +1839,7 @@ src="https://www.facebook.com/tr?id=1655358052252483&ev=PageView&noscript=1"
     if (sisa <= 0 || sisa > 7 * 864e5) return "";
     const BL = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
     const tgl = parseInt(next.mulai.slice(8, 10), 10) + " " + BL[parseInt(next.mulai.slice(5, 7), 10) - 1];
-    return sisa <= 864e5 ? "\u23F3 Hari terakhir promo! Harga naik mulai " + tgl + "." : "\u23F3 Promo segera berakhir. Harga naik mulai " + tgl + ".";
+    return sisa <= 864e5 ? "\u23F3 Hari terakhir promo! Besok harga naik." : "\u23F3 Promo segera berakhir, setelah itu harga naik.";
   };
   // Versi dengan hitung mundur berdetak (dipakai di dekat tombol bayar dan layar keputusan). Kosong di luar 7 hari terakhir.
   window.luCdHTML = function () {
@@ -1873,7 +1873,7 @@ src="https://www.facebook.com/tr?id=1655358052252483&ev=PageView&noscript=1"
     const rb = (n) => "Rp" + Math.round(n / 1000) + "rb";
     const nama = (tahap.label || "").replace(/<[^>]+>/g, "").split(" sampai")[0].trim();
     document.getElementById("htLabel").innerHTML = "&#10022; " + nama + " berakhir";
-    document.getElementById("htHarga").innerHTML = "Sekarang <b>" + rb(tahap.h[1]) + "</b> &middot; mulai " + tglNaik + " harga naik";
+    document.getElementById("htHarga").innerHTML = "Sekarang <b>" + rb(tahap.h[1]) + "</b> &middot; setelah itu harga naik";
     const hariWIB = (t) => Math.floor((t + 7 * 3600e3) / 864e5);
     const dua = (n) => String(n).padStart(2, "0");
     const pita = document.getElementById("pitaMomen");
@@ -1908,7 +1908,7 @@ src="https://www.facebook.com/tr?id=1655358052252483&ev=PageView&noscript=1"
       const i = { "1 menit": 0, "2 menit": 1, "3 menit": 2 }[dur] ?? 1;
       let t;
       if (sisa <= 0) t = "\u23F3 Hari terakhir " + nama + "! Setelah malam ini harga naik.";
-      else if (sisa <= 2) t = "\u23F3 Tinggal " + sisa + " hari lagi di " + nama + ". Setelah " + tgl + " harga naik.";
+      else if (sisa <= 2) t = "\u23F3 Tinggal " + sisa + " hari lagi di " + nama + ". Setelah itu harga naik.";
       else if (NORMAL[i] > tahap.h[i]) t = "\uD83C\uDFF7\uFE0F Hemat Rp" + (NORMAL[i] - tahap.h[i]).toLocaleString("id-ID") + " dari harga normal Rp" + NORMAL[i].toLocaleString("id-ID") + ".";
       else { a.hidden = true; return; }
       a.textContent = t; a.hidden = false; a.classList.toggle("mepet", sisa <= 2);
