@@ -1392,8 +1392,8 @@ src="https://www.facebook.com/tr?id=1655358052252483&ev=PageView&noscript=1"
             <div><b>Kejutan! Kamu dapat kado tahun baru dari kami</b>
             <span id="kejutanT">Pilih salah satu hadiah untukmu:</span>
             <div class="kj-pilih">
-              <label class="kj-op"><input type="radio" name="pilihan_kejutan" value="versi" checked><span><b>Bonus versi kedua &middot; GRATIS</b><small>Senilai Rp29.000 &middot; 2 lagu dengan melodi berbeda.</small></span></label>
-              <label class="kj-op"><input type="radio" name="pilihan_kejutan" value="diskon"><span><b id="kjDiskonJudul">Potongan</b><small id="kjDiskonHemat">Pilih durasi untuk melihat hematnya.</small></span></label>
+              <label class="kj-op"><input type="radio" name="pilihan_kejutan" value="diskon" checked><span><b id="kjDiskonJudul">Potongan</b><small id="kjDiskonHemat">Pilih durasi untuk melihat hematnya.</small></span></label>
+              <label class="kj-op"><input type="radio" name="pilihan_kejutan" value="versi"><span><b>Bonus versi kedua &middot; GRATIS</b><small>Senilai Rp29.000 &middot; 2 lagu dengan melodi berbeda.</small></span></label>
             </div>
             <span class="kj-kuota">&#9203; Kuota promo terbatas. Amankan sekarang!</span></div>
           </div>
@@ -1976,7 +1976,7 @@ src="https://www.facebook.com/tr?id=1655358052252483&ev=PageView&noscript=1"
     const r = form.querySelector('input[name="pilihan_hadiah"]:checked');
     return r ? r.value : "naik";
   }
-  const pilihKejutan = () => { const r = form.querySelector('input[name="pilihan_kejutan"]:checked'); return r ? r.value : "versi"; };
+  const pilihKejutan = () => { const r = form.querySelector('input[name="pilihan_kejutan"]:checked'); return r ? r.value : "diskon"; };
   const kodeKejutanAktif = () => !!(promo && window.__kodeKejutan && promo.kode === window.__kodeKejutan && (promo.jenis === "potongan" || promo.jenis === "persen"));
   function hitungPotongan(sub, durasi, abaikanPilihan) {
     if (!promo) return 0;
